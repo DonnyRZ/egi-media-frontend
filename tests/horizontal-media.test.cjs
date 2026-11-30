@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-require-imports, @next/next/no-assign-module-variable */
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -18,6 +17,7 @@ const layout = load('src/shared/utils/media-row-layout.ts');
 const format = load('src/shared/utils/format.ts');
 const image = { resolveImageUrl: (src) => src };
 const mapper = load('src/shared/mappers/article.mapper.ts', {
+  '@/shared/constants/article.constants':{PUBLIC_ARTICLE_AUTHOR_NAME:'Tim Redaksi'},
   '@/shared/utils/format': format, '@/shared/utils/image': image,
 });
 const columnMapper = load('src/features/columns/mappers/column.mapper.ts', { '@/shared/utils/image': image });

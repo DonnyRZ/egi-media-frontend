@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-require-imports, @next/next/no-assign-module-variable */
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -20,6 +19,48 @@ function load(file, imports = {}) {
 const { selectHomepageNews, selectTrendingNews } = load("src/shared/utils/homepage-selection.ts");
 const { selectCategoryPackage } = load("src/shared/utils/category-selection.ts");
 const { extractYoutubeId } = load("src/shared/utils/format.ts");
+const {articleNavigation} = load('src/features/article/utils/article-navigation.ts');
+test('article navigation uses only attached, active topics from the originating publication', () => {
+  const article = {category:{id:'politics',name:'Politik',slug:'politics'},topics:[
+    {id:'foreign',name:'Gadget',slug:'technology-gadget'},
+    {id:'retired',name:'Lama',slug:'retired'},
+    {id:'parliament',name:'Parlemen',slug:'politics-parlemen'},
+  ]};
+  const media = {slug:'politics',display_name:'EGI Politik',topics:[
+    {id:'retired',navigation_active:false},{id:'parliament',navigation_active:true},
+  ]};
+  const before = JSON.stringify(article);
+  const result = articleNavigation(article,media);
+  assert.equal(result.parent.href,'/categories/politics');
+  assert.equal(result.current.href,'/topics/politics-parlemen');
+  assert.deepEqual(Array.from(result.topics,topic=>topic.id),['parliament']);
+  assert.equal(JSON.stringify(article),before);
+});
+test('legacy article payloads without topics or a category slug retain valid navigation', () => {
+  assert.equal(articleNavigation({category:{id:'old-category',name:'Bisnis'}},null).current.href,'/categories/old-category');
+  assert.equal(articleNavigation({category:null},null).current.href,'/');
+  const media={slug:'technology',display_name:'EGI Teknologi',topics:[]};
+  assert.equal(articleNavigation({category:null},media).current.href,'/categories/technology');
+});
+test('article presentation mapping preserves full title, HTML and original artwork while accepting optional topic links', () => {
+  const {mapArticleDetailDto}=load('src/shared/mappers/article.mapper.ts',{
+    '@/shared/utils/format':{calculateReadingTime:()=>2},
+    '@/shared/utils/image':{resolveImageUrl:value=>value},
+    '@/shared/constants/article.constants':{PUBLIC_ARTICLE_AUTHOR_NAME:'Tim Redaksi'},
+  });
+  const dto={id:'a',title:'Judul lengkap untuk halaman artikel dan SEO',slug:'full-title',summary:'Ringkasan asli',
+    content:'<h2>Subjudul</h2><p>Teks <strong>asli</strong> dan <a href="https://example.org/source">sumber</a>.</p>',
+    featured_image:'/original.jpg',featured_image_alt:'Foto asli',featured_image_caption:'Caption asli',featured_image_credit:'Redaksi',
+    author:{id:'author',full_name:'Tim Redaksi'},category:{id:'desk',name:'Politik',slug:'politics'},published_at:'2026-11-01T00:00:00Z',
+    topics:[{id:'p',name:'Parlemen',slug:'politics-parlemen'},{id:'old',name:'Tanpa tautan',slug:null}]};
+  const before=JSON.stringify(dto);const article=mapArticleDetailDto(dto);
+  assert.equal(article.title,dto.title);assert.equal(article.content,dto.content);
+  assert.equal(article.featuredImage,dto.featured_image);assert.equal(article.featuredImageCaption,dto.featured_image_caption);
+  assert.equal(article.featuredImageCredit,dto.featured_image_credit);
+  assert.equal(article.topics.length,1);assert.equal(article.topics[0].slug,'politics-parlemen');
+  assert.equal(mapArticleDetailDto({...dto,topics:undefined}).topics.length,0);
+  assert.equal(JSON.stringify(dto),before);
+});
 const { optionalNumber } = load("src/features/cms/utils/optional-number.ts");
 const {safeImageSource}=load("src/shared/utils/safe-image.ts",{"@/shared/constants/site.constants":{FALLBACK_ARTICLE_IMAGE:"/fallback.svg"}});
 test("broken and unsupported image sources have a safe local fallback",()=>{
@@ -148,6 +189,7 @@ test("video mounts as a poster; iframe is created only for requested playback", 
   const React = require("react");
   const { renderToStaticMarkup } = require("react-dom/server");
   const { VideoPoster } = load("src/features/videos/components/VideoPoster.tsx", {
+    "@/features/videos/components/VideoPlayOverlay":{VideoPlayOverlay:()=>React.createElement('span',null,'Play')},
     react: React, "react/jsx-runtime": require("react/jsx-runtime"),
     "next/image": { default: (props) => React.createElement("img", { src: props.src, alt: props.alt }) },
     "@/shared/constants/site.constants": { FALLBACK_VIDEO_THUMBNAIL: "/images/fallback-video.svg" },

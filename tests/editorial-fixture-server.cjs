@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-require-imports */
 // Local-only, in-memory QA API. Never forwards requests or connects to a database.
 const http = require("node:http");
 const fs = require("node:fs");
@@ -18,7 +17,6 @@ function fixtureCategory(index, lang) {
   return { ...item, name: lang === "id" ? item.name : item["name_" + lang] || item.name };
 }
 const topic = { id: "qa-topic", name: "Teknologi", slug: "technology", category_id: category.id, category, description: "Analisis teknologi.", available_locales: ["id", "en", "uz"] };
-const series = { id: "qa-series", name: "Ekonomi Masa Depan", slug: "future-economy", description: "Liputan mendalam ekonomi.", image: origin + "/fixture.png", article_count: 20, created_at: date, topic_id: topic.id, topic };
 const headlines = {
   id: ["Sentuhan Techno Craft dan Regenerasi Kriya: INACRAFT October 2026 Resmi Dibuka di JICC", "Indonesia Memperkuat Industri Kreatif dan Peluang Ekspor", "Teknologi Membuka Akses Baru bagi Pelaku Usaha", "Pasar Asia Menimbang Prospek Pertumbuhan Ekonomi"],
   en: ["Techno Craft and a New Generation: INACRAFT October 2026 Opens at JICC", "Indonesia Strengthens Creative Industries and Export Opportunities", "Technology Opens New Opportunities for Local Businesses", "Asian Markets Assess the Outlook for Economic Growth"],
@@ -32,7 +30,7 @@ function articles(lang = "id") {
     featured_image: state.imageFailure ? origin + "/missing.png" : origin + "/fixture.png",
     reading_time_minutes: 3,
     published_at: new Date(Date.parse(date) - index * 60000).toISOString(),
-    created_at: date, author: user, category: fixtureCategory(index, lang), series, topics: [topic], tags: [],
+    created_at: date, author: user, category: fixtureCategory(index, lang), topics: [topic], tags: [],
     status: "published", translation_status: "ready", locale: lang,
     available_locales: ["id", "en", "uz"], headline_position: index > 0 && index < 6 ? index : null,
     placements: state.curated ? index === 0 ? ["homepage_hero", "latest_news"] : index < 6 ? ["headline", "latest_news"] : index < 6 + state.trendingCount ? ["latest_news", "trending"] : ["latest_news"] : [],
@@ -89,7 +87,6 @@ function handleGet(url, res) {
       : respond(res, { ...(catalog.find(item => route.endsWith(item.id) || route.endsWith(item.slug)) || catalog[0]), locale: lang });
   }
   if (route.includes("/topics") && !route.includes("/users")) return route.endsWith("/topics") || route.endsWith("/catalog") ? respond(res, [topic], { total: 1 }) : respond(res, { ...topic, locale: lang });
-  if (route.includes("/series")) return route.endsWith("/series") ? respond(res, [series], { total: 1 }) : respond(res, { ...series, articles: list });
   if (route.includes("/youtube-videos")) {
     const videos = paged(state.videos ? Array.from({ length: 8 }, (_, index) => ({ id: "qa-video-" + index, title: "Industri Kreatif Membuka Peluang Baru", description: "Video fixture", url: "https://www.youtube.com/watch?v=jfKfPfyJRdk", format: "horizontal", poster_landscape: origin + "/fixture.png", duration: "8:26", created_at: date })) : [], params);
     return respond(res, videos.items, videos.meta);

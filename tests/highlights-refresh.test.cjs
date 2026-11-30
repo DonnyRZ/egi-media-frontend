@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-require-imports, react-hooks/rules-of-hooks */
+/* eslint-disable react-hooks/rules-of-hooks -- VM regression harness uses a simulated React dispatcher. */
 // Hooks run inside an isolated deterministic React-state harness, not UI components.
 const test = require('node:test');
 const assert = require('node:assert/strict');

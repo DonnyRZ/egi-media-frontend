@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-require-imports */
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -34,5 +33,10 @@ test('query keys, refresh policy and page integration remain independent of the 
   assert.match(hook,/refetchInterval: 60_000/); assert.match(hook,/refetchIntervalInBackground: false/);
   assert.match(hook,/refetchOnWindowFocus: "always"/); assert.match(hook,/refetchOnReconnect: "always"/);
   const page=read('src/app/[locale]/page.tsx');
-  assert.match(page,/<LatestNewsSection\s*\/>\s*<HomepageHighlightsSection\s*\/>\s*<FeaturedVideosSection\s*\/>/);
+  assert.match(page,/<EditorialHomepage\s*\/>/);
+  const composition=read('src/features/homepage/components/EditorialHomepage.tsx');
+  const latest=composition.indexOf('className="home-latest"');
+  const highlights=composition.indexOf('<HomepageHighlightsSection />');
+  const videos=composition.indexOf('className="home-latest-videos"');
+  assert.ok(latest>=0 && latest<highlights && highlights<videos);
 });

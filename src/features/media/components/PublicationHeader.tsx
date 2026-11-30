@@ -82,7 +82,10 @@ export function PublicationHeader({media}: {media: MediaProfile}) {
         </div>
       </div>
       {search?<div id="publication-mobile-search" className="publication-search-panel"><PublicationSearch media={media} mobile/></div>:null}
-      <nav className="publication-compact-navigation publication-navigation" aria-label={t.navigation}><MediaTopicLinks media={media} onNavigate={close}/></nav>
+      <div className="publication-compact-bar">
+        <Link href="/" onClick={close} className="publication-home publication-parent-home" aria-label={`${t.home} EGI Media`}><HomeIcon/><span>EGI Media</span></Link>
+        <nav className="publication-compact-navigation publication-navigation" aria-label={t.navigation}><MediaTopicLinks media={media} onNavigate={close}/></nav>
+      </div>
     </div>
   </header>;
 }

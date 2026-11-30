@@ -15,6 +15,7 @@ interface ArticleShareBarProps {
   shareUrl: string;
   onShareRecorded: (shareCount: number | ((prev: number) => number)) => void;
   leadingAction?: ReactNode;
+  outlineIcons?: boolean;
 }
 
 const SHARE_ACTIONS: Array<{
@@ -34,6 +35,7 @@ export function ArticleShareBar({
   shareUrl,
   onShareRecorded,
   leadingAction,
+  outlineIcons = false,
 }: ArticleShareBarProps) {
   const t = useTranslations("article");
   const [copied, setCopied] = useState(false);
@@ -93,7 +95,7 @@ export function ArticleShareBar({
               onClick={() => void handleShare(action.platform)}
               type="button"
             >
-              <ArticleActionIcon name={action.platform} />
+              <ArticleActionIcon name={action.platform} outline={outlineIcons}/>
             </button>
           );
         })}

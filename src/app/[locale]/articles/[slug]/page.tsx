@@ -1,15 +1,11 @@
 import type { Metadata } from "next";
+import {Suspense} from 'react';
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import { ArticleBody } from "@/features/article/components/ArticleBody";
-import { ArticleEngagement } from "@/features/article/components/ArticleEngagement";
-import { ArticleHeader } from "@/features/article/components/ArticleHeader";
-import { ArticleHero } from "@/features/article/components/ArticleHero";
+import {ArticleReading} from '@/features/article/components/ArticleReading';
 import { ArticleLocaleShell } from "@/features/article/components/ArticleLocaleShell";
 import { RelatedArticles } from "@/features/article/components/RelatedArticles";
-import { FrameModule } from "@/shared/components/layout/FrameModule";
-import { PageFrame } from "@/shared/components/layout/PageFrame";
 import { env } from "@/shared/config/env";
 import { ApiError } from "@/shared/lib/errors";
 import {
@@ -81,34 +77,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
   return (
     <ArticleLocaleShell article={article}>
-      <PageFrame>
-        <FrameModule>
-          <div className="editorial-gutter editorial-opening bg-white px-4 py-5 md:p-5 lg:p-8">
-            <div className="mx-auto max-w-[1040px]">
-              <ArticleHeader article={article} />
-              <div className="editorial-actions-offset mt-4">
-                <ArticleEngagement
-                  articleId={article.id}
-                  initialShareCount={article.shareCount}
-                  shareUrl={shareUrl}
-                  title={article.title}
-                />
-              </div>
-              <div className="editorial-photo-offset mx-auto mt-5 max-w-[768px]"><ArticleHero article={article} /></div>
-            </div>
-          </div>
-        </FrameModule>
-
-        <FrameModule>
-          <div className="editorial-gutter editorial-reading-module bg-white px-4 py-5 md:p-5 lg:p-8">
-            <div className="editorial-reading-width mx-auto max-w-3xl">
-              <ArticleBody content={article.content} />
-            </div>
-          </div>
-        </FrameModule>
-
-        <RelatedArticles article={article} lang={lang} />
-      </PageFrame>
+      <ArticleReading article={article} shareUrl={shareUrl}
+        related={<Suspense fallback={null}><RelatedArticles article={article} lang={lang}/></Suspense>}/>
     </ArticleLocaleShell>
   );
 }

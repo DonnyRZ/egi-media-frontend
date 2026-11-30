@@ -3,6 +3,8 @@
 import { useFormatter, useTranslations } from "next-intl";
 import { VideoThumbnail } from "@/features/videos/components/VideoThumbnail";
 import { VideoPlaylistItem } from "@/features/videos/components/VideoPlaylistItem";
+import { VideoCardFrame } from "@/features/videos/components/VideoCardFrame";
+import { VideoPlayOverlay } from "@/features/videos/components/VideoPlayOverlay";
 
 import { DATE_FORMAT } from "@/shared/constants/format.constants";
 import type { YoutubeVideo } from "@/shared/types/youtube.types";
@@ -78,27 +80,18 @@ export function VideoGridCard({ video }: { video: YoutubeVideo }) {
   const format = useFormatter();
 
   return (
-    <article className="group flex h-full flex-col bg-white">
+    <VideoCardFrame className="group" media={
       <a
-        className="relative block aspect-video overflow-hidden bg-neutral-100"
+        className="absolute inset-0 block overflow-hidden"
         href={video.url}
         rel="noopener noreferrer"
         target="_blank"
       >
         <VideoThumbnail video={{ ...video, format: "horizontal", posterLandscape: video.posterLandscape || video.posterPortrait }} alt={video.title}
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" />
-        <span
-          aria-hidden="true"
-          className="absolute inset-0 flex items-center justify-center bg-ink/0 transition-colors group-hover:bg-ink/25"
-        >
-          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-ink opacity-90 shadow-sm transition-transform group-hover:scale-110">
-            <svg className="ml-0.5 h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M8 5v14l11-7z" />
-            </svg>
-          </span>
-        </span>
+        <VideoPlayOverlay duration={video.durationLabel} />
       </a>
-      <div className="flex flex-1 flex-col p-4">
+    }>
         {video.publishedAt ? (
           <time
             className="text-xs font-semibold uppercase tracking-wide text-neutral-500"
@@ -107,7 +100,7 @@ export function VideoGridCard({ video }: { video: YoutubeVideo }) {
             {format.dateTime(new Date(video.publishedAt), DATE_FORMAT)}
           </time>
         ) : null}
-        <h3 className="editorial-list-title mt-1.5 line-clamp-2 font-sans text-base font-bold leading-snug text-ink transition-colors group-hover:text-accent sm:text-lg">
+        <h3 className="editorial-list-title font-sans text-base font-semibold leading-snug text-ink transition-colors group-hover:text-accent sm:text-lg">
           <a href={video.url} rel="noopener noreferrer" target="_blank">
             {video.title}
           </a>
@@ -117,7 +110,6 @@ export function VideoGridCard({ video }: { video: YoutubeVideo }) {
             {video.description}
           </p>
         ) : null}
-      </div>
-    </article>
+    </VideoCardFrame>
   );
 }

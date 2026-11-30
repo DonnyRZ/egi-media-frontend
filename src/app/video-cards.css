@@ -1,0 +1,116 @@
+/* Public media cards share a quiet surface on both white and dark video pages. */
+.egi-public .egi-video-card {
+  display: flex;
+  min-width: 0;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #cfd5dc;
+  border-radius: 12px;
+  background: #fff;
+  color: #17212b;
+  isolation: isolate;
+  transition: border-color .15s;
+}
+.egi-public .egi-video-card:hover { border-color: #91a2b4; }
+.egi-public .egi-video-card-media {
+  position: relative;
+  flex: none;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #101720;
+}
+.egi-public .egi-video-card[data-format="short"] .egi-video-card-media { aspect-ratio: 9 / 16; }
+.egi-public .egi-video-card[data-format="program"] .egi-video-card-media { aspect-ratio: 2 / 3; }
+.egi-public .egi-video-card-copy {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  background: #fff;
+  color: #17212b;
+}
+.egi-public .egi-video-card-copy :is(h3,p) { margin: 0; }
+.egi-public .egi-video-card-copy h3 {
+  overflow-wrap: anywhere;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.egi-public .egi-video-card-copy h3 a { color: inherit; }
+.egi-public .egi-video-card-copy h3 a:hover,
+.egi-public a:hover .egi-video-card-copy h3 { color: #2b5aa0; text-decoration: underline; text-underline-offset: 3px; }
+.egi-public .egi-video-card :is(a,button):focus-visible,
+.egi-public a:focus-visible .egi-video-card { outline: 2px solid #2b5aa0; outline-offset: -3px; }
+.egi-public .egi-video-card-media > button:focus-visible { outline-color: white; }
+.egi-video-play-overlay { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; pointer-events: none; }
+.egi-video-play-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #0008;
+  color: #fff;
+  transition: background-color .15s;
+}
+.egi-video-play-icon svg { width: 24px; height: 24px; margin-left: 3px; }
+.egi-video-play-icon[data-size="small"] { width: 30px; height: 30px; }
+.egi-video-play-icon[data-size="small"] svg { width: 16px; height: 16px; margin-left: 2px; }
+.egi-public :is(a,button):hover > .egi-video-play-overlay .egi-video-play-icon { background: #2b5aa0; }
+.egi-video-duration { position: absolute; bottom: 12px; left: 12px; z-index: 1; padding: 3px 7px; border-radius: 4px; background: #000c; color: #fff; font: 600 .75rem/1.4 var(--font-sans); pointer-events: none; }
+/* Override the homepage's former unframed title rules without affecting news cards. */
+.egi-public .homepage-redesign .home-video.egi-video-card { border: 1px solid #cfd5dc; border-radius: 12px; }
+.egi-public .homepage-redesign .home-video.egi-video-card .egi-video-card-copy h3 { margin: 0; padding: 0; }
+.egi-public .homepage-video-content.egi-video-card { padding: 0; }
+.egi-public .egi-video-shelf-link { display: block; height: auto; align-self: stretch; }
+.egi-public .egi-video-shelf-link .egi-video-card { height: 100%; }
+.egi-public .egi-video-program-link { display: block; }
+/* Playlist items keep their horizontal layout and selection behavior. */
+.egi-public .egi-video-playlist-item { padding: 6px 10px; border: 0; }
+.egi-public .egi-video-playlist-action { border: 1px solid #cfd5dc; border-radius: 12px; background: white; color: #17212b; }
+.egi-public .egi-video-playlist-action:hover { border-color: #91a2b4; background: #f6f8fb; }
+.egi-public .egi-video-playlist-action[aria-current="true"] { border-color: #2b5aa0; background: #edf3fc; }
+.egi-public .egi-video-playlist-action .media-row-photo { overflow: hidden; border-radius: 8px; }
+.egi-public [data-video-hero-poster] { overflow: hidden; border: 1px solid #cfd5dc; border-radius: 12px; }
+.egi-public .egi-section-action[role="menuitem"] { margin: 10px; }
+/* Quiet, outlined pills match the reference; the link text carries the action. */
+.egi-public a.egi-section-action,
+.egi-public .homepage-redesign a.egi-section-action {
+  display: inline-flex;
+  min-height: 36px;
+  max-width: 100%;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 18px;
+  border: 1px solid #b9bec4;
+  border-radius: 999px;
+  background: #fff;
+  color: #17212b;
+  font: 600 .8125rem/1.4 var(--font-sans);
+  letter-spacing: 0;
+  text-decoration: none;
+  text-transform: none;
+  transition: background-color .15s, border-color .15s;
+}
+.egi-public a.egi-section-action:hover,
+.egi-public .homepage-redesign a.egi-section-action:hover { border-color: #778594; background: #f5f7fa; color: #17212b; text-decoration: none; }
+.egi-public a.egi-section-action:focus-visible { outline: 2px solid #2b5aa0; outline-offset: 3px; }
+.egi-public .home-section-heading:has(.egi-section-action) { flex-wrap: wrap; align-items: center; }
+.egi-public .home-category-column .home-section-heading:has(.egi-section-action) { align-items: center; }
+.egi-public .egi-video-grid { gap: 20px; padding: 20px; background: #fff; }
+@media (width < 1024px), (width < 1200px) and (height <= 500px) {
+  .egi-public a.egi-section-action,
+  .egi-public .homepage-redesign a.egi-section-action { position: relative; }
+  .egi-public a.egi-section-action::after { position: absolute; inset: -4px 0; content: ""; }
+  .egi-public .egi-video-card-copy { padding: 12px; }
+  .egi-public .egi-video-grid { gap: 16px; padding: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .egi-public .egi-video-card,
+  .egi-video-play-icon,
+  .egi-public a.egi-section-action { transition: none; }
+}

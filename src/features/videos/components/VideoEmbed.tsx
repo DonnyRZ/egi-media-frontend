@@ -14,6 +14,7 @@ interface VideoEmbedProps {
   autoplay?: boolean;
   className?: string;
   posterSizes?: string;
+  onPlay?: () => void;
 }
 
 export function VideoEmbed({
@@ -22,6 +23,7 @@ export function VideoEmbed({
   autoplay = false,
   className,
   posterSizes,
+  onPlay,
 }: VideoEmbedProps) {
   const t = useTranslations("videos");
   const [playing, setPlaying] = useState(false);
@@ -45,7 +47,7 @@ export function VideoEmbed({
 
   if (!playing && !autoplay) {
     return <VideoPoster video={video} label={`${t("playVideo")}: ${title ?? video.title}`}
-      className={className} sizes={posterSizes} onPlay={() => setPlaying(true)} />;
+      className={className} sizes={posterSizes} onPlay={() => { onPlay?.(); setPlaying(true); }} />;
   }
 
   const embedUrl = autoplay || playing

@@ -10,20 +10,21 @@ import {
   fetchVideoDetail,
 } from "@/shared/services/editorial.service";
 import type { ContentLocale } from "@/shared/types/article.types";
-function useVideoLists(shorts: boolean, page: number, lang: ContentLocale) {
+function useVideoLists(shorts: boolean, page: number, lang: ContentLocale,categoryId?:string) {
   const videos = useQuery({
-    queryKey: ["editorial-videos", shorts, page, lang],
+    queryKey: ["editorial-videos", shorts, page, lang,categoryId],
     queryFn: () =>
       fetchYoutubeVideos({
         lang,
+        category_id:categoryId,
         page,
         limit: 12,
         format: shorts ? "short" : "horizontal",
       }),
   });
   const shortVideos = useQuery({
-    queryKey: ["editorial-shorts", lang],
-    queryFn: () => fetchYoutubeVideos({ lang, limit: 8, format: "short" }),
+    queryKey: ["editorial-shorts", lang,categoryId],
+    queryFn: () => fetchYoutubeVideos({ lang, limit: 8, format: "short",category_id:categoryId }),
     enabled: !shorts,
   });
   return { videos, shortVideos };
@@ -61,15 +62,16 @@ function useVideoHero(shorts: boolean, lang: ContentLocale) {
 }
 export function useVideoHub(shorts: boolean) {
   const lang = useLocale() as ContentLocale;
-  const page = Math.max(1, Number(useSearchParams().get("page")) || 1);
-  const lists = useVideoLists(shorts, page, lang);
-  const catalogue = useVideoCatalogues(shorts, lang);
-  const configuration = useVideoHero(shorts, lang);
+  const params=useSearchParams();const page = Math.max(1, Number(params.get("page")) || 1);
+  const categoryId=params.get('category_id')||undefined;
+  const lists = useVideoLists(shorts, page, lang,categoryId);
+  const catalogue = useVideoCatalogues(shorts||Boolean(categoryId), lang);
+  const configuration = useVideoHero(shorts||Boolean(categoryId), lang);
   const hero =
     !shorts && page === 1
-      ? configuration.configured.data?.format === "horizontal"
+      ? !categoryId && configuration.configured.data?.format === "horizontal"
         ? configuration.configured.data
         : lists.videos.data?.items[0]
       : undefined;
-  return { lang, page, hero, ...lists, ...catalogue, ...configuration };
+  return { lang, page, hero,categoryId, ...lists, ...catalogue, ...configuration };
 }

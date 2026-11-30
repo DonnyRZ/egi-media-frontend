@@ -19,7 +19,7 @@ function ProgramHeader({ model }: ProgramModelProps) {
       </div>
       <div className="self-center">
         <p className="text-sm font-semibold text-neutral-300">
-          Original Series
+          Program
         </p>
         <h1 className="editorial-page-title mt-3 text-3xl font-bold lg:text-5xl">{program.name}</h1>
       </div>

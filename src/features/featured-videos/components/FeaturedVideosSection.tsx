@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
 import { VideoEmbed } from "@/features/videos/components/VideoEmbed";
+import { VideoCardFrame } from "@/features/videos/components/VideoCardFrame";
 import { HomepageAdSkeleton } from "@/features/ads/components/HomepageAdSkeleton";
 import { HomepageAdGrid } from "@/features/ads/components/HomepageAdGrid";
 import { FrameHeading } from "@/shared/components/layout/FrameHeading";
@@ -18,11 +19,7 @@ function VideoCard({ video }: { video: YoutubeVideo }) {
   const t = useTranslations("videos");
 
   return (
-    <article className="homepage-video-content group flex h-full flex-col bg-white">
-      <div className="relative aspect-video overflow-hidden bg-ink">
-        <VideoEmbed video={video} />
-      </div>
-      <div className="homepage-video-copy">
+    <VideoCardFrame className="homepage-video-content group" media={<VideoEmbed video={video} />}>
         <div className="flex items-center gap-2">
           <span className="kicker">{t("kicker")}</span>
           {video.durationLabel ? (
@@ -39,8 +36,7 @@ function VideoCard({ video }: { video: YoutubeVideo }) {
         {video.description ? (
           <p className="editorial-summary mt-2 line-clamp-2 text-sm text-neutral-600">{video.description}</p>
         ) : null}
-      </div>
-    </article>
+    </VideoCardFrame>
   );
 }
 

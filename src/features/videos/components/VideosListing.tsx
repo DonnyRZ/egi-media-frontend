@@ -127,6 +127,7 @@ function VideoStage({
             title={t("moreVideos")}
           />
           <AdaptiveCardGrid
+            className="egi-video-grid"
             items={moreVideos}
             keyForItem={(video) => video.id}
             renderItem={(video) => <VideoGridCard video={video} />}

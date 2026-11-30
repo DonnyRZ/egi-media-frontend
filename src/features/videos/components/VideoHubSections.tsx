@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { VideoShelf } from "@/features/videos/components/VideoShelf";
+import { VideoCardFrame } from "@/features/videos/components/VideoCardFrame";
 import { ScrollShelf } from "@/features/videos/components/ScrollShelf";
 import { ArticleImage } from "@/shared/components/common/ArticleImage";
 import { ErrorState } from "@/shared/components/common/ErrorState";
@@ -44,7 +45,7 @@ function VideoCollection({
   );
 }
 export function VideoHubCollections({ model, shorts }: HubModelProps) {
-  if (shorts || model.page !== 1) return null;
+  if (shorts || model.page !== 1 || model.categoryId) return null;
   return (
     <>
       {model.collections.data?.map((collection) => (
@@ -59,19 +60,18 @@ export function VideoHubCollections({ model, shorts }: HubModelProps) {
   );
 }
 export function VideoHubPrograms({ model, shorts }: HubModelProps) {
-  if (shorts || model.page !== 1 || !model.programs.data?.length) return null;
+  if (shorts || model.page !== 1 || model.categoryId || !model.programs.data?.length) return null;
   return (
-    <ScrollShelf title="Original Series">
+    <ScrollShelf title="Programs">
       {model.programs.data.map((program) => (
         <Link
           key={program.id}
           href={`/videos/programs/${program.slug}`}
-          className="w-[70%] shrink-0 snap-start sm:w-[40%] lg:w-[23%]"
+          className="egi-video-program-link w-[70%] shrink-0 snap-start sm:w-[40%] lg:w-[23%]"
         >
-          <div className="relative aspect-[2/3] overflow-hidden rounded-lg bg-neutral-900">
-            <ArticleImage alt={program.name} src={program.poster_url || null} />
-          </div>
-          <h3 className="editorial-card-title mt-3 text-lg font-bold">{program.name}</h3>
+          <VideoCardFrame as="div" format="program" media={<ArticleImage alt={program.name} src={program.poster_url || null} />}>
+            <h3 className="editorial-card-title text-lg font-semibold">{program.name}</h3>
+          </VideoCardFrame>
         </Link>
       ))}
     </ScrollShelf>
@@ -122,7 +122,7 @@ function hubFailures(model: HubModelProps["model"]) {
     },
     {
       query: model.programs,
-      label: "Original Series",
+      label: "Programs",
       show: model.programs.isError,
     },
     {

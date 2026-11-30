@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import { AboutHero } from "@/features/about/components/AboutHero";
-import { AboutStory } from "@/features/about/components/AboutStory";
-import { AboutCoverage } from "@/features/about/components/AboutCoverage";
-import { TeamSection } from "@/features/about/components/TeamSection";
+import { EditorialDirectory } from "@/features/about/components/EditorialDirectory";
 
 interface AboutPageProps {
   params: Promise<{ locale: string }>;
@@ -26,12 +23,5 @@ export default async function AboutPage({ params }: AboutPageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
 
-  return (
-    <>
-      <AboutHero />
-      <AboutStory />
-      <AboutCoverage />
-      <TeamSection />
-    </>
-  );
+  return <EditorialDirectory />;
 }

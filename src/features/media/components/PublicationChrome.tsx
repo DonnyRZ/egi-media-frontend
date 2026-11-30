@@ -1,6 +1,6 @@
 "use client";
 import {type ReactNode,type CSSProperties} from 'react';
-import {useLocale} from 'next-intl';
+import {useLocale,useTranslations} from 'next-intl';
 import {Link} from '@/i18n/navigation';
 import {useMediaNetwork,useRouteMedia,PublicationContext} from '../hooks/useMedia';
 import {mediaCopy} from '../copy';
@@ -34,6 +34,6 @@ export function PublicationBoundary({children,fallback}:{children:ReactNode;fall
  </div></PublicationContext.Provider>;
 }
 function PublicationFooter({media}:{media:MediaProfile}){
- const {data:network=[]}=useMediaNetwork();const lang=useLocale();const t=mediaCopy(lang,media.name);
- return <footer className="publication-footer"><div className="publication-container"><div className="publication-footer-grid"><div><strong>{media.display_name}</strong><p>{t.endorsement}</p><p>{t.footer}</p></div><div><h2>{t.editorial}</h2><Link href="/about">{lang==='id'?'Tentang kami':'About us'}</Link><Link href="/contact">{lang==='id'?'Kontak':'Contact'}</Link></div><div><h2>{t.network}</h2>{network.map(item=><Link key={item.id} href={`/categories/${item.slug}`}>{item.name}</Link>)}</div><div><h2>{t.information}</h2><Link href="/privacy">{lang==='id'?'Kebijakan Privasi':'Privacy'}</Link><Link href="/terms">{lang==='id'?'Ketentuan Layanan':'Terms'}</Link></div></div><p className="publication-copyright">© {new Date().getFullYear()} EGI Media</p></div></footer>;
+ const {data:network=[]}=useMediaNetwork();const lang=useLocale();const t=mediaCopy(lang,media.name);const footer=useTranslations('footer');
+ return <footer className="publication-footer"><div className="publication-container"><div className="publication-footer-grid"><div><strong>{media.display_name}</strong><p>{t.endorsement}</p><p>{t.footer}</p></div><div><h2>{t.editorial}</h2><Link href="/about">{footer('about')}</Link><Link href="/contact">{footer('contact')}</Link></div><div><h2>{t.network}</h2>{network.map(item=><Link key={item.id} href={`/categories/${item.slug}`}>{item.name}</Link>)}</div><div><h2>{t.information}</h2><Link href="/privacy">{footer('privacy')}</Link><Link href="/terms">{footer('terms')}</Link></div></div><p className="publication-copyright">© {new Date().getFullYear()} EGI Media</p></div></footer>;
 }

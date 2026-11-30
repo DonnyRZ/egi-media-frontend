@@ -21,7 +21,7 @@ export function VideoMetadataFields(props: VideoMetadataProps) {
       <VideoPosterFields {...props} />
       {options.programs.isError || options.categories.isError ? (
         <p role="alert" className="text-sm text-error">
-          Could not load category/program choices. Reopen the form to retry.
+          Tidak dapat memuat pilihan media/program. Buka kembali form untuk mencoba lagi.
         </p>
       ) : null}
       <MediaPreview

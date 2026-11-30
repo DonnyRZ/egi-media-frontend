@@ -11,6 +11,9 @@ const optionalUrl = z
 const optionalPosterUrl = optionalUrl.refine(value => !value || /^https?:\/\//i.test(value), "Use an HTTP or HTTPS image URL");
 
 export const articleFormSchema = z.object({
+  mediaSlot:z.enum(['automatic','lead','supporting-1','supporting-2','supporting-3']).optional(),
+  mediaVersion:z.number().int().min(1).optional(),
+  mediaCategoryId:z.string().optional(),
   title: z.string().trim().min(1, "Title is required").max(255),
   summary: z.string().trim().max(500, "Summary is too long").optional(),
   content: z
@@ -33,7 +36,6 @@ export const articleFormSchema = z.object({
   featuredImageCredit: z.string().max(500).optional(),
   featuredImage: optionalUrl,
   categoryId: z.string().optional(),
-  seriesId: z.string().optional(),
   topicId: z.string().optional(),
   tagIds: z.array(z.string()),
   placements: z.array(
@@ -96,13 +98,6 @@ export const topicFormSchema = taxonomyFormSchema.extend({
 });
 
 export type TopicFormValues = z.infer<typeof topicFormSchema>;
-
-export const seriesFormSchema = taxonomyFormSchema.extend({
-  image: optionalUrl,
-  topicId: z.string().uuid("Select a parent topic"),
-});
-
-export type SeriesFormValues = z.infer<typeof seriesFormSchema>;
 
 export const tagFormSchema = z.object({
   name: z.string().trim().min(1, "Tag name is required").max(100),
@@ -205,6 +200,7 @@ export const teamMemberFormSchema = z.object({
 export type TeamMemberFormValues = z.infer<typeof teamMemberFormSchema>;
 
 export const AD_PLACEMENTS = [
+  "MEDIA_VIRAL",
   "LEADERBOARD",
   "HERO_BELOW",
   "IN_FEED",

@@ -27,6 +27,7 @@ import type {
   ArticlePlacement,
   ArticleStatus,
   CmsArticleListItem,
+  ArticleWritePayload,
 } from "@/features/cms/types/cms.types";
 
 function errorMessage(error: unknown, fallback: string): string {
@@ -37,7 +38,7 @@ export function ArticleListView() {
   const toast = useToast();
   const { canPublish, isSuperadmin } = usePermissions();
   const currentUserId = useAuthStore((state) => state.user?.id ?? null);
-  const { changeStatus, remove, updatePlacements } = useArticleMutations();
+  const { changeStatus, remove, update } = useArticleMutations();
 
   const [page, setPage] = useState(1);
   const [status, setStatus] = useState<ArticleStatus | "">("");
@@ -125,13 +126,16 @@ export function ArticleListView() {
   async function confirmPlacements(
     placements: ArticlePlacement[],
     headlinePosition: number | null,
+    media:Pick<ArticleWritePayload,'mediaPlacement'|'mediaVersion'>,
   ) {
     if (!placementArticle) return;
     try {
-      await updatePlacements.mutateAsync({
+      await update.mutateAsync({
         id: placementArticle.id,
+        payload:{
         placements,
         headlinePosition,
+        ...media},
       });
       toast.success("Placements updated");
       setPlacementArticle(null);
@@ -265,11 +269,14 @@ export function ArticleListView() {
       />
 
       <PlacementModal
+        key={placementArticle?.id||'closed'}
+        articleId={placementArticle?.id}
+        categoryId={placementArticle?.category?.id}
         open={Boolean(placementArticle)}
         title={placementArticle?.title ?? ""}
         initialPlacements={placementArticle?.placements ?? ["latest_news"]}
         initialHeadlinePosition={placementArticle?.headlinePosition ?? null}
-        loading={updatePlacements.isPending}
+        loading={update.isPending}
         onClose={() => setPlacementArticle(null)}
         onConfirm={confirmPlacements}
       />

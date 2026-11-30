@@ -11,14 +11,12 @@ import {
 import { TaxonomySection } from "@/features/cms/components/taxonomy/TaxonomySection";
 import {
   useCmsCategories,
-  useCmsSeries,
   useCmsTags,
   useCmsTopics,
   type TaxonomyKind,
 } from "@/features/cms/hooks/useCmsTaxonomy";
 import {
   useCategoryMutations,
-  useSeriesMutations,
   useTagMutations,
   useTopicMutations,
 } from "@/features/cms/hooks/useTaxonomyMutations";
@@ -50,12 +48,10 @@ export function TaxonomyView() {
 
   const categories = useCmsCategories();
   const topics = useCmsTopics();
-  const series = useCmsSeries();
   const tags = useCmsTags();
 
   const categoryMutations = useCategoryMutations();
   const topicMutations = useTopicMutations();
-  const seriesMutations = useSeriesMutations();
   const tagMutations = useTagMutations();
 
   const [form, setForm] = useState<FormState | null>(null);
@@ -76,22 +72,10 @@ export function TaxonomyView() {
     [categories.data],
   );
 
-  const topicOptions = useMemo(
-    () =>
-      (topics.data ?? []).map((item) => ({
-        value: item.id,
-        label: item.category
-          ? `${item.name} (${item.category.name})`
-          : item.name,
-      })),
-    [topics.data],
-  );
-
-  const dataByKind = { category: categories, topic: topics, series, tag: tags };
+  const dataByKind = { category: categories, topic: topics, tag: tags };
   const mutationsByKind = {
     category: categoryMutations,
     topic: topicMutations,
-    series: seriesMutations,
     tag: tagMutations,
   };
   const dataFor = (kind: TaxonomyKind) => dataByKind[kind];
@@ -139,15 +123,6 @@ export function TaxonomyView() {
     try {
       if (kind === "tag") {
         await tagMutations.save.mutateAsync({ id, name: values.name });
-      } else if (kind === "series") {
-        if (!values.topicId) {
-          toast.error("Parent topic is required");
-          return;
-        }
-        await seriesMutations.save.mutateAsync({
-          id,
-          payload: { ...base, image: values.image, topicId: values.topicId },
-        });
       } else if (kind === "category") {
         const result = await categoryMutations.save.mutateAsync({
           id,
@@ -177,8 +152,6 @@ export function TaxonomyView() {
                   articleCount: 0,
                   categoryId: null,
                   category: null,
-                  topicId: null,
-                  topic: null,
                 },
               });
               return;
@@ -235,9 +208,7 @@ export function TaxonomyView() {
   const initialValues = useMemo(() => form?.editing ? {
     name: form.editing.name,
     description: form.editing.description ?? "",
-    image: form.editing.image ?? "",
     categoryId: form.editing.categoryId ?? "",
-    topicId: form.editing.topicId ?? "",
     translations: form.translations,
   } : undefined, [form]);
 
@@ -245,7 +216,7 @@ export function TaxonomyView() {
     <>
       <PageHeader
         title="Taxonomy"
-        description="Organize content: Category → Topic → Series → Tag. Counts show how many articles use each."
+        description="Organize content: Category → Topic and Tags. Counts show how many articles use each."
       />
 
       <div
@@ -296,13 +267,10 @@ export function TaxonomyView() {
       <TaxonomyFormModal
         open={Boolean(form)}
         title={`${form?.editing ? "Edit" : "New"} ${form ? TAXONOMY_SINGULAR[form.kind].toLowerCase() : ""}`}
-        withImage={form?.kind === "series"}
         nameOnly={form?.kind === "tag"}
         requireCategory={form?.kind === "topic"}
-        requireTopic={form?.kind === "series"}
         categoryTranslations={form?.kind === "category"}
         categoryOptions={categoryOptions}
-        topicOptions={topicOptions}
         saving={Boolean(activeMutation?.save.isPending)}
         translationState={categoryTranslations.state}
         retryingLocale={categoryTranslations.retryingLocale}

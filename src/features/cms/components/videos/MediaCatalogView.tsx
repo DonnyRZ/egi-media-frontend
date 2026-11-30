@@ -16,7 +16,7 @@ export function MediaCatalogView() {
     <>
       <PageHeader
         title="Video Programs & Collections"
-        description="Manage Original Series posters, ordered video collections and the horizontal Video hero. Empty programs/collections stay hidden on the public page."
+        description="Manage program posters, ordered video collections and the horizontal Video hero. Empty programs/collections stay hidden on the public page."
       />
       <CatalogHeroPanel model={model} />
       <CatalogTabs model={model} />

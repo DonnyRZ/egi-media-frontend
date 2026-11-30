@@ -17,6 +17,7 @@ interface ArticleAuthorDto {
 interface ArticleCategoryDto {
   id: string;
   name: string;
+  slug?: string | null;
 }
 
 interface ArticleTranslationDto {
@@ -47,6 +48,7 @@ export interface ArticleListItemDto {
 
 export interface ArticleDetailDto extends ArticleListItemDto {
   content: string;
+  topics?: {id: string; name: string; slug: string | null}[];
   view_count?: number;
   share_count?: number;
   default_locale?: ContentLocale;
@@ -90,7 +92,7 @@ export function mapArticleDto(dto: ArticleListItemDto): Article {
       fullName: PUBLIC_ARTICLE_AUTHOR_NAME,
     },
     category: dto.category
-      ? { id: dto.category.id, name: dto.category.name }
+      ? { id: dto.category.id, name: dto.category.name, ...(dto.category.slug ? {slug: dto.category.slug} : {}) }
       : null,
     readingTimeMinutes: typeof dto.reading_time_minutes === "number" && Number.isFinite(dto.reading_time_minutes) && dto.reading_time_minutes > 0
       ? Math.ceil(dto.reading_time_minutes) : null,
@@ -113,6 +115,7 @@ export function mapArticleDetailDto(dto: ArticleDetailDto): ArticleDetail {
   return {
     ...base,
     content: dto.content,
+    topics: (dto.topics ?? []).filter((topic): topic is {id: string; name: string; slug: string} => Boolean(topic.slug)),
     viewCount: dto.view_count ?? 0,
     shareCount: dto.share_count ?? 0,
     readingTimeMinutes: base.readingTimeMinutes ?? calculateReadingTime(dto.content),

@@ -26,11 +26,10 @@ export function usePermissions() {
     // Publish / schedule / archive are superadmin-only. Authors may only submit
     // for review (draft <-> review), matching the backend transition guard.
     canPublish: isSuperadmin,
-    // All taxonomy (category / topic / tag / series) is defined and managed by
+    // Taxonomy (category / topic / tag) is defined and managed by
     // superadmin; authors only select from what exists.
     canManageTaxonomy: isSuperadmin,
     canManageTags: isSuperadmin,
-    canManageSeries: isSuperadmin,
     // User directory is admin-only. Authors must not see or open /cms/users.
     canViewUsers: isElevated,
     canManageUsers: isSuperadmin,

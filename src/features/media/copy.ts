@@ -1,0 +1,11 @@
+export const MEDIA_COPY={
+ id:{viral:'Viral',page:'Halaman {current} dari {total}',search:'Cari',menu:'Buka menu',navigation:'Navigasi media',network:'Jejaring EGI Media',endorsement:'Bagian dari EGI Media',home:'Beranda',highlights:'Sorotan',latest:'Perkembangan Terbaru',more:'Muat berita lainnya',view:'Lihat semua',videos:'Video Teknologi',loading:'Memuat liputan…',retry:'Coba lagi',stale:'Pembaruan belum berhasil. Liputan terakhir tetap ditampilkan.',footer:'Sumber berita teknologi untuk memahami perubahan.',editorial:'Redaksi',information:'Informasi'},
+ en:{viral:'Viral',page:'Page {current} of {total}',search:'Search',menu:'Menu',navigation:'Publication navigation',network:'EGI Media Network',endorsement:'Part of EGI Media',home:'Home',highlights:'Highlights',latest:'Latest Developments',more:'Load more stories',view:'View all',videos:'Technology Videos',loading:'Loading coverage…',retry:'Try again',stale:'Refresh failed. Showing the latest available coverage.',footer:'Technology journalism to understand a changing world.',editorial:'Newsroom',information:'Information'},
+ uz:{viral:'Ommabop',page:'{total} sahifadan {current}-sahifa',search:'Qidirish',menu:'Menyu',navigation:'Media navigatsiyasi',network:'EGI Media tarmog‘i',endorsement:'EGI Media tarkibida',home:'Bosh sahifa',highlights:'Saralangan',latest:'So‘nggi yangiliklar',more:'Yana yangiliklar',view:'Barchasi',videos:'Texnologiya videolari',loading:'Yangiliklar yuklanmoqda…',retry:'Qayta urinish',stale:'Yangilash amalga oshmadi. Oxirgi ma’lumotlar ko‘rsatilmoqda.',footer:'O‘zgarishlarni tushunish uchun texnologiya jurnalistikasi.',editorial:'Tahririyat',information:'Ma’lumot'},
+} as const;
+export function mediaCopy(locale:string,mediaName?:string){
+ const base=MEDIA_COPY[locale as keyof typeof MEDIA_COPY]||MEDIA_COPY.id;
+ return {...base,
+  ...(mediaName?{videos:locale==='en'?`${mediaName} Videos`:locale==='uz'?`${mediaName} videolari`:`Video ${mediaName}`,footer:locale==='en'?'Journalism to understand a changing world.':locale==='uz'?'O‘zgarishlarni tushunish uchun jurnalistika.':'Jurnalisme untuk memahami perubahan.'}:{}),
+  topics:({id:'Topik',en:'Topics',uz:'Mavzular'} as Record<string,string>)[locale]||'Topik'};
+}

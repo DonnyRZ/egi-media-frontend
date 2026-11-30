@@ -47,13 +47,6 @@ export interface TopicWritePayload extends TaxonomyWritePayload {
   categoryId: string;
 }
 
-export interface SeriesWritePayload {
-  name: string;
-  description?: string | null;
-  image?: string | null;
-  topicId: string;
-}
-
 export interface CmsTaxonomyParent {
   id: string;
   name: string;
@@ -69,8 +62,6 @@ export interface CmsTaxonomyItem {
   articleCount: number;
   categoryId: string | null;
   category: CmsTaxonomyParent | null;
-  topicId: string | null;
-  topic: CmsTaxonomyParent | null;
 }
 
 interface TaxonomyParentDto {
@@ -88,8 +79,6 @@ interface TaxonomyItemDto {
   article_count?: number | null;
   category_id?: string | null;
   category?: TaxonomyParentDto | null;
-  topic_id?: string | null;
-  topic?: TaxonomyParentDto | null;
 }
 
 function mapParent(dto: TaxonomyParentDto | null | undefined): CmsTaxonomyParent | null {
@@ -113,15 +102,12 @@ async function fetchTaxonomyList(
     articleCount: dto.article_count ?? 0,
     categoryId: dto.category_id ?? dto.category?.id ?? null,
     category: mapParent(dto.category),
-    topicId: dto.topic_id ?? dto.topic?.id ?? null,
-    topic: mapParent(dto.topic),
   }));
 }
 
 export const fetchCmsCategories = () =>
   fetchTaxonomyList(API_ENDPOINTS.categories);
 export const fetchCmsTopics = () => fetchTaxonomyList(API_ENDPOINTS.topics);
-export const fetchCmsSeries = () => fetchTaxonomyList(API_ENDPOINTS.series);
 export const fetchCmsTags = () => fetchTaxonomyList(API_ENDPOINTS.tags);
 
 export async function createCategory(
@@ -241,29 +227,4 @@ export async function updateTag(id: string, name: string): Promise<Tag> {
 
 export async function deleteTag(id: string): Promise<void> {
   await axiosClient.delete(API_ENDPOINTS.tagById(id));
-}
-
-export async function createSeries(payload: SeriesWritePayload): Promise<void> {
-  await axiosClient.post(API_ENDPOINTS.series, {
-    name: payload.name,
-    description: payload.description ?? "",
-    image: payload.image || undefined,
-    topic_id: payload.topicId,
-  });
-}
-
-export async function updateSeries(
-  id: string,
-  payload: SeriesWritePayload,
-): Promise<void> {
-  await axiosClient.put(API_ENDPOINTS.seriesById(id), {
-    name: payload.name,
-    description: payload.description ?? "",
-    image: payload.image || undefined,
-    topic_id: payload.topicId,
-  });
-}
-
-export async function deleteSeries(id: string): Promise<void> {
-  await axiosClient.delete(API_ENDPOINTS.seriesById(id));
 }

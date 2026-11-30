@@ -5,18 +5,14 @@ import { useMutation, useQueryClient, type QueryKey } from "@tanstack/react-quer
 import { CMS_QUERY_KEYS } from "@/features/cms/constants/cms.constants";
 import {
   createCategory,
-  createSeries,
   createTag,
   createTopic,
   deleteCategory,
-  deleteSeries,
   deleteTag,
   deleteTopic,
   updateCategory,
-  updateSeries,
   updateTag,
   updateTopic,
-  type SeriesWritePayload,
   type TaxonomyWritePayload,
   type TopicWritePayload,
 } from "@/features/cms/services/cms-taxonomy.service";
@@ -67,13 +63,6 @@ export function useTopicMutations() {
   return useResourceMutations<TopicWritePayload>(
     [CMS_QUERY_KEYS.topics.all, CMS_QUERY_KEYS.taxonomy.topics],
     { create: createTopic, update: updateTopic, remove: deleteTopic },
-  );
-}
-
-export function useSeriesMutations() {
-  return useResourceMutations<SeriesWritePayload>(
-    [CMS_QUERY_KEYS.series.all, CMS_QUERY_KEYS.taxonomy.series],
-    { create: createSeries, update: updateSeries, remove: deleteSeries },
   );
 }
 

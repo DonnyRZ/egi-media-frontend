@@ -57,12 +57,6 @@ export const Icons = {
       <circle cx="7.5" cy="7.5" r="1" />
     </Base>
   ),
-  series: (p: IconProps) => (
-    <Base {...p}>
-      <rect x="3" y="5" width="14" height="14" rx="1" />
-      <path d="M17 8h4v11H8" />
-    </Base>
-  ),
   media: (p: IconProps) => (
     <Base {...p}>
       <rect x="3" y="4" width="18" height="16" rx="1" />

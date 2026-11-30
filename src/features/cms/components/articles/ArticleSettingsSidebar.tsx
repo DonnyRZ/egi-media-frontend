@@ -11,50 +11,45 @@ import { MultiSelect, type Option } from "@/features/cms/components/ui/MultiSele
 import { FeaturedImagePicker } from "@/features/cms/components/media/FeaturedImagePicker";
 import {
   useCascadingTaxonomyOptions,
-  type SeriesOption,
   type TopicOption,
 } from "@/features/cms/hooks/useCascadingTaxonomyOptions";
 import type { ArticleFormValues } from "@/features/cms/schemas/cms.schemas";
+import {ArticleMediaFields} from './ArticleMediaFields';
 
 interface ArticleSettingsSidebarProps {
+  articleId?:string;
   control: Control<ArticleFormValues>;
   errors: FieldErrors<ArticleFormValues>;
   setValue: UseFormSetValue<ArticleFormValues>;
   categories: Option[];
-  series: SeriesOption[];
   topics: TopicOption[];
   tags: Option[];
 }
 
 export function ArticleSettingsSidebar({
+  articleId,
   control,
   errors,
   setValue,
   categories,
-  series,
   topics,
   tags,
 }: ArticleSettingsSidebarProps) {
   const mediaValues=useWatch({control});
   const categoryId = useWatch({ control, name: "categoryId" });
-  const topicId = useWatch({ control, name: "topicId" });
   const headlinePosition = useWatch({ control, name: "headlinePosition" });
   const {
     filteredTopics,
-    filteredSeries,
     topicsDisabled,
-    seriesDisabled,
   } = useCascadingTaxonomyOptions({
     categoryId,
-    topicId,
     topics,
-    series,
   });
 
   return (
     <>
       <Card>
-        <CardHeader title="Placement" />
+        <CardHeader title="Homepage EGI" />
         <CardBody>
           <Field
             label="Where this article appears"
@@ -79,6 +74,7 @@ export function ArticleSettingsSidebar({
         </CardBody>
       </Card>
 
+      <ArticleMediaFields control={control} setValue={setValue} articleId={articleId}/>
       <Card>
         <CardHeader title="Organize" />
         <CardBody className="space-y-5">
@@ -96,20 +92,21 @@ export function ArticleSettingsSidebar({
           </Field>
 
           <ImageMetadataFields values={mediaValues} onChange={(key,value)=>setValue(key,value,{shouldDirty:true,shouldValidate:true})} src={mediaValues.featuredImage||null} title={mediaValues.title||""} summary={mediaValues.summary}/>
-          <Field label="Category" htmlFor="category">
+          <Field label="Media" htmlFor="category">
             <Controller
               control={control}
               name="categoryId"
               render={({ field }) => (
                 <Select
                   id="category"
-                  placeholder="Select category"
+                  placeholder="Pilih media"
                   options={categories}
                   value={field.value ?? ""}
                   onChange={(event) => {
+                    if(articleId&&field.value&&field.value!==event.target.value&&!window.confirm('Pindah media akan menghapus penempatan editorial lama setelah disimpan. Lanjutkan?'))return;
                     field.onChange(event.target.value);
                     setValue("topicId", "");
-                    setValue("seriesId", "");
+                    setValue('mediaSlot',undefined);setValue('mediaVersion',undefined);
                   }}
                 />
               )}
@@ -121,8 +118,8 @@ export function ArticleSettingsSidebar({
             htmlFor="topic"
             hint={
               topicsDisabled
-                ? "Select a category first"
-                : "Only topics under the selected category"
+                ? "Pilih media terlebih dahulu"
+                : "Topik dari media yang dipilih"
             }
           >
             <Controller
@@ -133,41 +130,11 @@ export function ArticleSettingsSidebar({
                   id="topic"
                   disabled={topicsDisabled}
                   placeholder={
-                    topicsDisabled ? "Select a category first" : "Select topic"
+                    topicsDisabled ? "Pilih media terlebih dahulu" : "Pilih topik"
                   }
                   options={filteredTopics}
                   value={field.value ?? ""}
-                  onChange={(event) => {
-                    field.onChange(event.target.value);
-                    setValue("seriesId", "");
-                  }}
-                />
-              )}
-            />
-          </Field>
-
-          <Field
-            label="Series"
-            htmlFor="series"
-            hint={
-              seriesDisabled
-                ? "Select a topic first"
-                : "Only series under the selected topic"
-            }
-          >
-            <Controller
-              control={control}
-              name="seriesId"
-              render={({ field }) => (
-                <Select
-                  id="series"
-                  disabled={seriesDisabled}
-                  placeholder={
-                    seriesDisabled ? "Select a topic first" : "No series"
-                  }
-                  options={filteredSeries}
-                  value={field.value ?? ""}
-                  onChange={field.onChange}
+                  onChange={(event) => field.onChange(event.target.value)}
                 />
               )}
             />

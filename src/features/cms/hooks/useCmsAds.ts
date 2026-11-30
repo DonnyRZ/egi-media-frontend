@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  keepPreviousData,
   useMutation,
   useQuery,
   useQueryClient,
@@ -20,7 +19,6 @@ export function useCmsAds(params: CmsAdsParams) {
   return useQuery({
     queryKey: CMS_QUERY_KEYS.ads.list(params),
     queryFn: () => fetchCmsAds(params),
-    placeholderData: keepPreviousData,
   });
 }
 

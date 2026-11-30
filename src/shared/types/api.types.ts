@@ -41,7 +41,6 @@ export interface ArticleListParams {
   topic_id?: string;
   tag_id?: string;
   author_id?: string;
-  series_id?: string;
   /** Public homepage section filter (independent of article status). */
   placement?: ArticlePlacement;
   sort?: ArticleSort;
@@ -49,14 +48,6 @@ export interface ArticleListParams {
 }
 
 export interface TaxonomyListParams {
-  page?: number;
-  limit?: number;
-  search?: string;
-  lang?: "id" | "en" | "uz";
-}
-
-export interface SeriesListParams {
-  topic_id?: string;
   page?: number;
   limit?: number;
   search?: string;

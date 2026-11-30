@@ -36,10 +36,12 @@ function mapAd(dto: PublicAdDto): PublicAd {
 
 export async function fetchActiveAdsByPlacement(
   placement: AdPlacement,
+  scope: 'homepage'|'category'='homepage',
+  categoryId?: string,
 ): Promise<PublicAd[]> {
   const response = await axiosClient.get<{ data: PublicAdDto[] }>(
     API_ENDPOINTS.adsActive,
-    { params: { placement } },
+    { params: { placement,scope,category_id:scope==='category'?categoryId:undefined } },
   );
   return (response.data?.data ?? []).map(mapAd);
 }

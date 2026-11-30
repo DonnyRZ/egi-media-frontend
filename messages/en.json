@@ -1,8 +1,8 @@
 {
   "metadata": {
     "siteDescription": "Premium digital news platform delivering editorial insights with clarity, depth, and professionalism.",
-    "aboutTitle": "About Us",
-    "aboutDescription": "EGI Media bridges dynamic visual content with sharp literacy through podcasts, videos, and articles on Politics, Technology, Sport, Entertainment, and Travel.",
+    "aboutTitle": "Editorial Team",
+    "aboutDescription": "The EGI Media editorial team: Editorial Board, Newsroom, Video Editor, and Multimedia.",
     "contactTitle": "Contact",
     "contactDescription": "Get in touch with EGI Media — studio address, phone, email, and map at Oscorp Building, Kebayoran Baru, South Jakarta.",
     "termsTitle": "Terms of Service",
@@ -16,8 +16,6 @@
     "articleFallbackTitle": "Article",
     "videosTitle": "Videos",
     "videosDescription": "Watch EGI Media video reporting, interviews, and visual analysis — with publish dates and full descriptions.",
-    "seriesTitle": "Series",
-    "seriesDescription": "EGI Media deep-dive editorial series — with descriptions, dates, and related articles.",
     "columnsTitle": "Columns",
     "columnsDescription": "Opinion and analysis from EGI Media contributors — published after editorial review.",
     "columnsWriteTitle": "Write a Column",
@@ -73,13 +71,13 @@
     "nav": {
       "home": "Home",
       "business": "Business",
+      "lifestyle": "Lifestyle",
+      "health": "Health",
+      "law": "Law",
       "technology": "Technology",
       "politics": "Politics",
-      "sports": "Sports",
       "entertainment": "Entertainment",
       "column": "Column",
-      "egiNews": "EGI News",
-      "series": "Series",
       "videos": "Videos"
     },
     "topicPreferences": "Topic Preferences"
@@ -297,7 +295,7 @@
   "topicSubscriptionsPage": {
     "kicker": "Preferences",
     "headline": "Subscribe to topics you care about",
-    "lede": "Topic subscriptions power your For You feed. Series and tags under each topic are included automatically.",
+    "lede": "Topic subscriptions power your For You feed. Tags under each topic are included automatically.",
     "listingHeading": "Available topics",
     "subscribedCount": "{count} subscribed",
     "topicCount": "{count} topics",
@@ -318,32 +316,6 @@
   "topics": {
     "title": "By Topic",
     "subtitle": "Selected articles curated by coverage topic."
-  },
-  "series": {
-    "title": "Featured Series",
-    "subtitle": "Deep-dive editorial collections curated by our newsroom.",
-    "empty": "Series will appear here once published.",
-    "kicker": "Series"
-  },
-  "seriesPage": {
-    "kicker": "Series",
-    "headline": "Deep-dive editorial collections",
-    "lede": "Newsroom-curated series — built for readers who need context, depth, and continuity across stories.",
-    "listingHeading": "Series library",
-    "featuredKicker": "Featured",
-    "allSeries": "All series",
-    "seriesCount": "{count} series",
-    "truncatedCount": "Showing {shown} of {total} series",
-    "revealMoreGroups": "Show {count} more topics",
-    "seriesInTopic": "{count} series",
-    "ungroupedTopic": "Other series",
-    "browseTopic": "Browse topic",
-    "readSeries": "Read series",
-    "backToSeries": "All series",
-    "articlesInSeries": "Articles in this series",
-    "noArticles": "No articles in this series yet.",
-    "notFound": "Series not found.",
-    "empty": "No series have been published yet."
   },
   "columnsPage": {
     "kicker": "Column",
@@ -522,6 +494,17 @@
     "notFound": "Category not found."
   },
   "topicsPage": {
+    "breadcrumbLabel": "Topic breadcrumb",
+    "followTopic": "Follow topic",
+    "following": "Following",
+    "followProcessing": "Processing…",
+    "backToMedia": "Back to {media}",
+    "chooseAnotherTopic": "Choose another topic to continue reading.",
+    "noArticlesTitle": "Coverage coming soon",
+    "openingLabel": "Top {topic} stories",
+    "newsHeading": "{topic} news",
+    "showingCount": "Showing {count} {count, plural, one {article} other {articles}}",
+    "loadingArticles": "Loading articles…",
     "kicker": "Topics",
     "headline": "Coverage curated by theme",
     "lede": "Topic hubs that gather related reporting across desks — for readers who follow a story through its threads.",
@@ -600,7 +583,7 @@
     "company": "Company",
     "legal": "Legal",
     "followUs": "Follow Us",
-    "about": "About",
+    "about": "Editorial Team",
     "contact": "Contact",
     "profesional": "EGI Media Professional",
     "privacy": "Privacy Policy",
@@ -701,6 +684,13 @@
     "errorMessage": "We could not load this section. Please try again."
   },
   "about": {
+    "directory": {
+      "title": "EGI Media Editorial Team",
+      "board": "Editorial Board",
+      "newsroom": "Newsroom",
+      "video": "Video Editor",
+      "multimedia": "Multimedia"
+    },
     "kicker": "About Us",
     "headline": "An honest space for discussion, bridging dynamic visuals with sharp literacy.",
     "lede": "EGI Media was born from a passion to create a collaborative space for exploring diverse perspectives without being patronizing.",
@@ -966,6 +956,9 @@
     ]
   },
   "article": {
+    "breadcrumbLabel": "Article breadcrumb",
+    "articleTopicsLabel": "Article topics",
+    "backToCoverage": "Back to {name}",
     "publishedOn": "Published {date}",
     "shareTitle": "Share",
     "saveTitle": "Save",
@@ -1154,7 +1147,6 @@
     "searchSubmit": "Search",
     "headline": "Latest News",
     "categories": "Categories",
-    "series": "Series",
     "columns": "Opinion",
     "saved": "Saved",
     "forYou": "For You",
@@ -1169,5 +1161,12 @@
     "refreshError": "Unable to refresh. Showing the last available stories.",
     "retry": "Retry",
     "carouselLabel": "Selected stories"
+  },
+  "homepageDesign": {
+    "topStories": "Top stories",
+    "categoryCoverage": "Category coverage",
+    "signInPrompt": "Sign in for news recommendations tailored to your interests.",
+    "signInNow": "Sign in",
+    "topics": "Topics"
   }
 }

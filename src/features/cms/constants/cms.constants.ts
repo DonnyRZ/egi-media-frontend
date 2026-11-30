@@ -98,11 +98,9 @@ export const CMS_QUERY_KEYS = {
   categories: { all: ["cms", "categories"] as const },
   topics: { all: ["cms", "topics"] as const },
   tags: { all: ["cms", "tags"] as const },
-  series: { all: ["cms", "series"] as const },
   taxonomy: {
     categories: ["cms", "taxonomy", "categories"] as const,
     topics: ["cms", "taxonomy", "topics"] as const,
-    series: ["cms", "taxonomy", "series"] as const,
     tags: ["cms", "taxonomy", "tags"] as const,
     articles: (kind: string, id: string) =>
       ["cms", "taxonomy", "articles", kind, id] as const,

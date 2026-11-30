@@ -40,8 +40,6 @@ export const API_ENDPOINTS = {
   myTopicById: (id: string) => `/api/v1/users/me/topics/${id}`,
   tags: "/api/v1/tags",
   tagById: (id: string) => `/api/v1/tags/${id}`,
-  series: "/api/v1/series",
-  seriesById: (id: string) => `/api/v1/series/${id}`,
   users: "/api/v1/users",
   userById: (id: string) => `/api/v1/users/${id}`,
   adminUsers: "/api/v1/admin/users",

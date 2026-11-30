@@ -1,8 +1,8 @@
 {
   "metadata": {
     "siteDescription": "Platform berita digital premium yang menyajikan wawasan editorial dengan kejelasan, kedalaman, dan profesionalisme.",
-    "aboutTitle": "Tentang Kami",
-    "aboutDescription": "EGI Media menjembatani konten visual yang dinamis dengan literasi yang tajam melalui podcast, video, dan artikel seputar Politik, Teknologi, Sport, Hiburan, dan Wisata.",
+    "aboutTitle": "Redaksi",
+    "aboutDescription": "Susunan redaksi EGI Media: Dewan Redaksi, Redaksi, Editor Video, dan Multimedia.",
     "contactTitle": "Kontak",
     "contactDescription": "Hubungi EGI Media — alamat studio, telepon, email, dan lokasi di Oscorp Building, Kebayoran Baru, Jakarta Selatan.",
     "termsTitle": "Ketentuan Layanan",
@@ -16,8 +16,6 @@
     "articleFallbackTitle": "Artikel",
     "videosTitle": "Video",
     "videosDescription": "Tonton liputan video, wawancara, dan analisis visual EGI Media — dengan tanggal terbit dan deskripsi lengkap.",
-    "seriesTitle": "Seri",
-    "seriesDescription": "Koleksi editorial mendalam EGI Media — seri liputan dengan deskripsi, tanggal, dan artikel terkait.",
     "columnsTitle": "Kolom",
     "columnsDescription": "Opini dan analisis dari kontributor EGI Media — dipublikasikan setelah ditinjau redaksi.",
     "columnsWriteTitle": "Tulis Kolom",
@@ -73,13 +71,13 @@
     "nav": {
       "home": "Beranda",
       "business": "Bisnis",
+      "lifestyle": "Gaya Hidup",
+      "health": "Kesehatan",
+      "law": "Hukum",
       "technology": "Teknologi",
       "politics": "Politik",
-      "sports": "Olahraga",
       "entertainment": "Hiburan",
       "column": "Kolom",
-      "egiNews": "Berita EGI",
-      "series": "Seri",
       "videos": "Video"
     },
     "topicPreferences": "Preferensi Topik"
@@ -297,7 +295,7 @@
   "topicSubscriptionsPage": {
     "kicker": "Preferensi",
     "headline": "Berlangganan topik yang Anda pedulikan",
-    "lede": "Langganan topik menggerakkan feed Untuk Anda. Series dan tag di bawah setiap topik ikut tercakup.",
+    "lede": "Langganan topik menggerakkan feed Untuk Anda. Tag di bawah setiap topik ikut tercakup.",
     "listingHeading": "Topik tersedia",
     "subscribedCount": "{count} dilanggan",
     "topicCount": "{count} topik",
@@ -318,32 +316,6 @@
   "topics": {
     "title": "Berdasarkan Topik",
     "subtitle": "Artikel pilihan yang dikurasi menurut topik liputan."
-  },
-  "series": {
-    "title": "Seri Pilihan",
-    "subtitle": "Koleksi editorial mendalam yang dikurasi oleh ruang redaksi kami.",
-    "empty": "Seri akan muncul di sini setelah dipublikasikan.",
-    "kicker": "Seri"
-  },
-  "seriesPage": {
-    "kicker": "Seri",
-    "headline": "Koleksi editorial mendalam",
-    "lede": "Seri liputan yang dikurasi ruang redaksi — disusun untuk pembaca yang membutuhkan konteks, kedalaman, dan kelanjutan cerita.",
-    "listingHeading": "Daftar seri",
-    "featuredKicker": "Unggulan",
-    "allSeries": "Semua seri",
-    "seriesCount": "{count} seri",
-    "truncatedCount": "Menampilkan {shown} dari {total} seri",
-    "revealMoreGroups": "Tampilkan {count} topik lainnya",
-    "seriesInTopic": "{count} seri",
-    "ungroupedTopic": "Seri lainnya",
-    "browseTopic": "Jelajahi topik",
-    "readSeries": "Baca seri",
-    "backToSeries": "Semua seri",
-    "articlesInSeries": "Artikel dalam seri",
-    "noArticles": "Belum ada artikel dalam seri ini.",
-    "notFound": "Seri tidak ditemukan.",
-    "empty": "Belum ada seri yang dipublikasikan."
   },
   "columnsPage": {
     "kicker": "Kolom",
@@ -522,6 +494,17 @@
     "notFound": "Kategori tidak ditemukan."
   },
   "topicsPage": {
+    "breadcrumbLabel": "Jejak navigasi topik",
+    "followTopic": "Ikuti topik",
+    "following": "Mengikuti",
+    "followProcessing": "Memproses…",
+    "backToMedia": "Kembali ke {media}",
+    "chooseAnotherTopic": "Pilih topik lain untuk melanjutkan membaca.",
+    "noArticlesTitle": "Liputan segera hadir",
+    "openingLabel": "Berita utama {topic}",
+    "newsHeading": "Berita {topic}",
+    "showingCount": "Menampilkan {count} artikel",
+    "loadingArticles": "Memuat artikel…",
     "kicker": "Topik",
     "headline": "Liputan yang dikurasi menurut tema",
     "lede": "Hub topik yang menghimpun liputan terkait lintas desk — untuk pembaca yang mengikuti cerita melalui benang merahnya.",
@@ -600,7 +583,7 @@
     "company": "Perusahaan",
     "legal": "Legal",
     "followUs": "Ikuti Kami",
-    "about": "Tentang",
+    "about": "Redaksi",
     "contact": "Kontak",
     "profesional": "EGI Media Professional",
     "privacy": "Kebijakan Privasi",
@@ -701,6 +684,13 @@
     "errorMessage": "Kami tidak dapat memuat bagian ini. Silakan coba lagi."
   },
   "about": {
+    "directory": {
+      "title": "Redaksi EGI Media",
+      "board": "Dewan Redaksi",
+      "newsroom": "Redaksi",
+      "video": "Editor Video",
+      "multimedia": "Multimedia"
+    },
     "kicker": "Tentang Kami",
     "headline": "Ruang diskusi yang jujur, menjembatani konten visual dan literasi yang tajam.",
     "lede": "EGI Media lahir dari semangat menciptakan wadah kolaborasi untuk mengolah beragam sudut pandang tanpa kesan menggurui.",
@@ -966,6 +956,9 @@
     ]
   },
   "article": {
+    "breadcrumbLabel": "Jejak navigasi artikel",
+    "articleTopicsLabel": "Topik artikel",
+    "backToCoverage": "Kembali ke {name}",
     "publishedOn": "Dipublikasikan {date}",
     "shareTitle": "Bagikan",
     "saveTitle": "Simpan",
@@ -1154,7 +1147,6 @@
     "searchSubmit": "Cari",
     "headline": "Berita Terbaru",
     "categories": "Kategori",
-    "series": "Seri",
     "columns": "Kolom",
     "saved": "Tersimpan",
     "forYou": "Untuk Anda",
@@ -1169,5 +1161,12 @@
     "refreshError": "Pembaruan belum berhasil. Artikel terakhir tetap ditampilkan.",
     "retry": "Coba lagi",
     "carouselLabel": "Pilihan berita"
+  },
+  "homepageDesign": {
+    "topStories": "Berita utama",
+    "categoryCoverage": "Liputan kategori",
+    "signInPrompt": "Masuk untuk mendapatkan rekomendasi berita sesuai minat Anda.",
+    "signInNow": "Masuk Sekarang",
+    "topics": "Topik"
   }
 }

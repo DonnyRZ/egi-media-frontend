@@ -21,6 +21,10 @@ export function useArticleMutations() {
   const queryClient = useQueryClient();
 
   const invalidate = () => {
+    void queryClient.invalidateQueries({queryKey:['media']});
+    void queryClient.invalidateQueries({queryKey:['cms','media-editor-profile']});
+    void queryClient.invalidateQueries({queryKey:['cms','media']});
+    void queryClient.invalidateQueries({queryKey:['cms','media-article-position']});
     void queryClient.invalidateQueries({
       queryKey: CMS_QUERY_KEYS.articles.all,
     });
@@ -47,7 +51,7 @@ export function useArticleMutations() {
   });
 
   const update = useMutation({
-    mutationFn: ({ id, payload }: { id: string; payload: ArticleWritePayload }) =>
+    mutationFn: ({ id, payload }: { id: string; payload: Partial<ArticleWritePayload> }) =>
       updateArticle(id, payload),
     onSuccess: invalidate,
   });

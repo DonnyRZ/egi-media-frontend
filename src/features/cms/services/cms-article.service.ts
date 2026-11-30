@@ -56,7 +56,6 @@ export interface ManageArticlesParams extends CmsMyArticlesParams {
   categoryId?: string;
   topicId?: string;
   tagId?: string;
-  seriesId?: string;
 }
 
 export async function fetchManageArticles(
@@ -73,7 +72,6 @@ export async function fetchManageArticles(
       category_id: params.categoryId || undefined,
       topic_id: params.topicId || undefined,
       tag_id: params.tagId || undefined,
-      series_id: params.seriesId || undefined,
     },
   });
 
@@ -96,8 +94,10 @@ export async function fetchCmsArticleById(
   return mapCmsArticleDetail(response.data.data);
 }
 
-function toArticleDto(payload: ArticleWritePayload) {
+function toArticleDto(payload: Partial<ArticleWritePayload>) {
   const dto: Record<string, unknown> = {};
+  if(payload.mediaPlacement!==undefined){dto.media_placement=payload.mediaPlacement;dto.media_version=payload.mediaVersion;}
+  if(payload.headlinePosition!==undefined)dto.headline_position=payload.headlinePosition;
   if (payload.title !== undefined) dto.title = payload.title;
   if (payload.content !== undefined) dto.content = payload.content;
   if (payload.summary !== undefined) dto.summary = payload.summary;
@@ -107,7 +107,6 @@ function toArticleDto(payload: ArticleWritePayload) {
   if(payload.featuredImageCaption !== undefined) dto.featured_image_caption=payload.featuredImageCaption||null;
   if(payload.featuredImageCredit !== undefined) dto.featured_image_credit=payload.featuredImageCredit||null;
   if (payload.categoryId !== undefined) dto.category_id = payload.categoryId;
-  if (payload.seriesId !== undefined) dto.series_id = payload.seriesId;
   if (payload.status !== undefined) dto.status = payload.status;
   if (payload.publishedAt !== undefined) dto.published_at = payload.publishedAt;
   if (payload.topicId !== undefined) dto.topic_id = payload.topicId || null;
@@ -131,7 +130,7 @@ export async function createArticle(
 
 export async function updateArticle(
   id: string,
-  payload: ArticleWritePayload,
+  payload: Partial<ArticleWritePayload>,
 ): Promise<void> {
   await axiosClient.put(API_ENDPOINTS.articleById(id), toArticleDto(payload));
 }

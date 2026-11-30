@@ -1,6 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import {useForm,useWatch} from 'react-hook-form';
+import {ArticleMediaFields,placementValue} from './ArticleMediaFields';
+import type {ArticleFormValues} from '../../schemas/cms.schemas';
+import type {ArticleWritePayload} from '../../types/cms.types';
 
 import { PlacementCheckboxes } from "@/features/cms/components/articles/PlacementCheckboxes";
 import { Button } from "@/features/cms/components/ui/Button";
@@ -9,6 +13,8 @@ import type { ArticlePlacement } from "@/features/cms/types/cms.types";
 
 interface PlacementModalProps {
   open: boolean;
+  articleId?:string;
+  categoryId?:string;
   title: string;
   initialPlacements: ArticlePlacement[];
   initialHeadlinePosition?: number | null;
@@ -17,11 +23,13 @@ interface PlacementModalProps {
   onConfirm: (
     placements: ArticlePlacement[],
     headlinePosition: number | null,
+    media:Pick<ArticleWritePayload,'mediaPlacement'|'mediaVersion'>,
   ) => void;
 }
 
 export function PlacementModal({
   open,
+  articleId,categoryId,
   title,
   initialPlacements,
   initialHeadlinePosition = null,
@@ -29,6 +37,9 @@ export function PlacementModal({
   onClose,
   onConfirm,
 }: PlacementModalProps) {
+  const {control,setValue,getValues}=useForm<ArticleFormValues>({defaultValues:{categoryId}});
+  const version=useWatch({control,name:'mediaVersion'});
+  useEffect(()=>{setValue('categoryId',categoryId);},[categoryId,setValue]);
   const [placements, setPlacements] =
     useState<ArticlePlacement[]>(initialPlacements);
   const [headlinePosition, setHeadlinePosition] = useState<number | null>(
@@ -53,7 +64,8 @@ export function PlacementModal({
             Cancel
           </Button>
           <Button
-            onClick={() => onConfirm(placements, headlinePosition)}
+            disabled={Boolean(categoryId)&&version===undefined}
+            onClick={() => onConfirm(placements, headlinePosition,categoryId?{mediaPlacement:placementValue(getValues('mediaSlot')),mediaVersion:version}:{})}
             loading={loading}
           >
             Save placements
@@ -75,6 +87,7 @@ export function PlacementModal({
         onChange={setPlacements}
         onHeadlinePositionChange={setHeadlinePosition}
       />
+      {open?<ArticleMediaFields control={control} setValue={setValue} articleId={articleId}/>:null}
     </Modal>
   );
 }

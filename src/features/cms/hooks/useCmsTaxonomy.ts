@@ -5,7 +5,6 @@ import { useQuery } from "@tanstack/react-query";
 import { CMS_QUERY_KEYS } from "@/features/cms/constants/cms.constants";
 import {
   fetchCmsCategories,
-  fetchCmsSeries,
   fetchCmsTags,
   fetchCmsTopics,
 } from "@/features/cms/services/cms-taxonomy.service";
@@ -29,14 +28,6 @@ export function useCmsTopics() {
   });
 }
 
-export function useCmsSeries() {
-  return useQuery({
-    queryKey: CMS_QUERY_KEYS.taxonomy.series,
-    queryFn: fetchCmsSeries,
-    staleTime: STALE,
-  });
-}
-
 export function useCmsTags() {
   return useQuery({
     queryKey: CMS_QUERY_KEYS.taxonomy.tags,
@@ -45,7 +36,7 @@ export function useCmsTags() {
   });
 }
 
-export type TaxonomyKind = "category" | "topic" | "series" | "tag";
+export type TaxonomyKind = "category" | "topic" | "tag";
 
 /** Articles belonging to a given taxonomy item, loaded lazily on expand. */
 export function useTaxonomyArticles(
@@ -61,7 +52,6 @@ export function useTaxonomyArticles(
         limit: 50,
         categoryId: kind === "category" ? id : undefined,
         topicId: kind === "topic" ? id : undefined,
-        seriesId: kind === "series" ? id : undefined,
         tagId: kind === "tag" ? id : undefined,
       }),
     enabled,

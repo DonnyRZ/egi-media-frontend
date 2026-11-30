@@ -1,8 +1,8 @@
 {
   "metadata": {
     "siteDescription": "Aniqlik, chuqurlik va professionallik bilan tahririy tahlillarni taqdim etuvchi premium raqamli yangiliklar platformasi.",
-    "aboutTitle": "Biz haqimizda",
-    "aboutDescription": "EGI Media podkastlar, videolar va Siyosat, Texnologiya, Sport, Koʻngilochar hamda Sayohat mavzusidagi maqolalar orqali dinamik vizual kontentni oʻtkir savodxonlik bilan bogʻlaydi.",
+    "aboutTitle": "Tahririyat",
+    "aboutDescription": "EGI Media tahririyati: tahririyat kengashi, tahririyat, video muharriri va multimedia.",
     "contactTitle": "Aloqa",
     "contactDescription": "EGI Media bilan bogʻlaning — studio manzili, telefon, elektron pochta va Oscorp Building, Kebayoran Baru, Janubiy Jakartadagi xarita.",
     "termsTitle": "Foydalanish shartlari",
@@ -16,8 +16,6 @@
     "articleFallbackTitle": "Maqola",
     "videosTitle": "Videolar",
     "videosDescription": "EGI Media video reportajlari, suhbatlari va vizual tahlillarini tomosha qiling — nashr sanasi va toʻliq tavsif bilan.",
-    "seriesTitle": "Turkumlar",
-    "seriesDescription": "EGI Media chuqur tahririy turkumlar — tavsif, sana va bogʻliq maqolalar bilan.",
     "columnsTitle": "Rubrika",
     "columnsDescription": "EGI Media mualliflaridan fikr va tahlil — tahririyat koʻrigidan soʻng nashr etiladi.",
     "columnsWriteTitle": "Rubrika yozish",
@@ -73,13 +71,13 @@
     "nav": {
       "home": "Bosh sahifa",
       "business": "Biznes",
+      "lifestyle": "Turmush tarzi",
+      "health": "Sog‘liqni saqlash",
+      "law": "Huquq",
       "technology": "Texnologiya",
       "politics": "Siyosat",
-      "sports": "Sport",
       "entertainment": "Koʻngilochar",
       "column": "Rubrika",
-      "egiNews": "EGI Yangiliklari",
-      "series": "Turkumlar",
       "videos": "Videolar"
     },
     "topicPreferences": "Mavzu sozlamalari"
@@ -297,7 +295,7 @@
   "topicSubscriptionsPage": {
     "kicker": "Sozlamalar",
     "headline": "Sizni qiziqtirgan mavzularga obuna boʻling",
-    "lede": "Mavzu obunalari Siz uchun lentasini quvvatlaydi. Har bir mavzu ostidagi seriya va teglar avtomatik qoʻshiladi.",
+    "lede": "Mavzu obunalari Siz uchun lentasini shakllantiradi. Har bir mavzudagi teglar ham avtomatik qoʻshiladi.",
     "listingHeading": "Mavjud mavzular",
     "subscribedCount": "{count} ta obuna",
     "topicCount": "{count} ta mavzu",
@@ -318,32 +316,6 @@
   "topics": {
     "title": "Mavzu boʻyicha",
     "subtitle": "Mavzu boʻyicha tanlangan maqolalar."
-  },
-  "series": {
-    "title": "Tanlangan turkumlar",
-    "subtitle": "Tahririyatimiz tanlagan chuqur tahririy toʻplamlar.",
-    "empty": "Turkumlar chop etilgach shu yerda koʻrinadi.",
-    "kicker": "Turkum"
-  },
-  "seriesPage": {
-    "kicker": "Turkumlar",
-    "headline": "Chuqur tahririy toʻplamlar",
-    "lede": "Tahririyat tanlagan turkumlar — kontekst, chuqurlik va hikoya davomiyligini qadrlaydigan oʻquvchilar uchun.",
-    "listingHeading": "Turkumlar roʻyxati",
-    "featuredKicker": "Tanlangan",
-    "allSeries": "Barcha turkumlar",
-    "seriesCount": "{count} ta turkum",
-    "truncatedCount": "{total} tadan {shown} ta turkum koʻrsatilmoqda",
-    "revealMoreGroups": "Yana {count} ta mavzuni koʻrsatish",
-    "seriesInTopic": "{count} ta turkum",
-    "ungroupedTopic": "Boshqa turkumlar",
-    "browseTopic": "Mavzuni koʻrish",
-    "readSeries": "Turkumni oʻqish",
-    "backToSeries": "Barcha turkumlar",
-    "articlesInSeries": "Turkumdagi maqolalar",
-    "noArticles": "Bu turkumda hali maqola yoʻq.",
-    "notFound": "Turkum topilmadi.",
-    "empty": "Hali hech qanday turkum nashr etilmagan."
   },
   "columnsPage": {
     "kicker": "Rubrika",
@@ -522,6 +494,17 @@
     "notFound": "Kategoriya topilmadi."
   },
   "topicsPage": {
+    "breadcrumbLabel": "Mavzu navigatsiyasi",
+    "followTopic": "Mavzuni kuzatish",
+    "following": "Kuzatilmoqda",
+    "followProcessing": "Bajarilmoqda…",
+    "backToMedia": "{media} sahifasiga qaytish",
+    "chooseAnotherTopic": "O‘qishni davom ettirish uchun boshqa mavzuni tanlang.",
+    "noArticlesTitle": "Yangiliklar tez orada",
+    "openingLabel": "{topic}: asosiy yangiliklar",
+    "newsHeading": "{topic} yangiliklari",
+    "showingCount": "{count} ta maqola ko‘rsatilmoqda",
+    "loadingArticles": "Maqolalar yuklanmoqda…",
     "kicker": "Mavzular",
     "headline": "Mavzu boʻyicha kurasiya qilingan reportaj",
     "lede": "Boʻlimlararo bogʻliq reportajlarni jamlovchi mavzu markazlari — hikoyani uning ipi orqali kuzatadigan oʻquvchilar uchun.",
@@ -600,7 +583,7 @@
     "company": "Kompaniya",
     "legal": "Huquqiy",
     "followUs": "Bizni kuzating",
-    "about": "Biz haqimizda",
+    "about": "Tahririyat",
     "contact": "Aloqa",
     "profesional": "EGI Media Professional",
     "privacy": "Maxfiylik siyosati",
@@ -701,6 +684,13 @@
     "errorMessage": "Ushbu boʻlimni yuklab boʻlmadi. Iltimos, qayta urinib koʻring."
   },
   "about": {
+    "directory": {
+      "title": "EGI Media tahririyati",
+      "board": "Tahririyat kengashi",
+      "newsroom": "Tahririyat",
+      "video": "Video muharriri",
+      "multimedia": "Multimedia"
+    },
     "kicker": "Biz haqimizda",
     "headline": "Halol muhokama maydoni: dinamik vizual kontentni oʻtkir savodxonlik bilan bogʻlaydi.",
     "lede": "EGI Media turli qarashlarni mensimay emas, balki hamkorlikda oʻrganish uchun maydon yaratish ishtiyoqidan tugʻilgan.",
@@ -966,6 +956,9 @@
     ]
   },
   "article": {
+    "breadcrumbLabel": "Maqola navigatsiyasi",
+    "articleTopicsLabel": "Maqola mavzulari",
+    "backToCoverage": "{name} sahifasiga qaytish",
     "publishedOn": "Chop etilgan {date}",
     "shareTitle": "Ulashish",
     "saveTitle": "Saqlash",
@@ -1154,7 +1147,6 @@
     "searchSubmit": "Qidirish",
     "headline": "So‘nggi yangiliklar",
     "categories": "Bo‘limlar",
-    "series": "Turkumlar",
     "columns": "Fikrlar",
     "saved": "Saqlangan",
     "forYou": "Siz uchun",
@@ -1169,5 +1161,12 @@
     "refreshError": "Yangilash amalga oshmadi. Oxirgi xabarlar ko‘rsatilmoqda.",
     "retry": "Qayta urinish",
     "carouselLabel": "Tanlangan xabarlar"
+  },
+  "homepageDesign": {
+    "topStories": "Asosiy yangiliklar",
+    "categoryCoverage": "Turkum yangiliklari",
+    "signInPrompt": "Qiziqishlaringizga mos yangiliklar tavsiyalarini olish uchun kiring.",
+    "signInNow": "Kirish",
+    "topics": "Mavzular"
   }
 }

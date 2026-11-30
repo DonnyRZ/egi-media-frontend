@@ -40,7 +40,7 @@ export function VideoTaxonomyFields({
   options,
 }: VideoTaxonomyProps) {
   const categories = [
-    { value: "", label: "No category" },
+    { value: "", label: "Tanpa media" },
     ...(options.categories.data?.items || []).map((c) => ({
       value: c.id,
       label: c.name,
@@ -55,7 +55,7 @@ export function VideoTaxonomyFields({
   ];
   return (
     <>
-      <Field label="Category" error={errors.categoryId?.message}>
+      <Field label="Media" error={errors.categoryId?.message}>
         <Select {...register("categoryId")} options={categories} />
       </Field>
       <Field label="Program" error={errors.programId?.message}>

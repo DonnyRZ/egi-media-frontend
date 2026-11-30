@@ -16,10 +16,8 @@ import type {
   CmsCategoryTranslationState,
 } from "@/features/cms/services/cms-taxonomy.service";
 import {
-  seriesFormSchema,
   taxonomyFormSchema,
   topicFormSchema,
-  type SeriesFormValues,
   type TaxonomyFormValues as BaseTaxonomyFormValues,
   type TopicFormValues,
 } from "@/features/cms/schemas/cms.schemas";
@@ -27,9 +25,7 @@ import {
 export interface TaxonomyFormValues {
   name: string;
   description?: string;
-  image?: string;
   categoryId?: string;
-  topicId?: string;
   translations?: {
     en?: { name?: string; description?: string };
     uz?: { name?: string; description?: string };
@@ -44,13 +40,10 @@ interface ParentOption {
 interface TaxonomyFormModalProps {
   open: boolean;
   title: string;
-  withImage?: boolean;
   nameOnly?: boolean;
   requireCategory?: boolean;
-  requireTopic?: boolean;
   categoryTranslations?: boolean;
   categoryOptions?: ParentOption[];
-  topicOptions?: ParentOption[];
   saving: boolean;
   initial?: TaxonomyFormValues;
   translationState?: CmsCategoryTranslationState | null;
@@ -60,16 +53,12 @@ interface TaxonomyFormModalProps {
   onSubmit: (values: TaxonomyFormValues) => void;
 }
 
-type FormValues = BaseTaxonomyFormValues &
-  Partial<TopicFormValues> &
-  Partial<SeriesFormValues>;
+type FormValues = BaseTaxonomyFormValues & Partial<TopicFormValues>;
 
 const EMPTY: FormValues = {
   name: "",
   description: "",
-  image: "",
   categoryId: "",
-  topicId: "",
   translations: {
     en: { name: "", description: "" },
     uz: { name: "", description: "" },
@@ -79,13 +68,10 @@ const EMPTY: FormValues = {
 export function TaxonomyFormModal({
   open,
   title,
-  withImage,
   nameOnly,
   requireCategory,
-  requireTopic,
   categoryTranslations,
   categoryOptions = [],
-  topicOptions = [],
   saving,
   initial,
   translationState,
@@ -94,11 +80,7 @@ export function TaxonomyFormModal({
   onClose,
   onSubmit,
 }: TaxonomyFormModalProps) {
-  const schema = requireTopic
-    ? seriesFormSchema
-    : requireCategory
-      ? topicFormSchema
-      : taxonomyFormSchema;
+  const schema = requireCategory ? topicFormSchema : taxonomyFormSchema;
 
   const {
     register,
@@ -118,7 +100,6 @@ export function TaxonomyFormModal({
         ...EMPTY,
         ...initial,
         categoryId: initial?.categoryId ?? "",
-        topicId: initial?.topicId ?? "",
         translations: {
           en: { name: initial?.translations?.en?.name ?? "", description: initial?.translations?.en?.description ?? "" },
           uz: { name: initial?.translations?.uz?.name ?? "", description: initial?.translations?.uz?.description ?? "" },
@@ -199,27 +180,6 @@ export function TaxonomyFormModal({
               invalid={Boolean(errors.categoryId)}
               {...register("categoryId")}
             />
-          </Field>
-        ) : null}
-        {requireTopic ? (
-          <Field
-            label="Parent topic"
-            htmlFor="tax-topic"
-            error={errors.topicId?.message}
-            required
-          >
-            <Select
-              id="tax-topic"
-              options={topicOptions}
-              placeholder="Select topic…"
-              invalid={Boolean(errors.topicId)}
-              {...register("topicId")}
-            />
-          </Field>
-        ) : null}
-        {withImage ? (
-          <Field label="Cover image URL" htmlFor="tax-image" error={errors.image?.message}>
-            <Input id="tax-image" placeholder="https://…" {...register("image")} />
           </Field>
         ) : null}
       </div>

@@ -51,10 +51,10 @@ export const NAV_SECTIONS: NavSection[] = [
   {
     title: "Newsroom",
     items: [
-      {label:"Category Layout",href:"/cms/editorial",icon:"category",permission:"canViewActivity"},
+      {label:"Pengaturan Media",href:"/cms/media",icon:"category",permission:"canViewActivity"},
       {label:"Video Programs & Collections",href:"/cms/video-catalog",icon:"video",permission:"canViewActivity"},
       {
-        label: "Taxonomy",
+        label: "Media & Topik",
         href: "/cms/taxonomy",
         icon: "category",
         permission: "always",

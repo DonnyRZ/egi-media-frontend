@@ -15,6 +15,8 @@ import { FramePageHero } from "@/shared/components/layout/FramePageHero";
 import { PageFrame } from "@/shared/components/layout/PageFrame";
 import { Skeleton } from "@/shared/components/ui/Skeleton";
 import { TAXONOMY_ARTICLES_PAGE_LIMIT } from "@/shared/constants/taxonomy.constants";
+import {usePublication} from '@/features/media/hooks/useMedia';
+import {MediaLandingPage} from '@/features/media/components/MediaLandingPage';
 
 interface CategoryDetailViewProps {
   slug: string;
@@ -39,6 +41,7 @@ export function CategoryDetailView({ slug }: CategoryDetailViewProps) {
   const page = Math.max(1, Number(searchParams.get("page")) || 1);
   const { categoryQuery, articlesQuery } = useCategoryDetail(slug, page);
   const t = useTranslations("categoriesPage");
+  const publication=usePublication();
 
   const isLoading = categoryQuery.isLoading || articlesQuery.isLoading;
   const isError = categoryQuery.isError || articlesQuery.isError;
@@ -123,6 +126,7 @@ export function CategoryDetailView({ slug }: CategoryDetailViewProps) {
     </PageFrame>
   );
 
+  if(publication?.is_enabled)return <MediaLandingPage mediaKey={publication.id}/>;
   if (categoryQuery.data) {
     return (
       <TaxonomyLocaleShell entity={categoryQuery.data} kind="categories">

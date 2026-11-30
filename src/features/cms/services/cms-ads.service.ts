@@ -6,6 +6,8 @@ import { isAdPlacement, type AdPlacement } from "@/shared/types/ads.types";
 export type { AdPlacement };
 
 export interface CmsAd {
+  scope:'homepage'|'category';
+  categoryId:string|null;
   id: string;
   title: string;
   imageUrl: string;
@@ -22,6 +24,8 @@ export interface CmsAd {
 }
 
 interface CmsAdDto {
+  scope?:'homepage'|'category';
+  category_id?:string|null;
   id: string;
   title: string;
   image_url: string;
@@ -40,6 +44,7 @@ interface CmsAdDto {
 function mapAd(dto: CmsAdDto): CmsAd {
   if (!isAdPlacement(dto.placement)) throw new Error("Unsupported homepage advertisement placement");
   return {
+    scope:dto.scope||'homepage',categoryId:dto.category_id||null,
     id: dto.id,
     title: dto.title,
     imageUrl: dto.image_url,
@@ -57,6 +62,8 @@ function mapAd(dto: CmsAdDto): CmsAd {
 }
 
 export interface CmsAdsParams {
+  scope?: 'homepage'|'category';
+  categoryId?: string;
   page?: number;
   limit?: number;
   search?: string;
@@ -78,6 +85,8 @@ export async function fetchCmsAds(params: CmsAdsParams): Promise<CmsAdListResult
     meta: PaginatedMeta;
   }>(API_ENDPOINTS.ads, {
     params: {
+      scope:params.scope||'homepage',
+      category_id:params.scope==='category'?params.categoryId:undefined,
       page: params.page,
       limit: params.limit,
       search: params.search || undefined,

@@ -18,19 +18,18 @@ import {
 import { useArticleMutations } from "@/features/cms/hooks/useArticleMutations";
 import {
   toCategoryOptions,
-  toSeriesOptions,
   toTagOptions,
   toTopicOptions,
 } from "@/features/cms/hooks/useCascadingTaxonomyOptions";
 import {
   useCmsCategories,
-  useCmsSeries,
   useCmsTags,
   useCmsTopics,
 } from "@/features/cms/hooks/useCmsTaxonomy";
 import { usePermissions } from "@/features/cms/hooks/usePermissions";
 import { useToast } from "@/features/cms/stores/cms-toast.store";
 import { ApiError } from "@/shared/lib/errors";
+import {placementValue} from './ArticleMediaFields';
 import type {
   ArticleStatus,
   ArticleTranslation,
@@ -45,11 +44,12 @@ interface ArticleFormProps {
 }
 
 const FIELD_LABELS: Record<keyof ArticleFormValues, string> = {
+  mediaSlot:'Penempatan media',mediaVersion:'Versi media',mediaCategoryId:'Media',
   title: "Indonesian title", summary: "Indonesian summary", content: "Indonesian content",
   titleEn: "English title", summaryEn: "English summary", contentEn: "English content",
   titleUz: "Uzbek title", summaryUz: "Uzbek summary", contentUz: "Uzbek content",
   featuredImageAlt:"Alternative text",featuredImageCaption:"Caption",featuredImageCredit:"Credit",
-  featuredImage: "Featured image", categoryId: "Category", seriesId: "Series",
+  featuredImage: "Featured image", categoryId: "Category",
   topicId: "Topic", tagIds: "Tags", placements: "Placement", headlinePosition: "Headline position",
 };
 
@@ -71,7 +71,6 @@ export function ArticleForm({
 
   const categories = useCmsCategories();
   const topics = useCmsTopics();
-  const series = useCmsSeries();
   const tags = useCmsTags();
 
   const {
@@ -116,13 +115,14 @@ export function ArticleForm({
 
   function buildPayload(values: ArticleFormValues): ArticleWritePayload {
     return {
+      ...(canPublish&&values.mediaSlot!==undefined&&values.mediaCategoryId===values.categoryId?{mediaPlacement:placementValue(values.mediaSlot),mediaVersion:values.mediaVersion}:{}),
+      headlinePosition:values.placements.includes('headline')?values.headlinePosition:null,
       title: values.title,
       content: values.content,
       summary: values.summary || null,
       featuredImage: values.featuredImage || null,
       featuredImageAlt:values.featuredImageAlt,featuredImageCaption:values.featuredImageCaption,featuredImageCredit:values.featuredImageCredit,
       categoryId: values.categoryId || null,
-      seriesId: values.seriesId || null,
       topicId: values.topicId || null,
       tagIds: values.tagIds,
       placements: values.placements,
@@ -135,6 +135,7 @@ export function ArticleForm({
     nextStatus?: ArticleStatus,
     publishedAt?: string,
   ): Promise<string> {
+    if(canPublish && values.categoryId && (values.mediaCategoryId!==values.categoryId || values.mediaVersion===undefined))throw new Error('Tunggu pengaturan media selesai dimuat, lalu coba simpan lagi.');
     const payload = buildPayload(values);
     let id: string;
     if (mode === "new") {
@@ -145,23 +146,9 @@ export function ArticleForm({
       });
     } else {
       id = articleId as string;
-      await update.mutateAsync({ id, payload });
-      if (nextStatus && nextStatus !== status) {
-        await changeStatus.mutateAsync({
-          id,
-          status: nextStatus,
-          publishedAt,
-        });
-      }
+      await update.mutateAsync({ id, payload:{...payload,...(nextStatus?{status:nextStatus}:{}),...(publishedAt?{publishedAt}:{})} });
     }
 
-    await updatePlacements.mutateAsync({
-      id,
-      placements: values.placements,
-      headlinePosition: values.placements.includes("headline")
-        ? values.headlinePosition
-        : null,
-    });
 
     return id;
   }
@@ -204,6 +191,7 @@ export function ArticleForm({
     return handleSubmit(async (values) => {
       try {
         const id = await persist(values, nextStatus, publishedAt);
+        if(canPublish && values.categoryId){const {fetchMediaProfile}=await import('@/features/media/services/media.service');await fetchMediaProfile(values.categoryId,true).then(current=>setValue('mediaVersion',current.version)).catch(()=>undefined);}
         setSaveFeedback({ tone: "success", message });
         toast.success(message);
         router.push(toList ? "/cms/articles" : `/cms/articles/${id}`);
@@ -254,11 +242,11 @@ export function ArticleForm({
         />
 
         <ArticleSettingsSidebar
+            articleId={articleId}
           control={control}
           errors={errors}
           setValue={setValue}
           categories={toCategoryOptions(categories.data ?? [])}
-          series={toSeriesOptions(series.data ?? [])}
           topics={toTopicOptions(topics.data ?? [])}
           tags={toTagOptions(tags.data ?? [])}
         />

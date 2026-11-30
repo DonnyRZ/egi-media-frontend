@@ -7,7 +7,10 @@ export interface ArticleAuthor {
 export interface ArticleCategory {
   id: string;
   name: string;
+  slug?: string;
 }
+
+export interface ArticleTopic {id: string; name: string; slug: string;}
 
 export type ContentLocale = "id" | "en" | "uz";
 
@@ -40,6 +43,7 @@ export interface Article {
 
 export interface ArticleDetail extends Article {
   content: string;
+  topics?: ArticleTopic[];
   viewCount: number;
   shareCount: number;
   defaultLocale: ContentLocale;

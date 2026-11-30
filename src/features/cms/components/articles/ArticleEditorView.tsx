@@ -19,7 +19,6 @@ const EMPTY_VALUES: ArticleFormValues = {
   contentUz: "",
   featuredImage: "",
   categoryId: "",
-  seriesId: "",
   topicId: "",
   tagIds: [],
   placements: [...DEFAULT_ARTICLE_PLACEMENTS],
@@ -50,12 +49,9 @@ export function ArticleEditorView({ articleId }: { articleId?: string }) {
           featuredImage: data.featuredImage ?? "",
           featuredImageAlt:data.featuredImageAlt||"",featuredImageCaption:data.featuredImageCaption||"",featuredImageCredit:data.featuredImageCredit||"",
           categoryId: data.categoryId ?? "",
-          seriesId: data.seriesId ?? "",
           topicId: data.topicId ?? "",
           tagIds: data.tagIds,
-          placements: data.placements.length
-            ? data.placements
-            : [...DEFAULT_ARTICLE_PLACEMENTS],
+          placements: data.placements,
           headlinePosition: data.headlinePosition,
         }
       : EMPTY_VALUES;

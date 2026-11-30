@@ -21,10 +21,6 @@ export const QUERY_KEYS = {
     list: (params: Record<string, unknown>) =>
       ["personalized-feed", "list", params] as const,
   },
-  series: {
-    all: ["series"] as const,
-    list: (params: Record<string, unknown>) => ["series", "list", params] as const,
-  },
   youtubeVideos: {
     all: ["youtube-videos"] as const,
     list: (params: Record<string, unknown>) => ["youtube-videos", "list", params] as const,

@@ -3,11 +3,9 @@ import { useQuery } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { fetchArticles } from "@/shared/services/article.service";
-import { fetchSeries } from "@/shared/services/series.service";
 import { fetchColumns } from "@/features/columns/services/column.service";
 import { ArticleCard } from "@/shared/components/common/ArticleCard";
 import { ColumnCard } from "@/features/columns/components/ColumnCard";
-import { SeriesCard } from "@/features/series/components/SeriesCard";
 import { ErrorState } from "@/shared/components/common/ErrorState";
 import type { ContentLocale } from "@/shared/types/article.types";
 
@@ -36,32 +34,6 @@ export function TopicSection({
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {articles.data?.items.map((a) => (
           <ArticleCard key={a.id} article={a} variant="supporting" />
-        ))}
-      </div>
-    </section>
-  );
-}
-export function TopicSeries({ topicId }: { topicId: string }) {
-  const lang = useLocale() as ContentLocale;
-  const t = useTranslations("editorial");
-  const series = useQuery({
-    queryKey: ["desk-series", topicId, lang],
-    queryFn: () => fetchSeries({ topic_id: topicId, lang, limit: 4 }),
-  });
-  const items = series.data?.items.filter((s) => s.articleCount > 0) || [];
-  if (series.isError)
-    return (
-      <div className="editorial-gutter px-4 py-5 md:p-5">
-        <ErrorState onRetry={() => void series.refetch()} />
-      </div>
-    );
-  if (!items.length) return null;
-  return (
-    <section className="editorial-gutter border-t border-neutral-200 px-4 py-5 md:p-5">
-      <h2 className="editorial-section-title mb-4 text-xl font-bold">{t("series")}</h2>
-      <div className="grid gap-5 sm:grid-cols-2">
-        {items.map((s) => (
-          <SeriesCard key={s.id} series={s} className="editorial-inset-free max-md:px-0" />
         ))}
       </div>
     </section>

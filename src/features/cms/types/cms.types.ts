@@ -99,7 +99,6 @@ export interface CmsArticleDetail {
   headlinePosition: number | null;
   publishedAt: string | null;
   categoryId: string | null;
-  seriesId: string | null;
   topicId: string | null;
   tagIds: string[];
   /** Optional en/uz translations (id lives in the base fields above). */
@@ -108,6 +107,8 @@ export interface CmsArticleDetail {
 }
 
 export interface ArticleWritePayload {
+  mediaPlacement?:{slot:'lead'|'supporting';position:number}|null;
+  mediaVersion?:number;
   title: string;
   content: string;
   summary?: string | null;
@@ -117,7 +118,6 @@ export interface ArticleWritePayload {
   featuredImageCredit?: string | null;
 
   categoryId?: string | null;
-  seriesId?: string | null;
   status?: ArticleStatus;
   publishedAt?: string | null;
   topicId?: string | null;

@@ -23,7 +23,7 @@ interface CategoryRefDto {
 }
 
 function mapPlacements(value: unknown): ArticlePlacement[] {
-  if (!Array.isArray(value) || value.length === 0) {
+  if (!Array.isArray(value)) {
     return [...DEFAULT_ARTICLE_PLACEMENTS];
   }
   return value as ArticlePlacement[];
@@ -72,7 +72,6 @@ export interface CmsArticleDetailDto {
   headline_position?: number | null;
   published_at: string | null;
   category: { id: string } | null;
-  series: { id: string } | null;
   topics?: Array<{ id: string }>;
   tags?: Array<{ id: string }>;
   translations?: Partial<Record<"id" | "en" | "uz", ArticleTranslationDto>>;
@@ -177,7 +176,6 @@ export function mapCmsArticleDetail(dto: CmsArticleDetailDto): CmsArticleDetail 
       typeof dto.headline_position === "number" ? dto.headline_position : null,
     publishedAt: dto.published_at,
     categoryId: dto.category?.id ?? null,
-    seriesId: dto.series?.id ?? null,
     topicId: dto.topics?.[0]?.id ?? null,
     tagIds: (dto.tags ?? []).map((tag) => tag.id),
     translationEn: mapTranslation(dto.translations?.en),

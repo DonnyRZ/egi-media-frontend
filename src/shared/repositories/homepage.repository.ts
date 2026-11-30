@@ -102,7 +102,6 @@ async function buildCategoryGroups(
 
 async function buildTopicGroups(
   lang: ContentLocale,
-  usedIds: Set<string>,
   failedSections: string[],
 ): Promise<TopicNewsGroup[]> {
   let topics;
@@ -133,7 +132,7 @@ async function buildTopicGroups(
     const articles = takeUniqueArticles(
       result.items,
       HOMEPAGE_LIMITS.topicArticles,
-      usedIds,
+      new Set<string>(),
     );
     if (result.failed && !failedSections.includes("topics")) failedSections.push("topics");
 
@@ -151,10 +150,9 @@ async function buildTopicGroups(
  * - Trending uses only its manual CMS placement, newest published first;
  *   the dedicated cards and desktop sidebar share this curated list.
  * - The Latest News continuation is an independent chronological feed of the
- *   six newest published stories and may overlap with the opening package.
- * - Taxonomy sections (category + topic) share a separate used-id set so they
- *   stay filled even on a small catalog.
- * - Category is built before topic so By Category is not starved.
+ *   five newest published stories and may overlap with the opening package.
+ * - Category lists deduplicate their stories. Topic cover tiles select their
+ *   own published image independently, so category usage cannot hide a topic.
  * - Section failures retain available content and expose scoped retry notices.
  */
 export async function getHomepageNews(
@@ -195,7 +193,7 @@ export async function getHomepageNews(
     ...(trending.failed ? ["breaking"] : []),
   ];
   const categories = await buildCategoryGroups(lang, taxonomyUsedIds, failedSections);
-  const topics = await buildTopicGroups(lang, taxonomyUsedIds, failedSections);
+  const topics = await buildTopicGroups(lang, failedSections);
 
   return {
     hero: selected.hero,

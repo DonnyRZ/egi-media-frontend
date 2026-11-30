@@ -5,7 +5,6 @@ import { useTranslations } from "next-intl";
 import {
   DeskColumns,
   TopicSection,
-  TopicSeries,
 } from "@/features/categories/components/DeskSections";
 import { ArticleCard, ArticleMeta } from "@/shared/components/common/ArticleCard";
 import { ArticleImage } from "@/shared/components/common/ArticleImage";
@@ -273,7 +272,6 @@ export function DeskRelatedSections({
       <DeskColumns categoryId={categoryId} />
       {model.config?.topics.slice(0, 8).map((topic) => (
         <div key={topic.id}>
-          <TopicSeries topicId={topic.id} />
           <TopicSection topic={topic} />
         </div>
       ))}

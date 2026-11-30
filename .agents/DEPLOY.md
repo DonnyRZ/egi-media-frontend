@@ -1,58 +1,28 @@
-# Staging Deploy — EGI Media Frontend
+# Production release
 
-Staging URL: https://staging.egi-media.com/  
-VPS path: `/var/www/egi-media/cms/frontend`  
-Process: systemd `egi-media-cms-frontend` (Next.js on `127.0.0.1:3012`)
+`https://egi-media.com` is production. The former staging hostname redirects to
+production; it is not an independent deployment target. The frontend runs at
+`/var/www/egi-media/cms/frontend`, loopback port 3012, under systemd
+`egi-media-cms-frontend` and the app-specific Node.js 24 runtime.
 
-## Git workflow (wajib)
+The owner requires direct commits and pushes to `main` for EGI Media, without
+pull requests (instruction dated 2026-11-30). Fetch first, preserve local work,
+and use fast-forward updates without force-pushing. Deploy an exact pushed
+`main` commit, recording its SHA and archive checksum; do not pull moving
+branches on the VPS. The former staging deployment described in `.agents/DEPLOY.md` is
+retired: its workflow now requires manual dispatch and the repository variable
+`STAGING_DEPLOY_ENABLED=true`. Keep the variable unset for the production host
+and leave the VPS develop polling timers disabled.
 
-1. Kerja di `feature/*` / `fix/*` / `ci/*` dari `develop` yang sudah di-pull.
-2. Jangan commit atau push ke `develop` / `main`.
-3. Buka Pull Request ke **`develop`**.
-4. Setelah PR di-merge, GitHub Actions **Deploy staging** jalan otomatis.
-5. Production (`main`) tidak ikut ter-deploy dari alur ini.
+Build a clean candidate before stopping the live service. Preserve the production
+environment, uploads, accounts, database contents, encryption keys, Redis queues
+and Crawl services. Never commit credentials or run seeds/imports as part of a
+code-only release. Next.js public API/site origins must be production at build
+time.
 
-## Apa yang dilakukan CI
-
-Pada setiap push ke `develop`:
-
-1. SSH ke VPS staging (bukan production).
-2. `git fetch` + `git checkout develop` + `git pull --ff-only`.
-3. `npm ci` + `npm run build`.
-4. `systemctl restart egi-media-cms-frontend`.
-5. Health check `http://127.0.0.1:3012/`.
-
-Script di VPS: `scripts/deploy-staging.sh`.  
-Tidak mengubah `.env`, tidak `git reset --hard`, tidak menyentuh Docker production.
-
-Pada `FORCE_DEPLOY=1` (CI), perubahan lokal di file source di-discard supaya `git pull` tidak gagal; file `.env*` tetap aman. Edit source harus lewat git, bukan langsung di VPS.
-
-Cadangan: systemd timer `egi-media-cms-frontend-sync` mem-poll `origin/develop` tiap ~60 detik (skip jika sudah up to date).
-
-## GitHub secrets (repo, bukan environment)
-
-| Secret | Isi |
-|---|---|
-| `STAGING_SSH_HOST` | `212.85.24.238` |
-| `STAGING_SSH_USER` | `root` |
-| `STAGING_SSH_KEY` | Private key yang public key-nya sudah ada di VPS |
-
-Tanpa `STAGING_SSH_KEY`, job GitHub Actions di-skip. Timer VPS tetap men-deploy.
-
-## Rollback
-
-CI mencetak commit lama. Di VPS:
-
-```bash
-cd /var/www/egi-media/cms/frontend
-git checkout <commit-sebelumnya>
-npm ci
-npm run build
-systemctl restart egi-media-cms-frontend
-```
-
-Lalu perbaiki di branch feature dan PR ke `develop` lagi.
-
-## Manual dispatch
-
-Actions → Deploy staging → Run workflow. Tetap hanya men-deploy branch `develop`.
+Back up CMS data/configuration, retain the previous application directories and
+test the candidate on a separate loopback port. Swap the prepared source only
+after checks pass. Final-sync uploads while the backend is stopped, then restart
+both CMS services and check public pages, CMS login, assets and Crawl health.
+A code-only rollback restores the previous source directories, not an older
+database over newer editorial work. Record checks and both application commit IDs.

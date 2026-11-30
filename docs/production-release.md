@@ -5,10 +5,11 @@ production; it is not an independent deployment target. The frontend runs at
 `/var/www/egi-media/cms/frontend`, loopback port 3012, under systemd
 `egi-media-cms-frontend` and the app-specific Node.js 24 runtime.
 
-Feature branches and pull requests still target `develop`. An explicitly
-authorized manual production release uses an exact pushed commit without merging
-the PR. Record that commit and its archive checksum; never pull a moving branch
-on the VPS. The former staging deployment described in `.agents/DEPLOY.md` is
+The owner requires direct commits and pushes to `main` for EGI Media, without
+pull requests (instruction dated 2026-11-30). Fetch first, preserve local work,
+and use fast-forward updates without force-pushing. Deploy an exact pushed
+`main` commit, recording its SHA and archive checksum; do not pull moving
+branches on the VPS. The former staging deployment described in `.agents/DEPLOY.md` is
 retired: its workflow now requires manual dispatch and the repository variable
 `STAGING_DEPLOY_ENABLED=true`. Keep the variable unset for the production host
 and leave the VPS develop polling timers disabled.

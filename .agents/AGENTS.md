@@ -27,135 +27,15 @@ Prioritas utama:
 
 # Git Workflow (WAJIB)
 
-Sebelum membuat perubahan kode apa pun, AI WAJIB mengikuti langkah berikut.
+Sesuai instruksi pemilik project pada 30 November 2026, EGI Media memakai commit dan push langsung ke `main`, tanpa Pull Request. Aturan ini berlaku untuk frontend dan backend.
 
-## 1. Checkout develop
-
-```bash
-git checkout develop
-```
-
-## 2. Pull develop terbaru
-
-```bash
-git pull origin develop
-```
-
-AI tidak boleh membuat branch dari develop yang belum update.
-
----
-
-## 3. Buat branch baru
-
-Gunakan format berikut.
-
-```
-feature/<nama-fitur>
-fix/<nama-bug>
-hotfix/<nama-hotfix>
-refactor/<nama-refactor>
-docs/<nama-dokumentasi>
-test/<nama-testing>
-build/<nama-build>
-ci/<nama-ci>
-chore/<nama-task>
-perf/<nama-optimasi>
-```
-
-Contoh
-
-```bash
-git checkout -b feature/login-google
-```
-
----
-
-## 4. Push branch baru
-
-Setelah branch dibuat
-
-```bash
-git push -u origin feature/login-google
-```
-
----
-
-## 5. Kerjakan seluruh perubahan pada branch tersebut
-
-AI TIDAK BOLEH mengubah
-
-- main
-- master
-- develop
-
-secara langsung.
-
-Staging (`https://staging.egi-media.com/`) ter-deploy otomatis saat PR di-merge ke `develop`. Lihat `.agents/DEPLOY.md`. Jangan push ke `develop`, jangan deploy production dari `develop`, dan jangan `git pull` feature branch di VPS.
-
----
-
-## 6. Conventional Commit
-
-Gunakan
-
-```
-feat:
-fix:
-refactor:
-perf:
-style:
-docs:
-test:
-build:
-ci:
-chore:
-revert:
-```
-
-Contoh
-
-```
-feat(auth): implement Google login
-```
-
----
-
-## 7. Dilarang
-
-AI tidak boleh menjalankan
-
-```
-git merge
-
-git rebase
-
-git push --force
-```
-
-kecuali diminta user.
-
----
-
-## 8. Sebelum Pull Request
-
-Pastikan
-
-- lint sukses
-- build sukses
-- test sukses (jika ada)
-- branch sudah di-push
-
----
-
-## 9. Pull Request
-
-Selalu buat Pull Request menuju
-
-```
-develop
-```
-
-Jangan merge sendiri.
+1. Periksa working tree dan fetch origin sebelum bekerja. Pertahankan perubahan lokal yang sudah ada.
+2. Gunakan `main` yang sudah diperbarui secara fast-forward; jangan menimpa pekerjaan di worktree lain.
+3. Gunakan Conventional Commits yang granular, satu perubahan fungsional per commit.
+4. Jalankan pemeriksaan yang sesuai, lalu push langsung ke `origin/main`. Jangan membuat PR kecuali diminta eksplisit.
+5. Jangan force-push, rebase, atau menimpa riwayat. Jika branch divergen, periksa dan rekonsiliasi dengan aman.
+6. Deploy yang diminta memakai commit `main` yang sudah dipush ke production `https://egi-media.com`. Lihat `docs/production-release.md`.
+7. Jangan mengaktifkan kembali workflow/timer staging lama atau menimpa data production saat rilis kode.
 
 ---
 
@@ -559,9 +439,9 @@ Sebelum membuat kode
 
 Pastikan
 
-- ✅ develop sudah di-pull
-- ✅ branch baru dibuat
-- ✅ branch sudah di-push
+- ✅ main sudah diperbarui
+- ✅ perubahan dibuat pada main
+- ✅ main sudah di-push
 - ✅ tidak ada any
 - ✅ tidak ada duplicate code
 - ✅ lint sukses

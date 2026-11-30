@@ -2,6 +2,7 @@
 
 import { useFormatter, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { SectionActionLink } from "@/shared/components/common/SectionActionLink";
 import type { Article } from "@/shared/types/article.types";
 import { getArticleHref } from "@/shared/utils/article-path";
 
@@ -16,9 +17,9 @@ export function HeroLatestList({ articles, allHref = "/latest", title, headingId
   const t = useTranslations("latest");
   const format = useFormatter();
   return <section className="editorial-gutter p-4 min-[1200px]:p-5" aria-labelledby={headingId}>
-    <div className="flex items-center justify-between gap-3">
+    <div className="flex flex-wrap items-center justify-between gap-3">
       <h2 id={headingId} className="editorial-section-title text-xl font-bold text-accent">{title ?? t("title")}</h2>
-      {allHref ? <Link href={allHref} className="shrink-0 text-xs font-semibold underline underline-offset-4">{t("viewAll")}</Link> : null}
+      {allHref ? <SectionActionLink href={allHref}>{t("viewAll")}</SectionActionLink> : null}
     </div>
     <ul className="mt-3 divide-y divide-neutral-200">
       {articles.map((article) => <li key={article.id} className="py-3 first:pt-0 last:pb-0">

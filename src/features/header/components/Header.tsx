@@ -12,7 +12,7 @@ import {
 } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 
-import { Link, useRouter } from "@/i18n/navigation";
+import { Link, useRouter, usePathname } from "@/i18n/navigation";
 import { Container } from "@/shared/components/layout/Container";
 import { AuthUserMenu, AuthMobileActions } from "@/features/auth/components/AuthUserMenu";
 import { useAuthStore } from "@/features/auth/stores/auth.store";
@@ -41,10 +41,10 @@ const NAV_ITEMS = [
   { key: "business", href: `/categories/${HEADER_CATEGORY_SLUGS.business}` },
   { key: "technology", href: `/categories/${HEADER_CATEGORY_SLUGS.technology}` },
   { key: "politics", href: `/categories/${HEADER_CATEGORY_SLUGS.politics}` },
-  { key: "sports", href: `/categories/${HEADER_CATEGORY_SLUGS.sports}` },
+  { key: "lifestyle", href: `/categories/${HEADER_CATEGORY_SLUGS.lifestyle}` },
+  { key: "health", href: `/categories/${HEADER_CATEGORY_SLUGS.health}` },
+  { key: "law", href: `/categories/${HEADER_CATEGORY_SLUGS.law}` },
   { key: "entertainment", href: `/categories/${HEADER_CATEGORY_SLUGS.entertainment}` },
-  { key: "egiNews", href: `/categories/${HEADER_CATEGORY_SLUGS.egiNews}` },
-  { key: "series", href: "/series" },
   { key: "videos", href: "/videos" },
   { key: "column", href: "/kolom" },
 ] as const;
@@ -422,6 +422,7 @@ function MobileNav() {
         isMobileMenuOpen ? "block" : "hidden",
       )}
     >
+      <div className="home-menu-utilities"><LanguageSwitcherSlot /><NotificationBell /></div>
       <ul className="space-y-1">
         {NAV_ITEMS.map((item) => (
           <li key={item.href}>
@@ -542,7 +543,52 @@ function SearchBar() {
   );
 }
 
+function HomepageMasthead() {
+  const t = useTranslations("header");
+  const isActive = useEditorialNavigation();
+  const { isSearchOpen, isMobileMenuOpen, setSearchOpen, toggleMobileMenu } = useUiStore();
+  const items = NAV_ITEMS.filter(item => item.key !== "videos" && item.key !== "column");
+  const shortcuts = NAV_ITEMS.filter(item => item.key === "videos" || item.key === "column");
+  return <div className="home-masthead">
+    <Link className="home-masthead-logo" href="/" aria-label={t("homeAria", { siteName: SITE_NAME })}>
+      <Image alt={SITE_NAME} src="/images/Logo_EGI-Media-2.png" width={1536} height={857} priority />
+    </Link>
+    <nav className="home-navigation" aria-label={t("navMain")}>
+      {items.map(item => <Link key={item.key} href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>{t(`nav.${item.key}`)}</Link>)}
+    </nav>
+    <div className="home-header-actions">
+      {shortcuts.map(item => <Link
+        key={item.key}
+        className="home-header-quicklink"
+        href={item.href}
+        aria-label={t(`nav.${item.key}`)}
+        aria-current={isActive(item.href) ? "page" : undefined}
+        title={t(`nav.${item.key}`)}
+      >
+        {item.key === "videos" ? <VideoShortcutIcon /> : <ColumnShortcutIcon />}
+      </Link>)}
+      <button type="button" aria-label={t("toggleSearch")} aria-expanded={isSearchOpen} aria-controls="egi-site-search" onClick={() => setSearchOpen(!isSearchOpen)}><SearchIcon /></button>
+      <button type="button" aria-label={t("toggleMenu")} aria-expanded={isMobileMenuOpen} aria-controls="egi-mobile-navigation" onClick={toggleMobileMenu}><MenuIcon /></button>
+    </div>
+  </div>;
+}
+
+function VideoShortcutIcon() {
+  return <svg aria-hidden="true" className="h-5 w-5" fill="none" viewBox="0 0 24 24">
+    <rect x="3" y="6" width="13" height="12" rx="1.5" stroke="currentColor" strokeWidth="1.7" />
+    <path d="m16 10 5-3v10l-5-3" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7" />
+  </svg>;
+}
+
+function ColumnShortcutIcon() {
+  return <svg aria-hidden="true" className="h-5 w-5" fill="none" viewBox="0 0 24 24">
+    <path d="M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18V6A1.5 1.5 0 0 1 5 4.5Z" stroke="currentColor" strokeWidth="1.7" />
+    <path d="M8 8h8M8 11.5h8M8 15h5" stroke="currentColor" strokeLinecap="round" strokeWidth="1.7" />
+  </svg>;
+}
+
 export function Header() {
+  const isHomepage = usePathname() === "/";
   const isScrollVisible = useScrollHeaderVisibility();
   const isMobileMenuOpen = useUiStore((state) => state.isMobileMenuOpen);
   const isSearchOpen = useUiStore((state) => state.isSearchOpen);
@@ -552,12 +598,12 @@ export function Header() {
     <header
       className={cn(
         "editorial-public-header sticky top-0 z-50 border-b border-neutral-800 bg-ink text-white transition-transform duration-300 ease-out will-change-transform",
+        isHomepage && "homepage-header",
         isVisible ? "translate-y-0" : "pointer-events-none -translate-y-full",
       )}
     >
       <Container className="editorial-header-container">
-        <Masthead />
-        <NavRow />
+        {isHomepage ? <HomepageMasthead /> : <><Masthead /><NavRow /></>}
         <SearchBar />
         <MobileNav />
       </Container>

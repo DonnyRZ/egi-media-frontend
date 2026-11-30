@@ -8,7 +8,7 @@ function LeadSkeleton() {
 export function HighlightsSkeleton() {
   return <div aria-busy="true" aria-label="Loading" className="editorial-gutter py-5">
     <div className="highlights-desktop">
-      <div className="mx-auto max-w-[680px]"><LeadSkeleton /></div>
+      <div className="home-carousel-track">{Array.from({ length: 3 }, (_, index) => <LeadSkeleton key={index} />)}</div>
       <div className="highlight-supporting-grid mt-5">
         {Array.from({ length: 8 }, (_, index) => <LeadSkeleton key={index} />)}
       </div>

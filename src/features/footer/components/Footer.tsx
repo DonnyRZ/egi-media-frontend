@@ -21,7 +21,6 @@ const LEGAL_LINKS = [
 const EDITORIAL_LINKS = [
   { key: "headline", href: "/latest" },
   { key: "topics", href: "/topics" },
-  { key: "series", href: "/series" },
   { key: "columns", href: "/kolom" },
 ] as const;
 

@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 
-import { Link } from "@/i18n/navigation";
+import { SectionActionLink } from "@/shared/components/common/SectionActionLink";
 import { cn } from "@/shared/lib/cn";
 
 interface FrameHeadingProps {
@@ -50,12 +50,7 @@ export function FrameHeading({
           ) : null}
         </div>
         {actionHref ? (
-          <Link
-            className="shrink-0 text-xs font-semibold uppercase tracking-wide text-neutral-500 transition-colors hover:text-accent"
-            href={actionHref}
-          >
-            {actionLabel ?? t("viewAll")} →
-          </Link>
+          <SectionActionLink href={actionHref}>{actionLabel ?? t("viewAll")}</SectionActionLink>
         ) : null}
       </div>
     </div>

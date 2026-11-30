@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { HomepageHighlightsData } from "../types/highlights.types";
 
 /** Query may refresh, but a focused reader or an ongoing gesture keeps its snapshot. */
-export function useHighlightSnapshot(data: HomepageHighlightsData | undefined, version = 0) {
+export function useHighlightSnapshot<T>(data: T | undefined, version = 0) {
   const [snapshot, setSnapshot] = useState(data);
   const [focused, setFocused] = useState(false);
   const [gesturing, setGesturing] = useState(false);

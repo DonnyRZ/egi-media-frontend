@@ -98,7 +98,7 @@ export function NotificationPanel({
 
       <div className="border-t border-neutral-200">
         <Link
-          className="block px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide text-primary-700 transition-colors hover:bg-neutral-50 hover:text-primary-900"
+          className="egi-section-action block px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide text-primary-700 transition-colors hover:bg-neutral-50 hover:text-primary-900"
           href="/notifications"
           onClick={onViewAll}
           role="menuitem"

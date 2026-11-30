@@ -17,7 +17,7 @@ interface HorizontalScrollerProps {
   ariaLabel?: string;
   /** Left side of the carousel header (title / kicker). */
   heading?: ReactNode;
-  /** Right side beside nav arrows (e.g. “7 series”). */
+  /** Optional count or context beside the navigation arrows. */
   trailing?: ReactNode;
 }
 

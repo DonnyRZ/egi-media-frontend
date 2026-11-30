@@ -1,10 +1,16 @@
 @import "tailwindcss";
+@import "./media-publication.css";
+@import "./publication-header.css";
+@import "./topic-editorial.css";
 @import "./homepage-ads.css";
 @import "./horizontal-media.css";
 @import "./public-mobile.css";
 @import "./homepage-highlights.css";
 @import "./editorial-rules.css";
 @import "./trending-heading.css";
+@import "./homepage-redesign.css";
+@import "./video-cards.css";
+@import "./article-reading.css";
 @plugin "@tailwindcss/typography";
 
 /* Class-based dark mode, scoped to elements under a `.dark` root (used by the

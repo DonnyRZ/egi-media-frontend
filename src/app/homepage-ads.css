@@ -1,7 +1,9 @@
-.egi-public .homepage-banner { border-bottom: var(--editorial-section-rule-width) solid var(--editorial-section-rule-color); background: #f6f6f6; }
-.egi-public .homepage-banner-inner { width: 100%; max-width: 1034px; margin-inline: auto; padding: 10px 32px 12px; }
-.egi-public .homepage-banner .homepage-ad-slot { display: flex; flex-direction: column; gap: 6px; width: 100%; background: transparent; }
-.egi-public .homepage-banner .ad-label { order: -1; margin: 0; text-align: right; font-size: 10px; line-height: 1.4; letter-spacing: .04em; text-transform: uppercase; color: #64748b; }
+/* Shared with publication headers: the approved compact homepage banner. */
+.site-top-banner { border: 0; background: #fafafa; }
+.site-top-banner-inner { width: 100%; max-width: 900px; margin-inline: auto; padding: 8px 0; }
+.site-top-banner .homepage-ad-slot { display: flex; flex-direction: column; gap: 0; width: 100%; background: transparent; }
+.site-top-banner .ad-label { display: none; }
+.site-top-banner[data-collapse-empty="true"]:not(:has([data-ad-slot])) { display: none; }
 /* One ad instance follows the sidebar in DOM order and changes grid area by viewport. */
 .egi-public .news-lead-grid[data-lead-footer="true"] { grid-template-areas: "lead" "sidebar" "lead-footer" "headlines"; }
 .egi-public .news-lead-grid[data-lead-footer="true"][data-sidebar="false"] { grid-template-areas: "lead" "lead-footer" "headlines"; }
@@ -38,7 +40,7 @@
   .egi-public .homepage-frame .news-lead-grid[data-lead-footer="true"][data-layout][data-video="false"] { grid-template-areas: "lead" "lead-footer"; }
   .egi-public .homepage-frame .news-lead-grid[data-lead-footer="true"] > .news-lead-footer { border-top: 0; }
   .egi-public .homepage-hero-ad { max-width: none; padding: 12px var(--reading-gutter); }
-  .egi-public .homepage-banner-inner { max-width: 994px; padding: 8px var(--reading-gutter) 10px; }
+  .site-top-banner-inner { padding-inline: var(--reading-gutter, 12px); }
   .egi-public .homepage-ad-grid, .egi-public .homepage-ad-grid[data-cell-count] { display: block; max-width: none; }
   .egi-public .homepage-ad-grid > :nth-child(n) { border-right: 0; border-top: var(--editorial-rule-width) solid var(--editorial-rule-color); }
   .egi-public .homepage-ad-grid > :first-child { border-top: 0; }

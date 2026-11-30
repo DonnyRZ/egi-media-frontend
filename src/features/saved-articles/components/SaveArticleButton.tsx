@@ -11,9 +11,10 @@ import { cn } from "@/shared/lib/cn";
 
 interface SaveArticleButtonProps {
   articleId: string;
+  outlineIcon?: boolean;
 }
 
-export function SaveArticleButton({ articleId }: SaveArticleButtonProps) {
+export function SaveArticleButton({ articleId, outlineIcon = false }: SaveArticleButtonProps) {
   const t = useTranslations("article");
   const tDialog = useTranslations("unsaveDialog");
   const isHydrated = useAuthStore((state) => state.isHydrated);
@@ -51,7 +52,7 @@ export function SaveArticleButton({ articleId }: SaveArticleButtonProps) {
         onClick={handleClick}
         type="button"
       >
-        <ArticleActionIcon name="bookmark" />
+        <ArticleActionIcon name="bookmark" outline={outlineIcon}/>
       </button>
       {error ? (
         <p className="mt-2 text-xs text-error" role="alert">

@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 
-import { Link } from "@/i18n/navigation";
+import { SectionActionLink } from "@/shared/components/common/SectionActionLink";
 import { cn } from "@/shared/lib/cn";
 
 interface SectionHeadingProps {
@@ -22,7 +22,7 @@ export function SectionHeading({
 
   return (
     <div className={cn("mb-4 lg:mb-5", className)}>
-      <div className="flex items-end justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <h2
           id={id}
           className="editorial-section-title text-lg font-bold uppercase tracking-wide text-ink sm:text-xl"
@@ -30,12 +30,7 @@ export function SectionHeading({
           {title}
         </h2>
         {actionHref ? (
-          <Link
-            className="shrink-0 text-xs font-semibold uppercase tracking-wide text-neutral-500 transition-colors hover:text-accent"
-            href={actionHref}
-          >
-            {actionLabel ?? t("viewAll")} →
-          </Link>
+          <SectionActionLink href={actionHref}>{actionLabel ?? t("viewAll")}</SectionActionLink>
         ) : null}
       </div>
     </div>

@@ -15,7 +15,7 @@ export function HomepageHighlightsSection() {
   const { snapshot, frameRef, setFocused, gesture, endGesture } = useHighlightSnapshot(query.data, query.dataUpdatedAt);
   if (snapshot && !snapshot.primary.length && !snapshot.supporting.length && !query.isError) return null;
   return <FrameModule ariaLabelledby="homepage-highlights-heading" className="homepage-highlights">
-    <FrameHeading id="homepage-highlights-heading" title={t("sectionTitle")} />
+    <FrameHeading id="homepage-highlights-heading" title={t("sectionTitle")} actionHref="/latest" />
     <div ref={frameRef} onFocusCapture={() => setFocused(true)} onBlurCapture={event => {
       if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
     }} onPointerDownCapture={gesture} onPointerMoveCapture={event => { if (event.buttons) gesture(); }}

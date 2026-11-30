@@ -1168,5 +1168,33 @@
     "signInPrompt": "Masuk untuk mendapatkan rekomendasi berita sesuai minat Anda.",
     "signInNow": "Masuk Sekarang",
     "topics": "Topik"
+  },
+  "publicationColumns": {
+    "label": "Kolom",
+    "kicker": "OPINI & ANALISIS",
+    "title": "Kolom {media}",
+    "description": "Gagasan, perspektif, dan analisis dari para penulis.",
+    "write": "Tulis Kolom",
+    "featured": "Kolom pembuka",
+    "latest": "Kolom Terbaru",
+    "sort": "Urutan",
+    "newest": "Terbaru",
+    "oldest": "Terlama",
+    "authorFilter": "Menampilkan tulisan penulis ini.",
+    "clearFilter": "Lihat semua penulis",
+    "count": "Menampilkan {count} kolom",
+    "emptyTitle": "Ruang untuk sudut pandang baru",
+    "emptyDescription": "Belum ada kolom yang diterbitkan di sini. Kirim gagasan Anda untuk ditinjau redaksi.",
+    "contributeTitle": "Ruang untuk gagasan Anda",
+    "contributeDescription": "Bagikan opini dan analisis Anda bersama {media}. Setiap tulisan ditinjau redaksi sebelum terbit.",
+    "chooseMedia": "Pilih media untuk membaca Kolom",
+    "directoryDescription": "Setiap media EGI memiliki ruang opini dan analisisnya sendiri.",
+    "mediaUnavailable": "Media ini belum tersedia.",
+    "breadcrumb": "Jejak navigasi",
+    "mediaLabel": "Media asal",
+    "mediaPlaceholder": "Pilih media",
+    "mediaRequired": "Pilih media asal untuk kolom ini.",
+    "opinionNote": "Tulisan ini merupakan pendapat penulis.",
+    "back": "Kembali ke Kolom"
   }
 }

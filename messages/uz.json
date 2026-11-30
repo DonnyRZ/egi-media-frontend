@@ -1168,5 +1168,33 @@
     "signInPrompt": "Qiziqishlaringizga mos yangiliklar tavsiyalarini olish uchun kiring.",
     "signInNow": "Kirish",
     "topics": "Mavzular"
+  },
+  "publicationColumns": {
+    "label": "Rubrika",
+    "kicker": "FIKR VA TAHLIL",
+    "title": "{media} rubrikalari",
+    "description": "Mualliflarning gʻoyalari, qarashlari va tahlillari.",
+    "write": "Rubrika yozish",
+    "featured": "Tanlangan rubrikalar",
+    "latest": "Yangi rubrikalar",
+    "sort": "Tartib",
+    "newest": "Yangilari",
+    "oldest": "Eskilari",
+    "authorFilter": "Ushbu muallifning yozuvlari koʻrsatilmoqda.",
+    "clearFilter": "Barcha mualliflar",
+    "count": "{count} ta rubrika koʻrsatilmoqda",
+    "emptyTitle": "Yangi qarashlar uchun makon",
+    "emptyDescription": "Bu yerda hali rubrika chop etilmagan. Gʻoyalaringizni tahririyat koʻrib chiqishi uchun yuboring.",
+    "contributeTitle": "Gʻoyalaringiz uchun makon",
+    "contributeDescription": "Fikr va tahlillaringizni {media} bilan ulashing. Har bir yozuv nashrdan oldin tahririyat tomonidan koʻrib chiqiladi.",
+    "chooseMedia": "Rubrikalarni oʻqish uchun nashrni tanlang",
+    "directoryDescription": "Har bir EGI nashrida fikr va tahlil uchun alohida makon mavjud.",
+    "mediaUnavailable": "Bu nashr hozircha mavjud emas.",
+    "breadcrumb": "Navigatsiya yoʻli",
+    "mediaLabel": "Asosiy nashr",
+    "mediaPlaceholder": "Nashrni tanlang",
+    "mediaRequired": "Ushbu rubrika uchun asosiy nashrni tanlang.",
+    "opinionNote": "Ushbu yozuv muallifning fikrlarini aks ettiradi.",
+    "back": "Rubrikalarga qaytish"
   }
 }

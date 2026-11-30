@@ -46,7 +46,6 @@ const NAV_ITEMS = [
   { key: "law", href: `/categories/${HEADER_CATEGORY_SLUGS.law}` },
   { key: "entertainment", href: `/categories/${HEADER_CATEGORY_SLUGS.entertainment}` },
   { key: "videos", href: "/videos" },
-  { key: "column", href: "/kolom" },
 ] as const;
 
 type NavItem = (typeof NAV_ITEMS)[number];
@@ -547,8 +546,8 @@ function HomepageMasthead() {
   const t = useTranslations("header");
   const isActive = useEditorialNavigation();
   const { isSearchOpen, isMobileMenuOpen, setSearchOpen, toggleMobileMenu } = useUiStore();
-  const items = NAV_ITEMS.filter(item => item.key !== "videos" && item.key !== "column");
-  const shortcuts = NAV_ITEMS.filter(item => item.key === "videos" || item.key === "column");
+  const items = NAV_ITEMS.filter(item => item.key !== "videos");
+  const shortcuts = NAV_ITEMS.filter(item => item.key === "videos");
   return <div className="home-masthead">
     <Link className="home-masthead-logo" href="/" aria-label={t("homeAria", { siteName: SITE_NAME })}>
       <Image alt={SITE_NAME} src="/images/Logo_EGI-Media-2.png" width={1536} height={857} priority />

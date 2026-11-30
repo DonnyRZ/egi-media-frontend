@@ -1168,5 +1168,33 @@
     "signInPrompt": "Sign in for news recommendations tailored to your interests.",
     "signInNow": "Sign in",
     "topics": "Topics"
+  },
+  "publicationColumns": {
+    "label": "Columns",
+    "kicker": "OPINION & ANALYSIS",
+    "title": "{media} Columns",
+    "description": "Ideas, perspectives, and analysis from our contributors.",
+    "write": "Write a Column",
+    "featured": "Featured columns",
+    "latest": "Latest Columns",
+    "sort": "Sort",
+    "newest": "Newest",
+    "oldest": "Oldest",
+    "authorFilter": "Showing columns by this author.",
+    "clearFilter": "See all authors",
+    "count": "Showing {count} columns",
+    "emptyTitle": "Room for a fresh perspective",
+    "emptyDescription": "No columns have been published here yet. Submit your ideas for editorial review.",
+    "contributeTitle": "A space for your ideas",
+    "contributeDescription": "Share your opinion and analysis with {media}. Every submission is reviewed before publication.",
+    "chooseMedia": "Choose a publication to read Columns",
+    "directoryDescription": "Each EGI publication has its own space for opinion and analysis.",
+    "mediaUnavailable": "This publication is not available yet.",
+    "breadcrumb": "Breadcrumb",
+    "mediaLabel": "Originating publication",
+    "mediaPlaceholder": "Choose a publication",
+    "mediaRequired": "Choose the originating publication for this column.",
+    "opinionNote": "The views expressed in this column are those of the author.",
+    "back": "Back to Columns"
   }
 }

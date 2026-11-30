@@ -12,7 +12,7 @@ export function useMediaNetwork(){return useMediaDirectory(useLocale());}
 export function useRouteMedia(){
  const pathname=usePathname();const lang=useLocale();const [,kind,key]=pathname.split('/');
  return useQuery({queryKey:['media','route',kind,key,lang],queryFn:()=>resolveMedia(kind,decodeURIComponent(key),lang),
-  enabled:Boolean(key&&['categories','topics','articles'].includes(kind)),staleTime:60_000,refetchOnWindowFocus:true});
+  enabled:Boolean(key&&['categories','topics','articles','kolom'].includes(kind)),staleTime:60_000,refetchOnWindowFocus:true});
 }
 export function useCompactMedia(){
  const [compact,setCompact]=useState<boolean|null>(null);

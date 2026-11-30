@@ -49,8 +49,9 @@ export async function getColumnsPage(
 export async function getColumnDetail(
   slug: string,
   lang: ContentLocale = "id",
+  categoryId?:string,
 ): Promise<ColumnDetail> {
-  return fetchColumnBySlug(slug, lang);
+  return fetchColumnBySlug(slug, lang, categoryId);
 }
 
 export async function getMyColumnDetail(
@@ -64,6 +65,7 @@ export async function getMyColumnsPage(
   params: Omit<MyColumnsParams, "limit"> & { lang?: ContentLocale },
 ): Promise<ColumnListResult> {
   return fetchMyColumns({
+    category_id:params.category_id,
     page: params.page ?? 1,
     limit: MY_COLUMNS_PAGE_LIMIT,
     status: params.status,

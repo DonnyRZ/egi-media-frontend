@@ -4,10 +4,12 @@ interface ColumnSchemaMessages {
   titleRequired: string;
   contentRequired: string;
   featuredImageInvalid: string;
+  mediaRequired: string;
 }
 
 export function createColumnFormSchema(messages: ColumnSchemaMessages) {
   return z.object({
+    categoryId:z.string().uuid(messages.mediaRequired),
     title: z.string().trim().min(1, messages.titleRequired).max(255),
     summary: z.string().trim().max(1000).optional().or(z.literal("")),
     content: z.string().trim().min(1, messages.contentRequired),

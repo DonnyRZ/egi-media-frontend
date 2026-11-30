@@ -16,12 +16,15 @@ import { Container } from "@/shared/components/layout/Container";
 import { Section } from "@/shared/components/layout/Section";
 import { Skeleton } from "@/shared/components/ui/Skeleton";
 import { PLACEHOLDER_IMAGE_BASE } from "@/shared/constants/site.constants";
+import {publicationColumnsPath} from '../utils/column-paths';
+import {usePublication} from '@/features/media/hooks/useMedia';
 
 interface EditColumnViewProps {
   columnId: string;
 }
 
 export function EditColumnView({ columnId }: EditColumnViewProps) {
+  const media=usePublication();
   const t = useTranslations("columnsPage");
   const isHydrated = useAuthStore((state) => state.isHydrated);
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
@@ -41,6 +44,7 @@ export function EditColumnView({ columnId }: EditColumnViewProps) {
       image && !image.startsWith(PLACEHOLDER_IMAGE_BASE) ? image : "";
 
     return {
+      categoryId:detail.data.categoryId||'',
       title: idLocale?.title ?? detail.data.title,
       summary: idLocale?.summary ?? detail.data.summary ?? "",
       content: idLocale?.content ?? detail.data.content,
@@ -87,7 +91,7 @@ export function EditColumnView({ columnId }: EditColumnViewProps) {
     );
   }
 
-  if (!detail.data) {
+  if (!detail.data||(media&&detail.data.categoryId!==media.id)) {
     return (
       <Section>
         <Container>
@@ -105,7 +109,7 @@ export function EditColumnView({ columnId }: EditColumnViewProps) {
           <div className="mt-4 text-center">
             <Link
               className="text-sm font-semibold text-primary-700"
-              href="/kolom/saya"
+              href={media?`${publicationColumnsPath(media.slug)}/saya`:"/kolom/saya"}
             >
               ← {t("backToMyColumns")}
             </Link>
@@ -120,7 +124,7 @@ export function EditColumnView({ columnId }: EditColumnViewProps) {
       <Container className="max-w-4xl">
         <Link
           className="text-sm font-semibold text-primary-700 hover:text-accent"
-          href="/kolom/saya"
+          href={media?`${publicationColumnsPath(media.slug)}/saya`:"/kolom/saya"}
         >
           ← {t("backToMyColumns")}
         </Link>

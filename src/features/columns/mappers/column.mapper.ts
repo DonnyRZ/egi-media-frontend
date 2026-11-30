@@ -96,7 +96,7 @@ export function mapColumnListItemDto(dto: ColumnListItemDto): ColumnListItem {
     summary: dto.summary,
     readingTimeMinutes: typeof dto.reading_time_minutes === "number" && Number.isFinite(dto.reading_time_minutes) && dto.reading_time_minutes > 0
       ? Math.ceil(dto.reading_time_minutes) : null,
-    featuredImage: resolveImageUrl(dto.featured_image ?? null, dto.id),
+    featuredImage: dto.featured_image ? resolveImageUrl(dto.featured_image, dto.id) : null,
     featuredImageAlt: dto.featured_image_alt || null,
     featuredImageCaption: dto.featured_image_caption || null,
     featuredImageCredit: dto.featured_image_credit || null,

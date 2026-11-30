@@ -11,6 +11,7 @@
 @import "./homepage-redesign.css";
 @import "./video-cards.css";
 @import "./article-reading.css";
+@import "./columns-editorial.css";
 @plugin "@tailwindcss/typography";
 
 /* Class-based dark mode, scoped to elements under a `.dark` root (used by the

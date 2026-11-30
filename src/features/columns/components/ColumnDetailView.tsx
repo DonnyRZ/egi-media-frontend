@@ -1,175 +1,53 @@
 "use client";
 
-import { useFormatter, useLocale, useTranslations } from "next-intl";
+import {useEffect} from 'react';
+import {useLocale,useTranslations,useFormatter} from 'next-intl';
+import {useColumnDetail} from '../hooks/useColumnDetail';
+import {columnPath,publicationColumnsPath} from '../utils/column-paths';
+import {ColumnAuthor} from './ColumnAuthor';
+import {ColumnEngagement} from './ColumnEngagement';
+import {ColumnCommentsSection} from './ColumnCommentsSection';
+import {RelatedColumns} from './RelatedColumns';
+import {usePublication} from '@/features/media/hooks/useMedia';
+import {Link,usePathname,useRouter} from '@/i18n/navigation';
+import {ArticleBody} from '@/features/article/components/ArticleBody';
+import {ArticleImage} from '@/shared/components/common/ArticleImage';
+import {ErrorState} from '@/shared/components/common/ErrorState';
+import {Skeleton} from '@/shared/components/ui/Skeleton';
+import {env} from '@/shared/config/env';
+import {DATE_FORMAT} from '@/shared/constants/format.constants';
+import {calculateReadingTime} from '@/shared/utils/format';
 
-import { RelatedColumns } from "@/features/columns/components/RelatedColumns";
-import { ColumnAuthor } from "@/features/columns/components/ColumnAuthor";
-import { ArticleBody } from "@/features/article/components/ArticleBody";
-import { ColumnCommentsSection } from "@/features/columns/components/ColumnCommentsSection";
-import { ColumnEngagement } from "@/features/columns/components/ColumnEngagement";
-import { useColumnDetail } from "@/features/columns/hooks/useColumnDetail";
-import { Link } from "@/i18n/navigation";
-import { ArticleImage } from "@/shared/components/common/ArticleImage";
-import { ErrorState } from "@/shared/components/common/ErrorState";
-import { FrameModule } from "@/shared/components/layout/FrameModule";
-import { FramePageHero } from "@/shared/components/layout/FramePageHero";
-import { PageFrame } from "@/shared/components/layout/PageFrame";
-import { Skeleton } from "@/shared/components/ui/Skeleton";
-import { env } from "@/shared/config/env";
-import { DATE_FORMAT } from "@/shared/constants/format.constants";
-import { calculateReadingTime } from "@/shared/utils/format";
-
-interface ColumnDetailViewProps {
-  slug: string;
-}
-
-function DetailSkeleton() {
-  return (
-    <div className="mx-auto max-w-3xl space-y-6">
-      <Skeleton className="h-3 w-24" />
-      <Skeleton className="h-10 w-4/5" />
-      <Skeleton className="h-4 w-40" />
-      <Skeleton className="aspect-[16/9] w-full" />
-      <Skeleton className="h-4 w-full" />
-      <Skeleton className="h-4 w-full" />
-      <Skeleton className="h-4 w-3/4" />
-    </div>
-  );
-}
-
-export function ColumnDetailView({ slug }: ColumnDetailViewProps) {
-  const t = useTranslations("columnsPage");
-  const tCommon = useTranslations("common");
-  const format = useFormatter();
-  const locale = useLocale();
-  const { data, isLoading, isError, error, refetch } = useColumnDetail(slug);
-
-  const shareUrl = data
-    ? `${env.siteUrl}/${locale}/kolom/${data.slug}`
-    : "";
-
-  const backLink = (
-    <Link
-      className="text-xs font-semibold uppercase tracking-wide text-neutral-500 transition-colors hover:text-accent"
-      href="/kolom"
-    >
-      ← {t("backToColumns")}
-    </Link>
-  );
-
-  if (isLoading) {
-    return (
-      <PageFrame>
-        <FrameModule>
-          <div className="editorial-gutter bg-white px-4 py-5 md:p-5 lg:p-8">
-            <div className="mb-4">{backLink}</div>
-            <DetailSkeleton />
-          </div>
-        </FrameModule>
-      </PageFrame>
-    );
-  }
-
-  if (isError) {
-    return (
-      <PageFrame>
-        <FrameModule>
-          <div className="editorial-gutter bg-white px-4 py-5 md:p-5 lg:p-8">
-            <div className="mb-4">{backLink}</div>
-            <ErrorState
-              message={error?.message}
-              onRetry={() => void refetch()}
-            />
-          </div>
-        </FrameModule>
-      </PageFrame>
-    );
-  }
-
-  if (!data || data.status !== "published") {
-    return (
-      <PageFrame>
-        <FrameModule ariaLabelledby="column-detail-heading">
-          <FramePageHero
-            leading={backLink}
-            title={t("notFound")}
-            titleId="column-detail-heading"
-          />
-        </FrameModule>
-      </PageFrame>
-    );
-  }
-
-  return (
-    <PageFrame>
-      <FrameModule ariaLabelledby="column-detail-heading">
-        <div className="editorial-gutter editorial-opening bg-white px-4 py-5 md:p-5 lg:p-8">
-          <div className="mx-auto max-w-[1040px]">
-            <div className="mb-4">{backLink}</div>
-            <p className="kicker">{t("kicker")}</p>
-            <h1
-              className="editorial-article-title mt-2 font-sans text-[30px] font-bold leading-tight tracking-tight text-ink sm:text-4xl lg:text-[44px]"
-              id="column-detail-heading"
-            >
-              {data.title}
-            </h1>
-            {data.summary ? (
-              <p className="editorial-summary mt-5 border-l-2 border-ink pl-4 text-base leading-7 text-neutral-700 lg:text-lg">
-                {data.summary}
-              </p>
-            ) : null}
-            <div className="editorial-reader-meta mt-4 flex flex-wrap items-center gap-3 text-sm text-neutral-600">
-              <Link className="font-semibold text-ink hover:underline" href={`/kolom?author_id=${data.author.id}`}>
-                {t("byAuthor", { name: data.author.fullName })}
-              </Link>
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              {data.publishedAt ? (
-                <time dateTime={data.publishedAt}>
-                  {format.dateTime(new Date(data.publishedAt), DATE_FORMAT)}
-                </time>
-              ) : null}
-              <span className="editorial-mobile-only"> · {tCommon("readingTime", { minutes: calculateReadingTime(data.content) })}</span>
-              </div>
-            </div>
-            <div className="editorial-actions-offset mt-4">
-              <ColumnEngagement
-                columnId={data.id}
-                initialShareCount={data.shareCount}
-                shareUrl={shareUrl}
-                title={data.title}
-              />
-            </div>
-            {data.featuredImage ? (
-              <div className="editorial-photo-offset relative mx-auto mt-5 aspect-[16/9] max-w-[768px] overflow-hidden bg-neutral-100">
-                <ArticleImage
-                  alt={data.featuredImageAlt||data.title}
-                  sizes="(max-width: 768px) 100vw, 768px"
-                  src={data.featuredImage}
-                />
-              </div>
-            ) : null}
-            {data.featuredImageCaption||data.featuredImageCredit?<p className="editorial-caption mx-auto mt-2 max-w-[768px] text-xs text-neutral-600">{data.featuredImageCaption} {data.featuredImageCredit}</p>:null}
-
-          </div>
-        </div>
-      </FrameModule>
-
-      <FrameModule>
-        <div className="editorial-gutter editorial-reading-module bg-white px-4 py-5 md:p-5 lg:p-8">
-          <div className="editorial-reading-width mx-auto max-w-3xl">
-            <ArticleBody content={data.content} />
-            <ColumnAuthor author={data.author} showBio/>
-          </div>
-        </div>
-      </FrameModule>
-
-      <RelatedColumns id={data.id} authorId={data.author.id}/>
-      <FrameModule ariaLabelledby="column-comments-heading">
-        <ColumnCommentsSection
-          columnAuthorId={data.author.id}
-          columnId={data.id}
-        />
-      </FrameModule>
-    </PageFrame>
-  );
+export function ColumnDetailView({slug}:{slug:string}){
+  const t=useTranslations('publicationColumns');
+  const old=useTranslations('columnsPage');
+  const common=useTranslations('common');
+  const locale=useLocale();
+  const format=useFormatter();
+  const media=usePublication();
+  const pathname=usePathname();
+  const router=useRouter();
+  const scoped=pathname.startsWith('/categories/');
+  const query=useColumnDetail(slug,media?.id,scoped);
+  const column=query.data;
+  const base=media?publicationColumnsPath(media.slug):'/kolom';
+  useEffect(()=>{
+    if(!scoped&&media&&column)router.replace(columnPath(column.slug,media.slug));
+  },[scoped,media,column,router]);
+  if(scoped&&!media)return <div className="publication-columns columns-state"><p>{t('mediaUnavailable')}</p></div>;
+  if(query.isLoading)return <div className="publication-columns columns-loading" aria-busy="true"><Skeleton className="h-20 w-full"/><Skeleton className="h-96 w-full"/></div>;
+  if(query.isError)return <div className="publication-columns columns-state"><Link href={base}>{t('back')}</Link><ErrorState message={query.error?.message} onRetry={()=>void query.refetch()}/></div>;
+  if(!column||column.status!=='published'||(media&&column.categoryId!==media.id))return <div className="publication-columns columns-state"><h1>{old('notFound')}</h1><Link href={base}>{t('back')}</Link></div>;
+  const date=column.publishedAt||column.createdAt;
+  const shareUrl=`${env.siteUrl}/${locale}${columnPath(column.slug,media?.slug)}`;
+  return <article className="publication-columns column-reading">
+    <nav className="columns-breadcrumb" aria-label={t('breadcrumb')}>{media?<><Link href={`/categories/${media.slug}`}>{media.display_name}</Link><span aria-hidden="true">›</span></>:null}<Link href={base}>{t('label')}</Link></nav>
+    <header className="column-reading-header"><p className="columns-kicker">{t('kicker')}</p><h1>{column.title}</h1>{column.summary?<p className="column-reading-summary">{column.summary}</p>:null}<ColumnAuthor author={column.author}/><div className="publication-column-meta"><time dateTime={date}>{format.dateTime(new Date(date),DATE_FORMAT)}</time><span aria-hidden="true">·</span><span>{common('readingTime',{minutes:column.readingTimeMinutes||calculateReadingTime(column.content)})}</span></div></header>
+    <ColumnEngagement columnId={column.id} initialShareCount={column.shareCount} shareUrl={shareUrl} title={column.title}/>
+    <div className="column-reading-layout"><div>
+      {column.featuredImage?<figure><div className="column-reading-image"><ArticleImage src={column.featuredImage} alt={column.featuredImageAlt||column.title} sizes="(max-width: 767px) 100vw, 760px"/></div>{column.featuredImageCaption||column.featuredImageCredit?<figcaption>{[column.featuredImageCaption,column.featuredImageCredit].filter(Boolean).join(' · ')}</figcaption>:null}</figure>:null}
+      <div className="column-reading-copy"><ArticleBody content={column.content}/><p className="column-opinion-note">{t('opinionNote')}</p><ColumnAuthor author={column.author} showBio/><Link className="column-reading-back" href={base}>{t('back')}</Link></div>
+      <ColumnCommentsSection columnAuthorId={column.author.id} columnId={column.id}/>
+    </div><aside className="column-reading-related"><RelatedColumns id={column.id} authorId={column.author.id} categoryId={column.categoryId}/></aside></div>
+  </article>;
 }

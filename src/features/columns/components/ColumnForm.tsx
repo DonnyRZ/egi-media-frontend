@@ -21,6 +21,9 @@ import { Button } from "@/shared/components/ui/Button";
 import { TextArea } from "@/shared/components/ui/TextArea";
 import { TextField } from "@/shared/components/ui/TextField";
 import { ApiError } from "@/shared/lib/errors";
+import {usePublication} from '@/features/media/hooks/useMedia';
+import {ColumnMediaField} from './ColumnMediaField';
+import {publicationColumnsPath} from '../utils/column-paths';
 
 interface ColumnFormProps {
   mode: "create" | "edit";
@@ -59,6 +62,7 @@ function buildPayload(
   const featured = values.featuredImage?.trim();
   return {
     title: values.title.trim(),
+    category_id:values.categoryId,
     content: values.content.trim(),
     summary: values.summary?.trim() || null,
     featured_image: featured || null,
@@ -71,8 +75,11 @@ export function ColumnForm({
   mode,
   columnId,
   defaultValues,
+  initialDetail,
 }: ColumnFormProps) {
   const t = useTranslations("columnsPage");
+  const columns=useTranslations('publicationColumns');
+  const media=usePublication();
   const router = useRouter();
   const { create, update, submit } = useColumnMutations();
 
@@ -82,8 +89,9 @@ export function ColumnForm({
         titleRequired: t("validation.titleRequired"),
         contentRequired: t("validation.contentRequired"),
         featuredImageInvalid: t("validation.featuredImageInvalid"),
+        mediaRequired:columns('mediaRequired'),
       }),
-    [t],
+    [t,columns],
   );
 
   const {
@@ -94,6 +102,7 @@ export function ColumnForm({
   } = useForm<ColumnFormValues>({
     resolver: zodResolver(schema),
     defaultValues: defaultValues ?? {
+      categoryId:media?.id||initialDetail?.categoryId||'',
       title: "",
       summary: "",
       content: "",
@@ -123,7 +132,7 @@ export function ColumnForm({
           payload: buildPayload(values),
         });
       }
-      router.push("/kolom/saya");
+      router.push(media?`${publicationColumnsPath(media.slug)}/saya`:"/kolom/saya");
     } catch (error) {
       throw error;
     }
@@ -140,7 +149,7 @@ export function ColumnForm({
         });
         await submit.mutateAsync(columnId);
       }
-      router.push("/kolom/saya");
+      router.push(media?`${publicationColumnsPath(media.slug)}/saya`:"/kolom/saya");
     } catch (error) {
       throw error;
     }
@@ -162,6 +171,7 @@ export function ColumnForm({
           label={t("form.title")}
           {...register("title")}
         />
+        <ColumnMediaField register={register} error={errors.categoryId?.message}/>
         <TextArea
           error={errors.summary?.message}
           label={t("form.summary")}

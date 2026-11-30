@@ -8,10 +8,13 @@ import { useAuthStore } from "@/features/auth/stores/auth.store";
 import { Link } from "@/i18n/navigation";
 import { Container } from "@/shared/components/layout/Container";
 import { Section } from "@/shared/components/layout/Section";
+import {usePublication} from '@/features/media/hooks/useMedia';
+import {publicationColumnsPath} from '../utils/column-paths';
 import { Skeleton } from "@/shared/components/ui/Skeleton";
 
 export function WriteColumnView() {
   const t = useTranslations("columnsPage");
+  const media=usePublication();
   const isHydrated = useAuthStore((state) => state.isHydrated);
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
 
@@ -40,7 +43,7 @@ export function WriteColumnView() {
       <Container className="max-w-4xl">
         <Link
           className="text-sm font-semibold text-primary-700 hover:text-accent"
-          href="/kolom/saya"
+          href={media?`${publicationColumnsPath(media.slug)}/saya`:"/kolom/saya"}
         >
           ← {t("backToMyColumns")}
         </Link>

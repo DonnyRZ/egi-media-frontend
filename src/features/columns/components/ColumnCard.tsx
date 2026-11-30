@@ -9,6 +9,8 @@ import type { ColumnListItem } from "@/features/columns/types/column.types";
 import { ArticleImage } from "@/shared/components/common/ArticleImage";
 import { DATE_FORMAT } from "@/shared/constants/format.constants";
 import { cn } from "@/shared/lib/cn";
+import {usePublication} from '@/features/media/hooks/useMedia';
+import {columnPath} from '../utils/column-paths';
 
 interface ColumnCardProps {
   column: ColumnListItem;
@@ -19,7 +21,8 @@ interface ColumnCardProps {
 export function ColumnCard({ column, variant = "default", className }: ColumnCardProps) {
   const t = useTranslations("columnsPage");
   const format = useFormatter();
-  const href = `/kolom/${column.slug}`;
+  const media=usePublication();
+  const href = columnPath(column.slug,media?.slug);
   const dateValue = column.publishedAt ?? column.createdAt;
 
   if (variant === "row") return <HorizontalColumnCard column={column} className={className} />;

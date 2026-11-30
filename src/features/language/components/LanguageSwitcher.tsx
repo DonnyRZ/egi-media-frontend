@@ -61,6 +61,7 @@ export function LanguageSwitcher() {
     if (
       taxonomyKind &&
       taxonomyAlternates &&
+      !pathname.includes('/kolom') &&
       (pathname.startsWith("/categories/") || pathname.startsWith("/topics/"))
     ) {
       const nextSlug =

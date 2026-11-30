@@ -88,6 +88,7 @@ export interface ColumnListParams {
 }
 
 export interface MyColumnsParams {
+  category_id?: string;
   page?: number;
   limit?: number;
   status?: ColumnStatus;

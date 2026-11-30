@@ -8,6 +8,8 @@ import {
 } from "@/shared/utils/safe-image";
 import { FALLBACK_ARTICLE_IMAGE } from "@/shared/constants/site.constants";
 import type { ColumnAuthor as Author } from "@/features/columns/types/column.types";
+import {usePublication} from '@/features/media/hooks/useMedia';
+import {publicationColumnsPath} from '../utils/column-paths';
 interface ColumnAuthorProps {
   author: Author;
   showBio?: boolean;
@@ -30,13 +32,15 @@ function AuthorAvatar({ url }: { url: string }) {
   );
 }
 export function ColumnAuthor({ author, showBio = false }: ColumnAuthorProps) {
+  const media=usePublication();
+  const base=media?publicationColumnsPath(media.slug):'/kolom';
   return (
-    <div className="mt-4 flex items-start gap-3">
+    <div className="column-author mt-4 flex items-start gap-3">
       {author.avatarUrl ? <AuthorAvatar url={author.avatarUrl} /> : null}
       <div>
         <Link
           className="text-sm font-semibold text-primary-700 hover:underline"
-          href={`/kolom?author_id=${author.id}`}
+          href={`${base}?author_id=${author.id}`}
         >
           {author.fullName}
         </Link>

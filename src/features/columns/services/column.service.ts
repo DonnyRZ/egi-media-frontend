@@ -109,10 +109,11 @@ export async function fetchSavedColumns(
 export async function fetchColumnBySlug(
   slug: string,
   lang: ColumnListParams["lang"] = "id",
+  categoryId?:string,
 ): Promise<ColumnDetail> {
   const response = await axiosClient.get<ApiSuccessResponse<ColumnDetailDto>>(
     API_ENDPOINTS.columnBySlug(slug),
-    { params: { lang } },
+    { params: { lang,category_id:categoryId } },
   );
 
   return mapColumnDetailDto(response.data.data);

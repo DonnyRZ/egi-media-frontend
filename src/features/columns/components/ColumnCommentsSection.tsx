@@ -16,7 +16,6 @@ import type {
 } from "@/features/columns/types/column-comment.types";
 import { canDeleteColumnComment } from "@/features/columns/utils/column-comment-permissions";
 import { Link } from "@/i18n/navigation";
-import { EmptyState } from "@/shared/components/common/EmptyState";
 import { ErrorState } from "@/shared/components/common/ErrorState";
 import { Button } from "@/shared/components/ui/Button";
 import { ConfirmDialog } from "@/shared/components/ui/ConfirmDialog";
@@ -388,7 +387,7 @@ export function ColumnCommentsSection({
         ) : null}
 
         {!isLoading && !isError && !tree.length ? (
-          <EmptyState message={t("empty")} />
+          <p className="py-6 text-sm leading-6 text-neutral-600">{t("empty")}</p>
         ) : null}
 
         {!isLoading && !isError && tree.length ? (

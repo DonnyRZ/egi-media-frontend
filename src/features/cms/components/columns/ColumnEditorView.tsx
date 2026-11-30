@@ -216,7 +216,7 @@ export function ColumnEditorView({ columnId }: ColumnEditorViewProps) {
                     )}
                   />
                 </Field>
-                <Field label="Category" error={errors.categoryId?.message}><Select {...register("categoryId")} options={[{value:"",label:"No category"},...(categories.data?.items||[]).map(c=>({value:c.id,label:c.name}))]}/></Field>
+                <Field label="Media" error={errors.categoryId?.message}><Select {...register("categoryId")} options={[{value:"",label:"Choose media"},...(categories.data?.items||[]).map(c=>({value:c.id,label:c.name}))]}/></Field>
                 <ImageMetadataFields values={watch()} onChange={(key,value)=>setValue(key,value,{shouldDirty:true,shouldValidate:true})} src={watch("featuredImage")||null} title={watch("title")} summary={watch("summary")}/>
               </CardBody>
             </Card>

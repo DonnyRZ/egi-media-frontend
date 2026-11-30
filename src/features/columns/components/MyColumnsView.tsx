@@ -1,5 +1,7 @@
 "use client";
 
+import {usePublication} from '@/features/media/hooks/useMedia';
+import {columnPath,publicationColumnsPath} from '../utils/column-paths';
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useFormatter, useTranslations } from "next-intl";
@@ -37,6 +39,8 @@ function canSubmit(column: ColumnListItem): boolean {
 }
 
 export function MyColumnsView() {
+  const media=usePublication();
+  const base=media?publicationColumnsPath(media.slug):'/kolom';
   const t = useTranslations("columnsPage");
   const format = useFormatter();
   const searchParams = useSearchParams();
@@ -52,7 +56,7 @@ export function MyColumnsView() {
       <FramePageHero
         actions={
           isHydrated && isAuthenticated ? (
-            <Link href="/kolom/tulis">
+            <Link href={`${base}/tulis`}>
               <Button className="rounded-none" type="button">
                 {t("writeCta")}
               </Button>
@@ -62,7 +66,7 @@ export function MyColumnsView() {
         leading={
           <Link
             className="text-xs font-semibold uppercase tracking-wide text-neutral-500 transition-colors hover:text-accent"
-            href="/kolom"
+            href={base}
           >
             ← {t("backToColumns")}
           </Link>
@@ -154,7 +158,7 @@ export function MyColumnsView() {
                       {column.status === "published" ? (
                         <Link
                           className="hover:text-accent"
-                          href={`/kolom/${column.slug}`}
+                          href={columnPath(column.slug,media?.slug)}
                         >
                           {column.title}
                         </Link>
@@ -177,7 +181,7 @@ export function MyColumnsView() {
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {canEdit(column) ? (
-                      <Link href={`/kolom/saya/${column.id}/edit`}>
+                      <Link href={`${base}/saya/${column.id}/edit`}>
                         <Button
                           className="rounded-none"
                           type="button"
@@ -212,7 +216,7 @@ export function MyColumnsView() {
             {data.totalPages > 1 ? (
               <div className="editorial-gutter bg-white px-4 py-5 md:p-5">
                 <Pagination
-                  basePath="/kolom/saya"
+                  basePath={`${base}/saya`}
                   currentPage={data.page}
                   totalPages={data.totalPages}
                 />

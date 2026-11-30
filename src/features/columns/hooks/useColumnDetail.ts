@@ -11,13 +11,13 @@ import {
 import { QUERY_KEYS } from "@/shared/constants/query-keys.constants";
 import { toContentLocale } from "@/shared/utils/locale";
 
-export function useColumnDetail(slug: string) {
+export function useColumnDetail(slug: string, categoryId?:string, requireMedia=false) {
   const lang = toContentLocale(useLocale());
 
   return useQuery({
-    queryKey: QUERY_KEYS.columns.detail(slug, lang),
-    queryFn: () => getColumnDetail(slug, lang),
-    enabled: Boolean(slug),
+    queryKey: [...QUERY_KEYS.columns.detail(slug, lang),categoryId],
+    queryFn: () => getColumnDetail(slug, lang, categoryId),
+    enabled: Boolean(slug&&(!requireMedia||categoryId)),
     staleTime: QUERY_STALE_TIME.homepage,
     gcTime: QUERY_GC_TIME.homepage,
   });

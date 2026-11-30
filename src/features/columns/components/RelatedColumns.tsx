@@ -2,21 +2,27 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useQuery } from "@tanstack/react-query";
 import { fetchColumns } from "@/features/columns/services/column.service";
-import { ColumnCard } from "@/features/columns/components/ColumnCard";
+import {PublicationColumnCard} from './PublicationColumnCard';
 import { ErrorState } from "@/shared/components/common/ErrorState";
 import type { ContentLocale } from "@/shared/types/article.types";
+import {usePublication} from '@/features/media/hooks/useMedia';
 export function RelatedColumns({
   id,
   authorId,
+  categoryId,
 }: {
   id: string;
   authorId: string;
+  categoryId?: string | null;
 }) {
   const lang = useLocale() as ContentLocale;
   const t = useTranslations("editorial");
+  const media=usePublication();
+  const category=categoryId||media?.id;
   const query = useQuery({
-    queryKey: ["related-columns", authorId, lang],
-    queryFn: () => fetchColumns({ author_id: authorId, lang, limit: 5 }),
+    queryKey: ["related-columns", authorId, category, lang],
+    queryFn: () => fetchColumns({ author_id: authorId, category_id:category, lang, limit: 5 }),
+    enabled:Boolean(category),
   });
   const items = query.data?.items.filter((c) => c.id !== id).slice(0, 4) || [];
   if (query.isError)
@@ -31,7 +37,7 @@ export function RelatedColumns({
       <h2 className="editorial-section-title mb-5 text-xl font-bold">{t("moreColumns")}</h2>
       <div className="grid gap-6 sm:grid-cols-2">
         {items.map((column) => (
-          <ColumnCard key={column.id} column={column} className="editorial-inset-free max-md:px-0" />
+            <PublicationColumnCard key={column.id} column={column} variant="support" />
         ))}
       </div>
     </section>

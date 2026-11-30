@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const cmsColumnEditorSchema = z.object({
-  categoryId:z.string().uuid().or(z.literal("")).optional(),
+  categoryId:z.string().uuid('Choose the originating media'),
   title: z.string().trim().min(1, "Title is required").max(255),
   summary: z.string().trim().max(1000).optional().or(z.literal("")),
   content: z.string().trim().min(1, "Content is required"),

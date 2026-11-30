@@ -18,10 +18,13 @@ import { Button } from "@/shared/components/ui/Button";
 import { TextField } from "@/shared/components/ui/TextField";
 import { ApiError } from "@/shared/lib/errors";
 
+import {safeReturnPath} from '@/shared/utils/safe-return-path';
+
 export function LoginForm() {
   const t = useTranslations("auth");
   const router = useRouter();
   const searchParams = useSearchParams();
+  const returnPath=safeReturnPath(searchParams.get('next'));
   const login = useAuthStore((state) => state.login);
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const isHydrated = useAuthStore((state) => state.isHydrated);
@@ -55,9 +58,9 @@ export function LoginForm() {
   const goHome = useCallback(() => {
     holdOnLoginPageRef.current = false;
     setShowSuccess(false);
-    router.replace("/");
+    router.replace(returnPath);
     router.refresh();
-  }, [router]);
+  }, [router,returnPath]);
 
   useEffect(() => {
     if (
@@ -66,9 +69,9 @@ export function LoginForm() {
       !showSuccess &&
       !holdOnLoginPageRef.current
     ) {
-      router.replace("/");
+      router.replace(returnPath);
     }
-  }, [isAuthenticated, isHydrated, router, showSuccess]);
+  }, [isAuthenticated, isHydrated, router, showSuccess, returnPath]);
 
   async function onSubmit(values: LoginFormValues) {
     setFormError(null);

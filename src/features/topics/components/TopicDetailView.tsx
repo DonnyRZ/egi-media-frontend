@@ -1,166 +1,65 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
-import { useTranslations } from "next-intl";
+import {useSearchParams} from 'next/navigation';
+import {useTranslations} from 'next-intl';
+import {usePublication} from '@/features/media/hooks/useMedia';
+import {useTopicDetail} from '@/features/topics/hooks/useTopicDetail';
+import {Link} from '@/i18n/navigation';
+import {ErrorState} from '@/shared/components/common/ErrorState';
+import {TaxonomyLocaleShell} from '@/shared/components/common/TaxonomyLocaleShell';
+import {TopicFollow} from './TopicFollow';
+import {TopicArticles, TopicArticlesSkeleton, TopicArchivePagination} from './TopicArticles';
+import type {TopicDetail} from '@/shared/types/topic.types';
 
-import { useTopicDetail } from "@/features/topics/hooks/useTopicDetail";
-import { Link } from "@/i18n/navigation";
-import { TopicFollow } from "@/features/topics/components/TopicFollow";
-import { TopicSeries } from "@/features/categories/components/DeskSections";
-import { ArticleTimeline } from "@/shared/components/common/ArticleTimeline";
-import { ArticleCard } from "@/shared/components/common/ArticleCard";
-import { EmptyState } from "@/shared/components/common/EmptyState";
-import { ErrorState } from "@/shared/components/common/ErrorState";
-import { Pagination } from "@/shared/components/common/Pagination";
-import { TaxonomyLocaleShell } from "@/shared/components/common/TaxonomyLocaleShell";
-import { FrameHeading } from "@/shared/components/layout/FrameHeading";
-import { FrameModule } from "@/shared/components/layout/FrameModule";
-import { FramePageHero } from "@/shared/components/layout/FramePageHero";
-import { PageFrame } from "@/shared/components/layout/PageFrame";
-import { Skeleton } from "@/shared/components/ui/Skeleton";
-import { TAXONOMY_ARTICLES_PAGE_LIMIT } from "@/shared/constants/taxonomy.constants";
-
-interface TopicDetailViewProps {
-  slug: string;
-}
-
-function ArticlesSkeleton() {
-  return (
-    <div className="grid gap-px bg-neutral-200 sm:grid-cols-2 lg:grid-cols-3">
-      {Array.from({ length: 6 }).map((_, index) => (
-        <div key={index} className="editorial-gutter space-y-3 bg-white px-4 py-5 md:p-5">
-          <Skeleton className="aspect-[16/9] w-full" />
-          <Skeleton className="h-3 w-20" />
-          <Skeleton className="h-6 w-3/4" />
-        </div>
-      ))}
+function TopicHeading({topic, title}: {topic?: TopicDetail | null; title: string}) {
+  const media = usePublication();
+  const t = useTranslations('topicsPage');
+  const parent = media ? {name: media.display_name, href: `/categories/${media.slug}`}
+    : topic?.category ? {name: topic.category.name, href: `/categories/${topic.category.slug}`}
+    : {name: t('allTopics'), href: '/topics'};
+  return <header className="topic-editorial-heading">
+    <nav className="topic-editorial-breadcrumb" aria-label={t('breadcrumbLabel')}>
+      <Link href={parent.href}>{parent.name}</Link><span aria-hidden="true">›</span><span aria-current="page">{title}</span>
+    </nav>
+    <div className="topic-editorial-title-row">
+      <h1 id="topic-detail-heading">{title}</h1>
+      {topic ? <TopicFollow id={topic.id}/> : null}
     </div>
-  );
+  </header>;
 }
 
-export function TopicDetailView({ slug }: TopicDetailViewProps) {
+function TopicEmpty({title, message}: {title: string; message: string}) {
+  const media = usePublication();
+  const t = useTranslations('topicsPage');
+  return <div className="topic-editorial-empty">
+    <h2>{title}</h2><p>{message}</p>
+    <Link className="media-pill" href={media ? `/categories/${media.slug}` : '/topics'}>
+      {media ? t('backToMedia', {media: media.display_name}) : t('backToTopics')}
+    </Link>
+  </div>;
+}
+
+export function TopicDetailView({slug}: {slug: string}) {
   const searchParams = useSearchParams();
-  const page = Math.max(1, Number(searchParams.get("page")) || 1);
-  const { topicQuery, articlesQuery } = useTopicDetail(slug, page);
-  const t = useTranslations("topicsPage");
-  const tCommon = useTranslations("common");
-
-  const isLoading = topicQuery.isLoading || articlesQuery.isLoading;
-  const isError = topicQuery.isError || articlesQuery.isError;
-  const error = topicQuery.error ?? articlesQuery.error;
-
-  function handleRetry() {
-    void topicQuery.refetch();
-    void articlesQuery.refetch();
-  }
-
-  const heroTitle = topicQuery.data
-    ? topicQuery.data.name
-    : topicQuery.isLoading
-      ? "…"
-      : t("notFound");
-
-  const articleItems =
-    !isLoading && !isError ? articlesQuery.data?.items ?? [] : [];
-  const showFeatured = page === 1 && articleItems.length >= 1;
-  const gridItems = showFeatured ? articleItems.slice(1) : articleItems;
-
-  const content = (
-    <PageFrame>
-      <FrameModule ariaLabelledby="topic-detail-heading">
-        <FramePageHero
-          kicker={topicQuery.data ? t("kicker") : undefined}
-          leading={
-            <Link
-              className="text-xs font-semibold uppercase tracking-wide text-neutral-500 transition-colors hover:text-accent"
-              href="/topics"
-            >
-              ← {t("backToTopics")}
-            </Link>
-          }
-          actions={topicQuery.data?<TopicFollow id={topicQuery.data.id}/>:undefined}
-          title={heroTitle}
-          titleId="topic-detail-heading"
-        />
-      </FrameModule>
-
-      <FrameModule ariaLabelledby="topic-articles-heading">
-        <h2 className="sr-only" id="topic-articles-heading">
-          {t("articlesHeading")}
-        </h2>
-
-        {isLoading ? <ArticlesSkeleton /> : null}
-
-        {isError ? (
-          <div className="editorial-gutter bg-white px-4 py-5 md:p-5">
-            <ErrorState message={error?.message} onRetry={handleRetry} />
-          </div>
-        ) : null}
-
-        {!isLoading &&
-        !isError &&
-        topicQuery.data &&
-        !articlesQuery.data?.items.length ? (
-          <div className="editorial-gutter bg-white px-4 py-5 md:p-5">
-            <EmptyState message={t("noArticles")} />
-          </div>
-        ) : null}
-
-        {!isLoading &&
-        !isError &&
-        topicQuery.data &&
-        articlesQuery.data?.items.length ? (
-          <>
-            {showFeatured ? (
-              <div className="editorial-gutter border-b border-neutral-200 bg-white px-4 py-5 md:p-5">
-                <p className="kicker">{t("featuredKicker")}</p>
-                <div className="mt-3">
-                  <ArticleCard article={articleItems[0]} variant="featured" />
-                </div>
-              </div>
-            ) : null}
-
-            {gridItems.length > 0 ? (
-              <>
-                <FrameHeading
-                  id="topic-articles-grid-heading"
-                  countLabel={tCommon("articleCount", {
-                    count: articlesQuery.data.total,
-                  })}
-                  title={t("articlesHeading")}
-                />
-                <div className="px-4 md:px-5"><ArticleTimeline articles={gridItems}/></div>
-              </>
-            ) : null}
-
-            {articlesQuery.data.totalPages > 1 ? (
-              <div className="editorial-gutter bg-white px-4 py-5 md:p-5">
-                <Pagination
-                  basePath={`/topics/${slug}`}
-                  currentPage={articlesQuery.data.page}
-                  itemLabel="articles"
-                  pageSize={
-                    articlesQuery.data.limit || TAXONOMY_ARTICLES_PAGE_LIMIT
-                  }
-                  totalItems={articlesQuery.data.total}
-                  totalPages={articlesQuery.data.totalPages}
-                />
-              </div>
-            ) : null}
-          </>
-        ) : null}
-      </FrameModule>
-      {topicQuery.data?<TopicSeries topicId={topicQuery.data.id}/>:null}
-    </PageFrame>
-  );
-
-  if (topicQuery.data) {
-    return (
-      <TaxonomyLocaleShell entity={topicQuery.data} kind="topics">
-        {content}
-      </TaxonomyLocaleShell>
-    );
-  }
-
-  return content;
+  const page = Math.max(1, Math.floor(Number(searchParams.get('page')) || 1));
+  const {topicQuery, articlesQuery} = useTopicDetail(slug, page);
+  const t = useTranslations('topicsPage');
+  const topic = topicQuery.data;
+  const loading = topicQuery.isLoading || articlesQuery.isLoading;
+  const failed = topicQuery.isError || articlesQuery.isError;
+  const title = topic?.name ?? (topicQuery.isLoading ? '…' : t('notFound'));
+  const items = articlesQuery.data?.items ?? [];
+  const retry = () => {void topicQuery.refetch(); void articlesQuery.refetch();};
+  const content = <div className="topic-editorial publication-container" aria-labelledby="topic-detail-heading">
+    <TopicHeading topic={topic} title={title}/>
+    <div aria-busy={loading}>
+      {loading ? <TopicArticlesSkeleton/> : failed ? <ErrorState message={(topicQuery.error ?? articlesQuery.error)?.message} onRetry={retry}/>
+        : !topic ? <TopicEmpty title={t('notFound')} message={t('chooseAnotherTopic')}/>
+        : items.length ? <>
+          <TopicArticles articles={items} topicName={topic.name} firstPage={page === 1}/>
+          <TopicArchivePagination result={articlesQuery.data!} slug={slug}/>
+        </> : <TopicEmpty title={t('noArticlesTitle')} message={t('noArticles')}/>}
+    </div>
+  </div>;
+  return topic ? <TaxonomyLocaleShell entity={topic} kind="topics">{content}</TaxonomyLocaleShell> : content;
 }

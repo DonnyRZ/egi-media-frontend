@@ -15,7 +15,7 @@
 - Node 24 production build: passed (106 generated pages); TypeScript and ESLint passed.
 - `node --test tests/editorial.test.cjs tests/image-upload.test.cjs`: 20 passed.
 - Browser homepage: ID, EN, UZ × 320, 390, 768, 1024, 1366, 1920px; no horizontal document overflow, lead photo ratio 1.778. Long lead title, three-line summary and metadata fit the 1366×768 target.
-- News/list/detail, categories/topics, series, columns, videos, search, Saved, For You, account, About and Professional checked at small mobile and desktop. Professional header wrapping and Uzbek section action wrapping were corrected.
+- News/list/detail, categories/topics, columns, videos, search, Saved, For You, account, About and Professional checked at small mobile and desktop. Professional header wrapping and Uzbek section action wrapping were corrected.
 - In-memory fixtures: 0/1/2/many articles, empty and overlapping placements, multiple Heroes, non-published/future dates, partial/complete API outage, missing photo, absent video. Ordering/exclusion cases have automated tests.
 - Browser interactions: mobile menu, keyboard focus, search, second pagination page, save toggle, poster-to-iframe playback, scoped retry recovery, CMS placement selection and successful update feedback.
 - Fresh browser tab against production-mode local build: no render errors.

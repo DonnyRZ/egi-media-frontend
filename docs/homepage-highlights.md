@@ -6,7 +6,7 @@ Data comes exclusively from `GET /api/v1/articles/homepage-highlights?lang=id|en
 
 Query key: `['homepage','highlights',lang]`. Existing CMS homepage invalidation includes it. Polling is 60 seconds only while focused, with focus/reconnect refetch. Refresh errors retain cached articles and expose a local retry. Display snapshot updates are deferred during focus/gestures; carousel selection is stored by article ID. First successful load is accepted even while retry has focus, and a removed retry button cannot permanently lock updates.
 
-Components reuse ArticleCard, HorizontalArticleCard, media metadata, FrameModule/FrameHeading and Skeleton/ErrorState. PrimaryCarousel and its manual gesture controller are separate from Video/Series scrollers. Decorative side copies are inert/aria-hidden. Mobile package allocation is pure and does not mutate fetched data.
+Components reuse ArticleCard, HorizontalArticleCard, media metadata, FrameModule/FrameHeading and Skeleton/ErrorState. PrimaryCarousel and its manual gesture controller are separate from video scrollers. Decorative side copies are inert/aria-hidden. Mobile package allocation is pure and does not mutate fetched data.
 
 Development-only visual route: `/id/editorial-preview?template=highlights`. Options: `primaryCount=0..3`, `supportingCount=0..9`, `textScale=1.25|1.5|2`, `longMeta=1`, `brokenImage=1`, `spacing=1`. EN/UZ routes use the same fixtures and labels.
 

@@ -3,11 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "prebuild": "node scripts/sync-ad-profiles.cjs",
+    "predev": "node scripts/sync-ad-profiles.cjs",
     "test:radar": "node --test tests/radar.test.cjs",
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "test:upload": "node --test tests/image-upload.test.cjs",
     "test:editorial": "node --test tests/editorial.test.cjs"
   },

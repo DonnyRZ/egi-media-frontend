@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import {Suspense} from 'react';
+import {cache, Suspense} from 'react';
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import {ArticleReading} from '@/features/article/components/ArticleReading';
 import { ArticleLocaleShell } from "@/features/article/components/ArticleLocaleShell";
 import { RelatedArticles } from "@/features/article/components/RelatedArticles";
-import { env } from "@/shared/config/env";
 import { ApiError } from "@/shared/lib/errors";
 import {
   getArticleById,
@@ -18,13 +17,13 @@ import {
   normalizeArticleSlug,
 } from "@/shared/utils/article-path";
 import { toContentLocale } from "@/shared/utils/locale";
-import { PUBLIC_ARTICLE_AUTHOR_NAME } from "@/shared/constants/article.constants";
+import { buildArticleMetadata, getArticleShareUrl } from '@/features/article/utils/article-metadata';
 
 interface ArticlePageProps {
   params: Promise<{ locale: string; slug: string }>;
 }
 
-async function loadArticle(
+const loadArticle = cache(async function loadArticle(
   slugOrId: string,
   lang: ContentLocale,
 ): Promise<ArticleDetail> {
@@ -33,7 +32,7 @@ async function loadArticle(
     return getArticleById(key, lang);
   }
   return getArticleBySlug(key, lang);
-}
+});
 
 export async function generateMetadata({
   params,
@@ -44,11 +43,7 @@ export async function generateMetadata({
 
   try {
     const article = await loadArticle(slug, lang);
-    return {
-      title: article.title,
-      authors: [{ name: PUBLIC_ARTICLE_AUTHOR_NAME }],
-      description: article.summary ?? t("siteDescription"),
-    };
+    return buildArticleMetadata(article, lang, t("siteDescription"));
   } catch {
     return {
       title: t("articleFallbackTitle"),
@@ -73,7 +68,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     throw error;
   }
 
-  const shareUrl = `${env.siteUrl}/${locale}/articles/${article.id}`;
+  const shareUrl = getArticleShareUrl(article.id, locale);
 
   return (
     <ArticleLocaleShell article={article}>

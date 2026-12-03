@@ -1,13 +1,13 @@
 import type { ReactNode } from "react";
+import { Icons } from "./Icons";
 
 import { cn } from "@/shared/lib/cn";
 
 export function Spinner({ className }: { className?: string }) {
   return (
-    <span
-      aria-hidden
+    <Icons.refresh
       className={cn(
-        "inline-block h-5 w-5 animate-spin rounded-full border-2 border-neutral-300 border-t-accent",
+        "inline-block h-5 w-5 animate-spin text-accent",
         className,
       )}
     />

@@ -1,0 +1,90 @@
+/* ImageGen component surfaces. Source rectangles and prompts are recorded
+   in output/cms-ui/imagegen-prompts.json in the implementation workspace. */
+.cms-root .cms-button--primary,
+.cms-root .curation-toolbar-actions > .cms-button--primary {
+  background-image: url("/images/cms/surfaces-v3.png");
+  background-repeat: no-repeat;
+  background-size: 255.91837% 1161.11111%;
+  background-position: 9.81675% 26.09075%;
+  background-color: #214eb7;
+}
+.cms-root .cms-button--secondary,
+.cms-root .curation-toolbar-actions > .cms-button--secondary {
+  background-image: url("/images/cms/surfaces-v3.png");
+  background-repeat: no-repeat;
+  background-size: 262.3431% 1320%;
+  background-position: 89.56186% 26.31579%;
+  border: 1px solid #b7c6e1;
+  background-color: white;
+}
+.cms-root .cms-nav-link.is-active {
+  background-image: url("/images/cms/surfaces-v3.png");
+  background-repeat: no-repeat;
+  background-size: 255.91837% 1194.28571%;
+  background-position: 9.81675% 73.80331%;
+}
+.cms-root .curation-library-tabs button.is-active,
+.cms-root .main-curation-tabs button.is-active {
+  background-image: url("/images/cms/surfaces-v3.png");
+  background-repeat: no-repeat;
+  background-size: 262.3431% 1194.28571%;
+  background-position: 89.56186% 73.80331%;
+}
+.cms-root .cms-field,
+.cms-root .curation-page-controls select,
+.cms-root .curation-search {
+  background-image: url("/images/cms/fields-v3.png");
+  background-repeat: no-repeat;
+  background-size: 262.3431% 2022.58065%;
+  background-position: 10.82474% 29.44631%;
+}
+.cms-root .cms-card,
+.cms-root .cms-dialog,
+.cms-root .curation-library,
+.cms-root .curation-canvas-panel,
+.cms-root .curation-preview-panel {
+  background-image: url("/images/cms/fields-v3.png");
+  background-repeat: no-repeat;
+  background-size: 267.94872% 656.5445%;
+  background-position: 88.80407% 26.81091%;
+}
+.cms-root .cms-file-upload,
+.cms-root .curation-slot--empty {
+  background-image: url("/images/cms/fields-v3.png");
+  background-repeat: no-repeat;
+  background-size: 262.3431% 623.8806%;
+  background-position: 10.95361% 73.02944%;
+}
+.cms-root .cms-toast,
+.cms-root .curation-feedback-toast {
+  background-image: url("/images/cms/fields-v3.png");
+  background-repeat: no-repeat;
+  background-size: 267.94872% 2200%;
+  background-position: 88.80407% 70.59315%;
+}
+.cms-root .cms-button {
+  position: relative;
+  overflow: hidden;
+}
+.cms-root .cms-button--primary:hover:not(:disabled) {
+  filter: brightness(0.95);
+}
+.cms-root .cms-button--secondary:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 100px #244da608;
+}
+.cms-root .curation-slot.is-drop-target {
+  outline: 2px solid #4677dc;
+  outline-offset: 2px;
+}
+.dark .cms-root .cms-field,
+.dark .cms-root .cms-card,
+.dark .cms-root .cms-dialog {
+  background-image: none;
+}
+.cms-root .cms-button--danger {
+  background-image: url("/images/cms/surfaces-v3.png");
+  background-repeat: no-repeat;
+  background-size: 255.91837% 1161.11111%;
+  background-position: 9.81675% 26.09075%;
+  filter: hue-rotate(135deg);
+}

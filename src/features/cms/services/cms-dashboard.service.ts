@@ -28,11 +28,15 @@ interface TopArticlesDto {
  * Superadmin → newsroom-wide; author → own articles only (enforced by backend).
  */
 export async function fetchDashboardStats(): Promise<DashboardStats> {
-  const response = await axiosClient.get<ApiSuccessResponse<ArticleStatsDto>>(
-    API_ENDPOINTS.articlesStats,
-  );
+  const [response, videos, ads] = await Promise.all([
+    axiosClient.get<ApiSuccessResponse<ArticleStatsDto>>(API_ENDPOINTS.articlesStats),
+    axiosClient.get<{meta?:{total:number}}>(API_ENDPOINTS.youtubeVideos,{params:{limit:1}}),
+    axiosClient.get<{meta?:{total:number}}>(API_ENDPOINTS.ads,{params:{active:true,scope:"homepage",limit:1}}),
+  ]);
   const data = response.data.data;
   return {
+    videos: videos.data.meta?.total ?? 0,
+    activeAds: ads.data.meta?.total ?? 0,
     total: data.total ?? 0,
     draft: data.draft ?? 0,
     review: data.review ?? 0,

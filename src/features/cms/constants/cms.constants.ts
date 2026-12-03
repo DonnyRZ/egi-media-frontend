@@ -61,11 +61,11 @@ export const ARTICLE_STATUS_META: Record<
   ArticleStatus,
   { label: string; tone: "neutral" | "info" | "warning" | "success" | "muted" }
 > = {
-  draft: { label: "Draft", tone: "neutral" },
-  review: { label: "In Review", tone: "info" },
-  scheduled: { label: "Scheduled", tone: "warning" },
-  published: { label: "Published", tone: "success" },
-  archived: { label: "Archived", tone: "muted" },
+  draft: { label: "Draf", tone: "neutral" },
+  review: { label: "Dalam tinjauan", tone: "info" },
+  scheduled: { label: "Terjadwal", tone: "warning" },
+  published: { label: "Terbit", tone: "success" },
+  archived: { label: "Diarsipkan", tone: "muted" },
 };
 
 /**

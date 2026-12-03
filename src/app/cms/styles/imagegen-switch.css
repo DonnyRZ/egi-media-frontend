@@ -1,0 +1,5 @@
+.cms-switch { width:46px; height:26px; flex-shrink:0; border:0; border-radius:999px; background-color:transparent; background-image:url("/images/cms/switch-main.png"); background-repeat:no-repeat; }
+.cms-switch>span { display:none; }
+.cms-switch.is-on { background-size:268.38124054462935% 237.41417432794134%; background-position:11.410601976639713% 50.389566395663955%; }
+.cms-switch:not(.is-on) { background-size:268.38124054462935% 237.41417432794134%; background-position:88.58939802336029% 50.389566395663955%; }
+.cms-switch:disabled { opacity:.55; }

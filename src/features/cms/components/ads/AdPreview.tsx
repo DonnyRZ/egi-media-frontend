@@ -18,9 +18,9 @@ export function AdPreview({ placement, imageUrl, title }: AdPreviewProps) {
       <div className={banner ? "mx-auto flex max-w-[900px] flex-col gap-1.5" : ""}>
         <AdMedia placement={placement} imageUrl={imageUrl} title={title}
           onDimensions={(width, height) => setDimensions({ url: imageUrl, width, height })} />
-        <p className={banner ? "order-first text-right text-[10px] uppercase leading-[1.4] tracking-wide text-neutral-500" : "mt-1 text-[11px] text-neutral-500"}>Advertisement</p>
+        <p className={banner ? "order-first text-right text-[10px] uppercase leading-[1.4] tracking-wide text-neutral-500" : "mt-1 text-[11px] text-neutral-500"}>Iklan</p>
       </div>
     </div>
-    {mismatch ? <p role="status" className="text-xs text-amber-700 dark:text-amber-400">Existing image has a different ratio. It remains visible in full; upload a matching image when replacing it.</p> : null}
+    {mismatch ? <p role="status" className="text-xs text-amber-700 dark:text-amber-400">Rasio gambar lama berbeda. Gambar tetap tampil utuh; pengganti harus mengikuti ukuran slot.</p> : null}
   </div>;
 }

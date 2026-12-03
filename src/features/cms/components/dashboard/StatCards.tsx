@@ -1,43 +1,56 @@
 "use client";
-
-import { cn } from "@/shared/lib/cn";
 import { Card } from "@/features/cms/components/ui/Card";
+import { Icons, type IconName } from "@/features/cms/components/ui/Icons";
 import { useDashboardStats } from "@/features/cms/hooks/useDashboard";
 import type { DashboardStats } from "@/features/cms/types/cms.types";
 
-interface StatConfig {
+const STATS: {
   key: keyof DashboardStats;
   label: string;
-  accent: string;
-}
-
-const STATS: StatConfig[] = [
-  { key: "total", label: "Total Articles", accent: "text-neutral-900 dark:text-neutral-100" },
-  { key: "published", label: "Published", accent: "text-emerald-600" },
-  { key: "draft", label: "Drafts", accent: "text-neutral-500" },
-  { key: "review", label: "In Review", accent: "text-blue-600" },
-  { key: "scheduled", label: "Scheduled", accent: "text-amber-600" },
+  icon: IconName;
+  tone: string;
+}[] = [
+  { key: "draft", label: "Draf artikel", icon: "articles", tone: "blue" },
+  {
+    key: "published",
+    label: "Artikel terbit",
+    icon: "articles",
+    tone: "green",
+  },
+  { key: "videos", label: "Video terbit", icon: "video", tone: "purple" },
+  { key: "activeAds", label: "Iklan aktif", icon: "media", tone: "amber" },
 ];
-
 export function StatCards() {
-  const { data, isLoading } = useDashboardStats();
-
+  const { data, isLoading, isError, refetch } = useDashboardStats();
   return (
-    <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
-      {STATS.map((stat) => (
-        <Card key={stat.key} className="p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-neutral-400">
-            {stat.label}
-          </p>
-          {isLoading ? (
-            <div className="mt-2 h-8 w-12 animate-pulse rounded bg-neutral-200 dark:bg-neutral-800" />
-          ) : (
-            <p className={cn("mt-1 font-serif text-3xl font-bold", stat.accent)}>
-              {data?.[stat.key] ?? 0}
-            </p>
-          )}
-        </Card>
-      ))}
+    <div className="cms-dashboard-stats">
+      {STATS.map((stat) => {
+        const Icon = Icons[stat.icon];
+        return (
+          <Card key={stat.key} className="cms-stat-card">
+            <span className={`cms-stat-icon cms-stat-icon--${stat.tone}`}>
+              <Icon className="h-7 w-7" />
+            </span>
+            <div>
+              <p className="cms-stat-label">{stat.label}</p>
+              {isLoading ? (
+                <div className="mt-2 h-9 w-20 animate-pulse rounded bg-slate-100" />
+              ) : isError ? (
+                <button
+                  onClick={() => void refetch()}
+                  className="text-sm text-blue-700"
+                >
+                  Muat ulang
+                </button>
+              ) : (
+                <p className="cms-stat-value">
+                  {data?.[stat.key]?.toLocaleString("id-ID") ?? "—"}
+                </p>
+              )}
+            </div>
+          </Card>
+        );
+      })}
     </div>
   );
 }

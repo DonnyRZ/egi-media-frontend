@@ -9,7 +9,8 @@ import Link from "next/link";
 import { Button } from "@/features/cms/components/ui/Button";
 import { Field } from "@/features/cms/components/ui/Field";
 import { Input } from "@/features/cms/components/ui/Input";
-import { Modal } from "@/features/cms/components/ui/Modal";
+import { SidePanel } from "@/features/cms/components/ui/SidePanel";
+import { Switch } from "@/features/cms/components/ui/Switch";
 import { Textarea } from "@/features/cms/components/ui/Textarea";
 import {
   videoFormSchema,
@@ -22,6 +23,7 @@ interface VideoFormModalProps {
   saving: boolean;
   video: CmsVideo | null;
   canActivate: boolean;
+  initialFormat?: "horizontal" | "short";
   onClose: () => void;
   onSubmit: (values: VideoFormValues) => void;
 }
@@ -40,6 +42,7 @@ export function VideoFormModal({
   saving,
   video,
   canActivate,
+  initialFormat = "horizontal",
   onClose,
   onSubmit,
 }: VideoFormModalProps) {
@@ -71,28 +74,28 @@ export function VideoFormModal({
             url: video.url,
             isActive: canActivate ? video.isActive : false,
           }
-        : { ...EMPTY, isActive: canActivate },
+        : { ...EMPTY, format: initialFormat, isActive: canActivate },
     );
-  }, [open, video, canActivate, reset]);
+  }, [open, video, canActivate, reset, initialFormat]);
 
   return (
-    <Modal
+    <SidePanel
       open={open}
       onClose={onClose}
-      title={video ? "Edit video" : "Add video"}
+      title={video ? "Edit video" : "Tambah video"}
       footer={
         <>
           <Button variant="secondary" onClick={onClose} disabled={saving}>
-            Cancel
+            Batal
           </Button>
           <Button onClick={handleSubmit(onSubmit)} loading={saving} disabled={Object.values(uploadBusy).some(Boolean)}>
-            {video ? "Save changes" : "Add video"}
+            {video ? "Simpan perubahan" : "Tambah video"}
           </Button>
         </>
       }
     >
       <div className="space-y-4">
-        <Field label="Video title" htmlFor="video-title" error={errors.title?.message} required>
+        <Field label="Judul video" htmlFor="video-title" error={errors.title?.message} required>
           <Input id="video-title" invalid={Boolean(errors.title)} {...register("title")} />
         </Field>
         <Field label="YouTube URL" htmlFor="video-url" error={errors.url?.message} required>
@@ -104,21 +107,13 @@ export function VideoFormModal({
             {...register("url", {onChange:(e)=>{if(!video&&String(e.target.value).includes("/shorts/"))setValue("format","short");}})}
           />
         </Field>
-        <Field label="Description" htmlFor="video-desc" error={errors.description?.message}>
+        <Field label="Deskripsi" htmlFor="video-desc" error={errors.description?.message}>
           <Textarea id="video-desc" {...register("description")} />
         </Field>
         <VideoMetadataFields onUploadBusyChange={(key,busy)=>setUploadBusy(v=>({...v,[key]:busy}))} register={register} values={watch()} setValue={setValue} errors={errors}/>
         {video?.status === "published" ? <Link className="text-sm underline" href={`/id/videos/watch/${video.id}`} target="_blank">View published video →</Link> : null}
         {canActivate ? (
-          <label className="flex items-center gap-2 text-sm text-neutral-700 dark:text-neutral-300">
-            <input
-              type="checkbox"
-              className="h-4 w-4 rounded border-neutral-300 text-accent focus:ring-accent"
-              checked={isActive}
-              onChange={(event) => setValue("isActive", event.target.checked)}
-            />
-            Active (shown on the public website)
-          </label>
+          <div className="flex items-center justify-between gap-3 text-sm"><span>Tampilkan di situs publik</span><Switch label="Tampilkan di situs publik" checked={isActive} disabled={saving} onCheckedChange={value => setValue("isActive",value,{shouldDirty:true})}/></div>
         ) : (
           <p className="text-sm text-neutral-500">
             This video will be submitted for review. An editor must activate it
@@ -126,6 +121,6 @@ export function VideoFormModal({
           </p>
         )}
       </div>
-    </Modal>
+    </SidePanel>
   );
 }

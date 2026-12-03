@@ -1,4 +1,5 @@
 "use client";
+import { Icons } from "@/features/cms/components/ui/Icons";
 
 import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -87,14 +88,7 @@ export function ViralIssueDrawer({ issue: selected, open, onClose, windowHours=2
             onClick={onClose}
             className="rounded-md p-1.5 text-neutral-400 transition-colors hover:bg-neutral-100 hover:text-neutral-700 dark:hover:bg-neutral-800 dark:hover:text-neutral-200"
           >
-            <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path
-                d="M6 18L18 6M6 6l12 12"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-              />
-            </svg>
+            <Icons.close className="h-5 w-5" />
           </button>
         </div>
 

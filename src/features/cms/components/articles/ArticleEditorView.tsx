@@ -59,10 +59,10 @@ export function ArticleEditorView({ articleId }: { articleId?: string }) {
   return (
     <>
       <PageHeader
-        title={isEdit ? "Edit article" : "New article"}
+        title={isEdit ? "Edit artikel" : "Artikel baru"}
         description={
           isEdit
-            ? "Update your story and manage its lifecycle."
+            ? "Perbarui artikel dan kelola publikasinya."
             : "Draft a new story for the EGI Media newsroom."
         }
       />

@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/features/cms/components/ui/Button";
+import { Icons } from "@/features/cms/components/ui/Icons";
 import { StatusBadge } from "@/features/cms/components/ui/Badge";
 import { Card, CardBody, CardHeader } from "@/features/cms/components/ui/Card";
 import { ALLOWED_STATUS_TRANSITIONS } from "@/features/cms/constants/cms.constants";
@@ -14,6 +15,7 @@ interface ArticleActionBarProps {
   saving: boolean;
   feedback?: { tone: "success" | "error"; message: string } | null;
   onSave: () => void;
+  onPreview: () => void;
   onSubmitReview: () => void;
   onPublish: () => void;
   onSchedule: () => void;
@@ -27,6 +29,7 @@ export function ArticleActionBar({
   saving,
   feedback,
   onSave,
+  onPreview,
   onSubmitReview,
   onPublish,
   onSchedule,
@@ -42,16 +45,17 @@ export function ArticleActionBar({
   return (
     <Card>
       <CardHeader
-        title="Publishing"
+        title="Publikasi"
         action={mode === "edit" ? <StatusBadge status={status} /> : undefined}
       />
       <CardBody className="space-y-2">
+        <Button type="button" className="w-full" variant="secondary" onClick={onPreview} disabled={saving}><Icons.eye />Pratinjau</Button>
         <Button type="button" className="w-full" variant="secondary" onClick={onSave} loading={saving}>
           {mode === "edit" && status === "published"
             ? "Update article"
             : mode === "edit" && status !== "draft"
               ? "Save changes"
-              : "Save draft"}
+            : "Simpan draf"}
         </Button>
 
         {feedback ? (
@@ -69,7 +73,7 @@ export function ArticleActionBar({
           </a>
         ) : null}
 
-        {show("review") ? (
+        {!canPublish && show("review") ? (
           <Button type="button" className="w-full" variant="secondary" onClick={onSubmitReview} disabled={saving}>
             Submit for review
           </Button>
@@ -83,7 +87,7 @@ export function ArticleActionBar({
 
         {canPublish && show("published") ? (
           <Button type="button" className="w-full" onClick={onPublish} disabled={saving}>
-            Publish now
+            Terbitkan
           </Button>
         ) : null}
 

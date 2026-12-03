@@ -141,6 +141,8 @@ function repository(fetchArticles, fetchCategories = async () => ({ items: [] })
     "@/shared/services/topic.service": { fetchTopics: async () => ({ items: [] }) },
     "@/shared/utils/unique-articles": { takeUniqueArticles: (items) => items },
     "@/shared/utils/homepage-selection": { selectHomepageNews, selectTrendingNews },
+    "@/features/curation/service": { fetchCuration: async () => ({ slots: null, articles: [], videos: [] }) },
+    "@/features/curation/selection": { applyHome: data => data },
   });
 }
 test("partial API failures retain fallback and expose retry, without writes", async () => {

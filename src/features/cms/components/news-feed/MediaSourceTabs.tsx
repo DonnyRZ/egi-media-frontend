@@ -1,4 +1,5 @@
 "use client";
+import { Icons } from "@/features/cms/components/ui/Icons";
 
 import {
   useCallback,
@@ -229,14 +230,7 @@ function ScrollEdgeButton({
         className,
       )}
     >
-      <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path
-          d={direction === "left" ? "M15 6l-6 6 6 6" : "M9 6l6 6-6 6"}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={2}
-        />
-      </svg>
+      <Icons.chevronDown className="h-5 w-5" />
     </button>
   );
 }

@@ -73,7 +73,7 @@ export function ArticleLocaleFields({
         English and Oʻzbekcha are filled by AI when you publish or schedule.
       </div>
 
-      <Field label="Title" htmlFor="title-id" error={titleError} required>
+      <Field label="Judul artikel" htmlFor="title-id" error={titleError} required>
         <Input
           id="title-id"
           placeholder="A compelling headline"
@@ -87,7 +87,7 @@ export function ArticleLocaleFields({
         <span className="italic">(final slug generated on save)</span>
       </p>
 
-      <Field label="Summary" htmlFor="summary-id" error={summaryError} hint={`${summary.length}/500 characters for the Indonesian summary.`}>
+      <Field label="Ringkasan" htmlFor="summary-id" error={summaryError} hint={`${summary.length}/500 characters for the Indonesian summary.`}>
         <Textarea
           id="summary-id"
           placeholder="A short standfirst shown in listings"
@@ -96,7 +96,7 @@ export function ArticleLocaleFields({
         />
       </Field>
 
-      <Field label="Content" error={contentError} required>
+      <Field label="Isi artikel" error={contentError} required>
         <Controller
           control={control}
           name="content"
@@ -143,7 +143,7 @@ export function ArticleLocaleFields({
               ))}
             </div>
 
-            <Field label="Title" htmlFor={`title-${overrideLocale}`} error={errors[overrideNames.title]?.message as string | undefined}>
+            <Field label="Judul artikel" htmlFor={`title-${overrideLocale}`} error={errors[overrideNames.title]?.message as string | undefined}>
               <Input
                 id={`title-${overrideLocale}`}
                 placeholder="Optional override headline"
@@ -152,7 +152,7 @@ export function ArticleLocaleFields({
               />
             </Field>
 
-            <Field label="Summary" htmlFor={`summary-${overrideLocale}`} error={errors[overrideNames.summary]?.message as string | undefined}>
+            <Field label="Ringkasan" htmlFor={`summary-${overrideLocale}`} error={errors[overrideNames.summary]?.message as string | undefined}>
               <Textarea
                 id={`summary-${overrideLocale}`}
                 placeholder="Optional override summary"
@@ -161,7 +161,7 @@ export function ArticleLocaleFields({
               />
             </Field>
 
-            <Field label="Content" error={errors[overrideNames.content]?.message as string | undefined}>
+            <Field label="Isi artikel" error={errors[overrideNames.content]?.message as string | undefined}>
               <Controller
                 control={control}
                 name={overrideNames.content}

@@ -28,7 +28,7 @@ export function VideoFormatField({ register }: VideoMetadataProps) {
         {...register("format")}
         options={[
           { value: "horizontal", label: "Horizontal · 16:9" },
-          { value: "short", label: "Shorts · 9:16" },
+          { value: "short", label: "Vertikal · 9:16" },
         ]}
       />
     </Field>

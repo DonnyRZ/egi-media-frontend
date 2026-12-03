@@ -161,22 +161,7 @@ export function CmsTranslationBell() {
         <span className="relative">
           <Icons.bell className="h-[18px] w-[18px]" />
           {activeCount > 0 ? (
-            <svg
-              className="pointer-events-none absolute -inset-1 h-7 w-7 animate-spin text-accent/50"
-              viewBox="0 0 28 28"
-              fill="none"
-              aria-hidden
-            >
-              <circle
-                cx="14"
-                cy="14"
-                r="12"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeDasharray="18 56"
-                strokeLinecap="round"
-              />
-            </svg>
+            <Icons.refresh className="h-5 w-5 animate-spin" />
           ) : null}
         </span>
         {badgeCount > 0 ? (

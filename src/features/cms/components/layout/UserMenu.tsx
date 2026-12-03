@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { useAuthStore } from "@/features/auth/stores/auth.store";
+import { ThemeToggle } from "./ThemeToggle";
 import { Icons } from "@/features/cms/components/ui/Icons";
 import { CMS_BASE_PATH } from "@/features/cms/constants/cms.constants";
 import { useToast } from "@/features/cms/stores/cms-toast.store";
@@ -47,22 +48,16 @@ export function UserMenu() {
   return (
     <div className="relative" ref={ref}>
       <button
-        className="flex items-center gap-2 rounded-lg py-1 pl-1 pr-2 transition-colors hover:bg-neutral-100 dark:hover:bg-neutral-800"
+        className="cms-user-trigger"
+        aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
         type="button"
       >
-        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent/10 text-xs font-bold text-accent">
+        <span className="cms-user-avatar">
           {initials(user.fullName || user.email)}
         </span>
-        <span className="hidden text-left sm:block">
-          <span className="block text-xs font-semibold text-neutral-900 dark:text-neutral-100">
-            {user.fullName}
-          </span>
-          <span className="block text-[10px] font-medium uppercase tracking-wide text-neutral-400">
-            {user.role}
-          </span>
-        </span>
-        <Icons.chevronDown className="h-4 w-4 text-neutral-400" />
+        <span>{user.fullName}</span>
+        <Icons.chevronDown />
       </button>
 
       {open ? (
@@ -80,14 +75,33 @@ export function UserMenu() {
             className="flex items-center gap-2 px-4 py-2.5 text-sm text-neutral-700 transition-colors hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-800"
             onClick={() => setOpen(false)}
           >
-            <Icons.settings className="h-4 w-4" /> Settings
+            <Icons.settings className="h-4 w-4" /> Pengaturan Akun
           </Link>
+          <Link
+            href="/cms/settings/company"
+            className="flex items-center gap-2 px-4 py-2.5 text-sm hover:bg-neutral-100"
+            onClick={() => setOpen(false)}
+          >
+            Profil Perusahaan
+          </Link>
+          <a
+            href="/"
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center gap-2 px-4 py-2.5 text-sm hover:bg-neutral-100"
+          >
+            <Icons.external /> Lihat situs
+          </a>
+          <div className="flex items-center justify-between px-4 py-2 text-sm">
+            <span>Tema tampilan</span>
+            <ThemeToggle />
+          </div>
           <button
             className="flex w-full items-center gap-2 px-4 py-2.5 text-left text-sm text-error transition-colors hover:bg-red-50 dark:hover:bg-red-950/40"
             onClick={handleLogout}
             type="button"
           >
-            <Icons.logout className="h-4 w-4" /> Sign out
+            <Icons.logout className="h-4 w-4" /> Keluar
           </button>
         </div>
       ) : null}

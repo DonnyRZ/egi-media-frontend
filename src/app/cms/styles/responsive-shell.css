@@ -1,0 +1,9 @@
+@media (max-width: 1023px) {
+  .cms-main-column { margin-left: 0; }
+  .cms-sidebar { transform: translateX(-100%); transition: transform 160ms; }
+  .cms-sidebar.is-open { transform: translateX(0); }
+  .cms-main { padding: 20px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cms-sidebar, .cms-nav-link { transition: none; }
+}

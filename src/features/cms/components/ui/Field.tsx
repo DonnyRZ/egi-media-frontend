@@ -1,11 +1,4 @@
-"use client";
-import {
-  cloneElement,
-  isValidElement,
-  useId,
-  type ReactNode,
-  type ReactElement,
-} from "react";
+import type { ReactNode } from "react";
 
 interface FieldProps {
   label: string;
@@ -24,22 +17,16 @@ export function Field({
   required,
   children,
 }: FieldProps) {
-  const generatedId = useId();
-  const control = isValidElement<{ id?: string }>(children) ? children : null;
-  const controlId = htmlFor || control?.props.id || generatedId;
-  const labelledControl = control
-    ? cloneElement(control as ReactElement<{ id?: string }>, { id: controlId })
-    : children;
   return (
     <div className="space-y-1.5">
       <label
-        className="block text-xs font-semibold uppercase tracking-wide text-neutral-600 dark:text-neutral-400"
-        htmlFor={control ? controlId : htmlFor}
+        className="block text-sm font-medium text-neutral-700 dark:text-neutral-300"
+        htmlFor={htmlFor}
       >
         {label}
-        {required ? <span className="ml-0.5 text-accent">*</span> : null}
+        {required ? <span aria-hidden="true" className="ml-0.5 text-accent">*</span> : null}
       </label>
-      {labelledControl}
+      {children}
       {error ? (
         <p className="text-xs text-error">{error}</p>
       ) : hint ? (

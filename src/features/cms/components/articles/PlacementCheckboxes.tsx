@@ -1,10 +1,10 @@
 "use client";
+import Link from "next/link";
 
 import {
   ARTICLE_PLACEMENT_META,
   ARTICLE_PLACEMENTS,
 } from "@/features/cms/constants/cms.constants";
-import { PlacementDiagram } from "@/features/cms/components/articles/PlacementDiagram";
 import type { ArticlePlacement } from "@/features/cms/types/cms.types";
 
 const HEADLINE_POSITIONS = [1, 2, 3, 4, 5] as const;
@@ -40,7 +40,7 @@ export function PlacementCheckboxes({
 
   return (
     <div className="space-y-2.5">
-      <PlacementDiagram value={value} />
+      <p className="text-xs leading-relaxed text-slate-500">Penanda ini menjadi pilihan cadangan beranda. Susunan akhir konten diatur melalui <Link href="/cms/kurasi" className="underline">Kurasi</Link>.</p>
       {ARTICLE_PLACEMENTS.map((placement) => {
         const meta = ARTICLE_PLACEMENT_META[placement];
         const inputId = `${idPrefix}-${placement}`;

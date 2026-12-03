@@ -8,6 +8,8 @@ import { QueryProvider } from "@/shared/providers/QueryProvider";
 import { SITE_ICONS } from "@/shared/constants/site.constants";
 
 import "../globals.css";
+import "./cms-design.css";
+import "./cms-surfaces.css";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -36,7 +38,7 @@ export default function CmsRootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="id" suppressHydrationWarning>
       <head>
         <script
           suppressHydrationWarning

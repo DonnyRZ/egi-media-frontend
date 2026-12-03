@@ -192,6 +192,8 @@ export interface CmsProfile {
 }
 
 export interface DashboardStats {
+  videos: number;
+  activeAds: number;
   total: number;
   draft: number;
   review: number;

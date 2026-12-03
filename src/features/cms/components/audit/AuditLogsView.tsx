@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { AuditLogPanel } from "@/features/cms/components/audit/AuditLogPanel";
 
 import { RouteGuard } from "@/features/cms/components/auth/RouteGuard";
 import { PageHeader } from "@/features/cms/components/layout/PageHeader";
@@ -34,6 +35,7 @@ const ROLE_TONE: Record<string, "info" | "success" | "neutral" | "muted"> = {
 };
 
 export function AuditLogsView() {
+  const [selected, setSelected] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [action, setAction] = useState("");
   const [resourceType, setResourceType] = useState("");
@@ -57,8 +59,8 @@ export function AuditLogsView() {
   return (
     <RouteGuard requireSuperadmin>
       <PageHeader
-        title="Audit Logs"
-        description="Full newsroom activity history for editorial accountability."
+        title="Audit Log"
+        description="Riwayat tindakan penting di CMS, lengkap dengan akun dan perubahannya."
       />
 
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -134,7 +136,7 @@ export function AuditLogsView() {
                     </td>
                     <td className="px-5 py-3">
                       <Badge tone={getAuditActionTone(log.action)}>
-                        {getAuditActionLabel(log.action)}
+                        <button type="button" className="underline underline-offset-4" onClick={() => setSelected(log.id)} aria-label={`Lihat detail log ${log.recordLabel ?? log.resourceType}`}>{getAuditActionLabel(log.action)}</button>
                       </Badge>
                     </td>
                     <td className="px-5 py-3 text-neutral-700 dark:text-neutral-300">
@@ -160,6 +162,7 @@ export function AuditLogsView() {
           onPageChange={setPage}
         />
       </Card>
+      <AuditLogPanel id={selected} onClose={() => setSelected(null)} />
     </RouteGuard>
   );
 }

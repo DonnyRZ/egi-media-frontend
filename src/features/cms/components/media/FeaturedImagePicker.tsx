@@ -41,7 +41,7 @@ export function FeaturedImagePicker({ value, onChange }: FeaturedImagePickerProp
           onClick={() => setOpen(true)}
           className="flex aspect-[16/9] w-full flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-neutral-300 text-neutral-400 transition-colors hover:border-accent hover:text-accent dark:border-neutral-700"
         >
-          <Icons.media className="h-7 w-7" />
+          <Icons.image className="h-7 w-7" />
           <span className="text-sm font-medium">Set featured image</span>
         </button>
       )}

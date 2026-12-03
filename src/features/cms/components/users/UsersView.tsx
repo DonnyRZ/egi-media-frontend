@@ -116,16 +116,16 @@ export function UsersView() {
   return (
     <>
       <PageHeader
-        title="Users"
+        title="Pengguna"
         description={
           canManageUsers
-            ? "Manage authors, editors, and administrators."
-            : "The EGI Media newsroom team."
+            ? "Kelola akun yang dapat mengakses CMS. Akun baru memakai peran Superadmin."
+            : "Tim redaksi EGI Media."
         }
         actions={
           canManageUsers ? (
             <Button onClick={() => setAddOpen(true)}>
-              <Icons.plus className="h-4 w-4" /> Add user
+              <Icons.plus className="h-4 w-4" /> Tambah pengguna
             </Button>
           ) : undefined
         }

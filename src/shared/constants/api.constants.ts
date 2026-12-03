@@ -45,6 +45,7 @@ export const API_ENDPOINTS = {
   adminUsers: "/api/v1/admin/users",
   userProfile: "/api/v1/users/me/profile",
   auditLogs: "/api/v1/audit-logs",
+  auditLogById: (id: string) => `/api/v1/audit-logs/${encodeURIComponent(id)}`,
   youtubeVideos: "/api/v1/youtube-videos",
   socialMediaLinks: "/api/v1/social-media-links",
   socialMediaLinkById: (id: string) => `/api/v1/social-media-links/${id}`,

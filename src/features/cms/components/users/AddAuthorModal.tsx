@@ -19,7 +19,6 @@ interface AddAuthorModalProps {
 }
 
 const ROLE_OPTIONS = [
-  { value: "author", label: "Author" },
   { value: "superadmin", label: "Super Admin" },
 ];
 
@@ -27,7 +26,7 @@ const EMPTY: AddAuthorValues = {
   fullName: "",
   email: "",
   password: "",
-  role: "author",
+  role: "superadmin",
 };
 
 export function AddAuthorModal({
@@ -54,23 +53,23 @@ export function AddAuthorModal({
     <Modal
       open={open}
       onClose={onClose}
-      title="Add user"
+      title="Tambah pengguna"
       footer={
         <>
           <Button variant="secondary" onClick={onClose} disabled={saving}>
-            Cancel
+            Batal
           </Button>
           <Button onClick={handleSubmit(onSubmit)} loading={saving}>
-            Create user
+            Buat pengguna
           </Button>
         </>
       }
     >
       <div className="space-y-4">
-        <Field label="Full name" htmlFor="author-name" error={errors.fullName?.message} required>
+        <Field label="Nama lengkap" htmlFor="author-name" error={errors.fullName?.message} required>
           <Input id="author-name" invalid={Boolean(errors.fullName)} {...register("fullName")} />
         </Field>
-        <Field label="Role" htmlFor="author-role" error={errors.role?.message} required>
+        <Field label="Peran" htmlFor="author-role" error={errors.role?.message} required>
           <Select
             id="author-role"
             options={ROLE_OPTIONS}
@@ -87,10 +86,10 @@ export function AddAuthorModal({
           />
         </Field>
         <Field
-          label="Temporary password"
+          label="Kata sandi awal"
           htmlFor="author-password"
           error={errors.password?.message}
-          hint="The author can change this later in settings."
+          hint="Pengguna dapat menggantinya melalui Pengaturan Akun."
           required
         >
           <Input

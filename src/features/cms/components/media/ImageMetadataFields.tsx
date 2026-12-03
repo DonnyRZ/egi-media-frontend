@@ -8,9 +8,9 @@ export interface ImageMetadata {
   featuredImageCredit?: string | null;
 }
 const FIELDS = [
-  ["featuredImageAlt", "Alternative text", 500],
-  ["featuredImageCaption", "Caption", 1000],
-  ["featuredImageCredit", "Photo credit", 500],
+  ["featuredImageAlt", "Teks alternatif", 500],
+  ["featuredImageCaption", "Keterangan foto", 1000],
+  ["featuredImageCredit", "Kredit foto", 500],
 ] as const;
 export function ImageMetadataFields({
   values,
@@ -18,12 +18,14 @@ export function ImageMetadataFields({
   src,
   title,
   summary,
+  compact = false,
 }: {
   values: ImageMetadata;
   onChange: (key: keyof ImageMetadata, value: string) => void;
   src: string | null;
   title: string;
   summary?: string;
+  compact?: boolean;
 }) {
   return (
     <div className="space-y-4">
@@ -37,11 +39,11 @@ export function ImageMetadataFields({
           />
         </Field>
       ))}
-      <p className="text-xs leading-5 text-neutral-500">
+      {!compact && <><p className="text-xs leading-5 text-neutral-500">
         Keep the summary short enough for a three-line card. Existing text is
         preserved. Check embedded text in the photo at thumbnail size.
       </p>
-      <MediaPreview src={src} title={title} summary={summary} />
+      <MediaPreview src={src} title={title} summary={summary} /></>}
     </div>
   );
 }

@@ -208,11 +208,7 @@ export function ArticleRowActions({
         onClick={() => setOpen((value) => !value)}
         type="button"
       >
-        <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
-          <circle cx="5" cy="12" r="1.6" />
-          <circle cx="12" cy="12" r="1.6" />
-          <circle cx="19" cy="12" r="1.6" />
-        </svg>
+        <Icons.more className="h-5 w-5" />
       </button>
 
       {open && coords ? (

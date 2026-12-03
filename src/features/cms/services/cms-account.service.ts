@@ -48,3 +48,8 @@ export async function changePassword(
     new_password: newPassword,
   });
 }
+export async function updateAccountIdentity(fullName: string) {
+  await axiosClient.patch(AUTH_ENDPOINTS.me, { full_name: fullName });
+  const { fetchCurrentUser } = await import("@/features/auth/services/auth.service");
+  return fetchCurrentUser();
+}

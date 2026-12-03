@@ -166,14 +166,14 @@ export function ArticleListView() {
   return (
     <>
       <PageHeader
-        title="Articles"
-        description="Create, review, and publish editorial content."
+        title="Artikel"
+        description="Tulis, simpan draf, pratinjau, dan terbitkan artikel redaksi."
         actions={
           <Link
             href="/cms/articles/new"
             className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent/90"
           >
-            <Icons.plus className="h-4 w-4" /> New article
+            <Icons.plus className="h-4 w-4" /> Artikel baru
           </Link>
         }
       />
@@ -210,7 +210,7 @@ export function ArticleListView() {
           <ErrorState />
         ) : visible.length === 0 ? (
           <EmptyState
-            title="No articles found"
+            title="Artikel tidak ditemukan"
             description="Try adjusting filters, or create your first article."
           />
         ) : (

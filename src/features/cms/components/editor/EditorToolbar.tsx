@@ -3,6 +3,7 @@
 import type { Editor } from "@tiptap/react";
 import type { ReactNode } from "react";
 
+import { Icons } from "@/features/cms/components/ui/Icons";
 import { cn } from "@/shared/lib/cn";
 
 interface EditorToolbarProps {
@@ -55,21 +56,21 @@ export function EditorToolbar({ editor, onPickImage }: EditorToolbarProps) {
         active={editor.isActive("heading", { level: 2 })}
         onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
       >
-        H2
+        <Icons.heading2 className="h-5 w-5" />
       </ToolButton>
       <ToolButton
         label="Heading 3"
         active={editor.isActive("heading", { level: 3 })}
         onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()}
       >
-        H3
+        <Icons.heading3 className="h-5 w-5" />
       </ToolButton>
       <ToolButton
         label="Paragraph"
         active={editor.isActive("paragraph")}
         onClick={() => editor.chain().focus().setParagraph().run()}
       >
-        ¶
+        <Icons.paragraph className="h-5 w-5" />
       </ToolButton>
 
       <span className="mx-1 h-5 w-px bg-neutral-200 dark:bg-neutral-700" />
@@ -79,14 +80,14 @@ export function EditorToolbar({ editor, onPickImage }: EditorToolbarProps) {
         active={editor.isActive("bold")}
         onClick={() => editor.chain().focus().toggleBold().run()}
       >
-        <span className="font-bold">B</span>
+        <Icons.bold className="h-5 w-5" />
       </ToolButton>
       <ToolButton
         label="Italic"
         active={editor.isActive("italic")}
         onClick={() => editor.chain().focus().toggleItalic().run()}
       >
-        <span className="italic">I</span>
+        <Icons.italic className="h-5 w-5" />
       </ToolButton>
 
       <span className="mx-1 h-5 w-px bg-neutral-200 dark:bg-neutral-700" />
@@ -96,36 +97,36 @@ export function EditorToolbar({ editor, onPickImage }: EditorToolbarProps) {
         active={editor.isActive("bulletList")}
         onClick={() => editor.chain().focus().toggleBulletList().run()}
       >
-        • ⋯
+        <Icons.bulletList className="h-5 w-5" />
       </ToolButton>
       <ToolButton
         label="Numbered list"
         active={editor.isActive("orderedList")}
         onClick={() => editor.chain().focus().toggleOrderedList().run()}
       >
-        1.
+        <Icons.orderedList className="h-5 w-5" />
       </ToolButton>
       <ToolButton
         label="Quote"
         active={editor.isActive("blockquote")}
         onClick={() => editor.chain().focus().toggleBlockquote().run()}
       >
-        &ldquo;
+        <Icons.quote className="h-5 w-5" />
       </ToolButton>
       <ToolButton
         label="Divider"
         onClick={() => editor.chain().focus().setHorizontalRule().run()}
       >
-        —
+        <Icons.divider className="h-5 w-5" />
       </ToolButton>
 
       <span className="mx-1 h-5 w-px bg-neutral-200 dark:bg-neutral-700" />
 
       <ToolButton label="Link" active={editor.isActive("link")} onClick={setLink}>
-        🔗
+        <Icons.link className="h-5 w-5" />
       </ToolButton>
       <ToolButton label="Image" onClick={onPickImage}>
-        🖼
+        <Icons.image className="h-5 w-5" />
       </ToolButton>
     </div>
   );

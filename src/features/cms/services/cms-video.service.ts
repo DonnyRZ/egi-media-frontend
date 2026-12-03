@@ -84,6 +84,7 @@ export function canMutateVideo(
 }
 
 export interface CmsVideosParams {
+  format?: "horizontal" | "short";
   page?: number;
   limit?: number;
   search?: string;
@@ -109,6 +110,7 @@ export async function fetchCmsVideos(
       limit: params.limit,
       search: params.search || undefined,
       active: "all",
+      format: params.format,
     },
   });
 

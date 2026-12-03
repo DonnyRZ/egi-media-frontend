@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 import { Card, CardBody } from "@/features/cms/components/ui/Card";
 import { ArticleActionBar } from "@/features/cms/components/articles/ArticleActionBar";
+import { ArticleReviewDialog } from "@/features/cms/components/articles/ArticleReviewDialog";
 import { ArticleLocaleFields } from "@/features/cms/components/articles/ArticleLocaleFields";
 import { ArticleSettingsSidebar } from "@/features/cms/components/articles/ArticleSettingsSidebar";
 import { ScheduleModal } from "@/features/cms/components/articles/ScheduleModal";
@@ -62,6 +63,7 @@ export function ArticleForm({
   const router = useRouter();
   const toast = useToast();
   const { canPublish } = usePermissions();
+  const [reviewDialog, setReviewDialog] = useState<"preview" | "publish" | null>(null);
   const { create, update, changeStatus, updatePlacements } = useArticleMutations();
   const [scheduleOpen, setScheduleOpen] = useState(false);
   const submitLock = useRef(false);
@@ -206,7 +208,7 @@ export function ArticleForm({
   }
 
   return (
-    <form className="grid gap-6 lg:grid-cols-3" onSubmit={(e) => e.preventDefault()}>
+    <form className="cms-article-editor grid gap-6 lg:grid-cols-3" onSubmit={(e) => e.preventDefault()}>
       <div className="space-y-6 lg:col-span-2">
         <Card>
           <CardBody>
@@ -228,15 +230,9 @@ export function ArticleForm({
           saving={saving}
           feedback={saveFeedback}
           onSave={() => run(undefined, mode === "edit" ? "Article updated" : "Draft saved", false)}
+          onPreview={() => setReviewDialog("preview")}
           onSubmitReview={() => run("review", "Submitted for review", true)}
-          onPublish={() =>
-            run(
-              "published",
-              "Publish started — track EN/UZ translation in the bell.",
-              true,
-              mode === "new" ? new Date().toISOString() : undefined,
-            )
-          }
+          onPublish={() => { if (requireIndonesianContent("published")) setReviewDialog("publish"); }}
           onSchedule={() => setScheduleOpen(true)}
           onArchive={() => run("archived", "Article archived", true)}
         />
@@ -252,6 +248,8 @@ export function ArticleForm({
         />
       </div>
 
+      <ArticleReviewDialog kind={reviewDialog} values={watch()} saving={saving} onClose={() => setReviewDialog(null)}
+        onConfirm={() => { setReviewDialog(null); run("published", "Penerbitan dimulai. Pantau terjemahan melalui notifikasi.", true, mode === "new" ? new Date().toISOString() : undefined); }} />
       <ScheduleModal
         open={scheduleOpen}
         loading={saving}

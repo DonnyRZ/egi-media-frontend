@@ -92,7 +92,7 @@ export function ImageUpload({ onUploaded, onBusyChange, adPlacement, onMetadata 
       disabled={busy}
       className="flex w-full flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-neutral-300 bg-neutral-50 px-4 py-8 text-center transition-colors hover:border-accent hover:bg-accent/5 disabled:opacity-60 dark:border-neutral-700 dark:bg-neutral-900"
     >
-      <Icons.media className="h-6 w-6 text-neutral-400" />
+      <Icons.upload className="h-6 w-6 text-neutral-400" />
       <span className="text-sm font-medium text-neutral-600 dark:text-neutral-300">
         {label}
       </span>

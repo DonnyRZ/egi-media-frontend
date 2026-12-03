@@ -41,6 +41,10 @@ export function useRecentDrafts() {
 export function useRecentPublished() {
   return useRecentByStatus("published");
 }
+export function useRecentEditorial() {
+  return useQuery({ queryKey: [...CMS_QUERY_KEYS.dashboard.all, "editorial"],
+    queryFn: () => fetchManageArticles({ page: 1, limit: 6 }), staleTime: 30_000 });
+}
 
 export function useTopArticles(limit = 5) {
   return useQuery({

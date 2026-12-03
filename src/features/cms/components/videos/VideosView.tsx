@@ -40,6 +40,7 @@ export function VideosView() {
   const currentUserId = useAuthStore((state) => state.user?.id ?? null);
   const [publishedId, setPublishedId] = useState<string | null>(null);
   const [search, setSearch] = useState("");
+  const [format, setFormat] = useState<"" | "horizontal" | "short">("");
   const [page, setPage] = useState(1);
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<CmsVideo | null>(null);
@@ -47,8 +48,8 @@ export function VideosView() {
 
   const debouncedSearch = useDebouncedValue(search);
   const params = useMemo(
-    () => ({ page, limit: CMS_DEFAULT_PAGE_SIZE, search: debouncedSearch }),
-    [page, debouncedSearch],
+    () => ({ page, limit: CMS_DEFAULT_PAGE_SIZE, search: debouncedSearch, format: format || undefined }),
+    [page, debouncedSearch, format],
   );
   const { data, isLoading, isError } = useCmsVideos(params);
   const { save, remove } = useVideoMutations();
@@ -93,8 +94,8 @@ export function VideosView() {
   return (
     <>
       <PageHeader
-        title="Videos"
-        description="Manage horizontal videos, Shorts, program episodes and their publication status."
+        title="Video"
+        description="Kelola video horizontal dan vertikal, beserta program dan status publikasinya."
         actions={
           <Button
             onClick={() => {
@@ -102,11 +103,12 @@ export function VideosView() {
               setFormOpen(true);
             }}
           >
-            <Icons.plus className="h-4 w-4" /> Add video
+            <Icons.plus className="h-4 w-4" /> Tambah video
           </Button>
         }
       />
 
+      <div className="cms-video-format-tabs" aria-label="Jenis video">{([['','Semua video'],['horizontal','Horizontal · 16:9'],['short','Vertikal · 9:16']] as const).map(([value,label])=><button key={value} type="button" aria-pressed={format===value} onClick={()=>{setFormat(value);setPage(1);}}>{label}</button>)}</div>
       <div className="mb-4">
         <div className="relative max-w-md">
           <Icons.search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
@@ -210,6 +212,7 @@ export function VideosView() {
       </Card>
 
       <VideoFormModal
+        initialFormat={format || undefined}
         open={formOpen}
         saving={save.isPending}
         video={editing}

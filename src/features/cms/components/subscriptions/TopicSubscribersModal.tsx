@@ -2,7 +2,7 @@
 
 import { Badge } from "@/features/cms/components/ui/Badge";
 import { Button } from "@/features/cms/components/ui/Button";
-import { Modal } from "@/features/cms/components/ui/Modal";
+import { SidePanel } from "@/features/cms/components/ui/SidePanel";
 import {
   EmptyState,
   ErrorState,
@@ -26,21 +26,20 @@ export function TopicSubscribersModal({
   const items = data?.items ?? [];
 
   return (
-    <Modal
+    <SidePanel
       open={Boolean(topicId)}
       onClose={onClose}
-      title={`Subscribers · ${topicName}`}
-      size="lg"
+      title={`Daftar pelanggan · ${topicName}`}
       footer={
         <Button variant="secondary" onClick={onClose}>
-          Close
+          Tutup
         </Button>
       }
     >
       {isLoading ? <LoadingState /> : null}
       {isError ? <ErrorState /> : null}
       {!isLoading && !isError && items.length === 0 ? (
-        <EmptyState title="No subscribers yet" />
+        <EmptyState title="Belum ada pelanggan" />
       ) : null}
       {!isLoading && !isError && items.length > 0 ? (
         <div className="overflow-x-auto">
@@ -48,9 +47,9 @@ export function TopicSubscribersModal({
             <thead className="border-b border-neutral-200 text-xs uppercase tracking-wide text-neutral-500 dark:border-neutral-800">
               <tr>
                 <th className="px-2 py-2 font-semibold">Email</th>
-                <th className="px-2 py-2 font-semibold">Name</th>
-                <th className="px-2 py-2 font-semibold">Role</th>
-                <th className="px-2 py-2 font-semibold">Subscribed</th>
+                <th className="px-2 py-2 font-semibold">Nama</th>
+                <th className="px-2 py-2 font-semibold">Peran</th>
+                <th className="px-2 py-2 font-semibold">Mulai mengikuti</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800">
@@ -76,6 +75,6 @@ export function TopicSubscribersModal({
           </table>
         </div>
       ) : null}
-    </Modal>
+    </SidePanel>
   );
 }

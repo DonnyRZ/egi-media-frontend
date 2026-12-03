@@ -48,50 +48,15 @@ export function ArticleSettingsSidebar({
 
   return (
     <>
-      <Card>
-        <CardHeader title="Homepage EGI" />
-        <CardBody>
-          <Field
-            label="Where this article appears"
-            error={errors.headlinePosition?.message ?? errors.placements?.message}
-          >
-            <Controller
-              control={control}
-              name="placements"
-              render={({ field }) => (
-                <PlacementCheckboxes
-                  idPrefix="form-placement"
-                  value={field.value ?? ["latest_news"]}
-                  headlinePosition={headlinePosition ?? null}
-                  onChange={field.onChange}
-                  onHeadlinePositionChange={(position) =>
-                    setValue("headlinePosition", position)
-                  }
-                />
-              )}
-            />
-          </Field>
-        </CardBody>
-      </Card>
 
-      <ArticleMediaFields control={control} setValue={setValue} articleId={articleId}/>
+
+
       <Card>
-        <CardHeader title="Organize" />
+        <CardHeader title="Media & konten" />
         <CardBody className="space-y-5">
-          <Field label="Featured image" error={errors.featuredImage?.message}>
-            <Controller
-              control={control}
-              name="featuredImage"
-              render={({ field }) => (
-                <FeaturedImagePicker
-                  value={field.value}
-                  onChange={(url) => field.onChange(url ?? "")}
-                />
-              )}
-            />
-          </Field>
 
-          <ImageMetadataFields values={mediaValues} onChange={(key,value)=>setValue(key,value,{shouldDirty:true,shouldValidate:true})} src={mediaValues.featuredImage||null} title={mediaValues.title||""} summary={mediaValues.summary}/>
+
+
           <Field label="Media" htmlFor="category">
             <Controller
               control={control}
@@ -114,7 +79,7 @@ export function ArticleSettingsSidebar({
           </Field>
 
           <Field
-            label="Topic"
+            label="Topik"
             htmlFor="topic"
             hint={
               topicsDisabled
@@ -155,8 +120,53 @@ export function ArticleSettingsSidebar({
               )}
             />
           </Field>
+
+          <Field label="Gambar sampul" error={errors.featuredImage?.message}>
+            <Controller
+              control={control}
+              name="featuredImage"
+              render={({ field }) => (
+                <FeaturedImagePicker
+                  value={field.value}
+                  onChange={(url) => field.onChange(url ?? "")}
+                />
+              )}
+            />
+          </Field>
+          <ImageMetadataFields compact values={mediaValues} onChange={(key,value)=>setValue(key,value,{shouldDirty:true,shouldValidate:true})} src={mediaValues.featuredImage||null} title={mediaValues.title||""} summary={mediaValues.summary}/>
         </CardBody>
       </Card>
+      <details className="cms-editor-optional"><summary>Penempatan langsung di media</summary>
+      <ArticleMediaFields control={control} setValue={setValue} articleId={articleId}/>
+      </details>
+      <details className="cms-editor-optional">
+        <summary>Penanda beranda lanjutan</summary>
+      <Card>
+        <CardHeader title="Cadangan beranda EGI" />
+        <CardBody>
+          <Field
+            label="Where this article appears"
+            error={errors.headlinePosition?.message ?? errors.placements?.message}
+          >
+            <Controller
+              control={control}
+              name="placements"
+              render={({ field }) => (
+                <PlacementCheckboxes
+                  idPrefix="form-placement"
+                  value={field.value ?? ["latest_news"]}
+                  headlinePosition={headlinePosition ?? null}
+                  onChange={field.onChange}
+                  onHeadlinePositionChange={(position) =>
+                    setValue("headlinePosition", position)
+                  }
+                />
+              )}
+            />
+          </Field>
+        </CardBody>
+      </Card>
+      </details>
     </>
   );
 }

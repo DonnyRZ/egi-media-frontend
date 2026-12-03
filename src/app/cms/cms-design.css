@@ -1,0 +1,10 @@
+@import "./styles/shell.css";
+@import "./styles/inventory.css";
+@import "./styles/responsive-shell.css";
+@import "./styles/main-curation.css";
+@import "./styles/dashboard.css";
+@import "./styles/login.css";
+@import "./styles/account.css";
+@import "./styles/audit.css";
+@import "./styles/main-inventory.css";
+@import "./styles/imagegen-switch.css";

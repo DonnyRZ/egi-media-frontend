@@ -1,6 +1,8 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useAuthStore } from "@/features/auth/stores/auth.store";
+import { updateAccountIdentity } from "@/features/cms/services/cms-account.service";
 
 import { CMS_QUERY_KEYS } from "@/features/cms/constants/cms.constants";
 import {
@@ -15,6 +17,9 @@ export function useProfile() {
     queryKey: CMS_QUERY_KEYS.account.profile,
     queryFn: fetchProfile,
   });
+}
+export function useAccountIdentity() {
+  return useMutation({ mutationFn: updateAccountIdentity, onSuccess: user => useAuthStore.getState().setUser(user) });
 }
 
 export function useAccountMutations() {

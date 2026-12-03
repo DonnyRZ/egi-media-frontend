@@ -12,6 +12,8 @@ import type { HomepageNewsData } from "@/shared/types/homepage.types";
 import type { TopicNewsGroup } from "@/shared/types/topic.types";
 import { takeUniqueArticles } from "@/shared/utils/unique-articles";
 import { selectHomepageNews, selectTrendingNews } from "@/shared/utils/homepage-selection";
+import { fetchCuration } from "@/features/curation/service";
+import { applyHome } from "@/features/curation/selection";
 
 const EMPTY_ARTICLE_LIST = {
   items: [] as Article[],
@@ -195,7 +197,7 @@ export async function getHomepageNews(
   const categories = await buildCategoryGroups(lang, taxonomyUsedIds, failedSections);
   const topics = await buildTopicGroups(lang, failedSections);
 
-  return {
+  const data: HomepageNewsData = {
     hero: selected.hero,
     breaking: selectTrendingNews(trending.items, HOMEPAGE_LIMITS.breakingNews),
     latest: selected.latest,
@@ -204,4 +206,6 @@ export async function getHomepageNews(
     editors: [],
     failedSections,
   };
+  try { return applyHome(data, await fetchCuration("home", lang)); }
+  catch { return data; }
 }

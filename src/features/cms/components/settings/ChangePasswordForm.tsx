@@ -6,7 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/features/cms/components/ui/Button";
 import { Card, CardBody, CardHeader } from "@/features/cms/components/ui/Card";
 import { Field } from "@/features/cms/components/ui/Field";
-import { Input } from "@/features/cms/components/ui/Input";
+import { PasswordInput } from "@/features/cms/components/ui/PasswordInput";
 import { useAccountMutations } from "@/features/cms/hooks/useAccount";
 import {
   changePasswordSchema,
@@ -40,28 +40,29 @@ export function ChangePasswordForm() {
         oldPassword: values.oldPassword,
         newPassword: values.newPassword,
       });
-      toast.success("Password changed");
+      toast.success("Kata sandi diperbarui");
       reset(EMPTY);
     } catch {
-      toast.error("Could not change password. Check your current password.");
+      toast.error("Kata sandi belum dapat diperbarui. Periksa kata sandi saat ini.");
     }
   }
 
   return (
-    <Card>
+    <Card className="cms-account-card">
       <CardHeader
-        title="Change password"
-        description="Use a strong password with at least 8 characters."
+        title="Ganti kata sandi"
+        description="Gunakan kata sandi minimal 8 karakter."
       />
       <CardBody>
-        <form onSubmit={handleSubmit(submit)} className="space-y-4">
+        <form onSubmit={handleSubmit(submit)} className="cms-account-form">
           <Field
-            label="Current password"
+            label="Kata sandi saat ini"
             htmlFor="old-password"
             error={errors.oldPassword?.message}
             required
           >
-            <Input
+            <PasswordInput
+              label="Kata sandi saat ini"
               id="old-password"
               type="password"
               invalid={Boolean(errors.oldPassword)}
@@ -69,12 +70,13 @@ export function ChangePasswordForm() {
             />
           </Field>
           <Field
-            label="New password"
+            label="Kata sandi baru"
             htmlFor="new-password"
             error={errors.newPassword?.message}
             required
           >
-            <Input
+            <PasswordInput
+              label="Kata sandi baru"
               id="new-password"
               type="password"
               invalid={Boolean(errors.newPassword)}
@@ -82,21 +84,22 @@ export function ChangePasswordForm() {
             />
           </Field>
           <Field
-            label="Confirm new password"
+            label="Ulangi kata sandi baru"
             htmlFor="confirm-password"
             error={errors.confirmPassword?.message}
             required
           >
-            <Input
+            <PasswordInput
+              label="Konfirmasi kata sandi baru"
               id="confirm-password"
               type="password"
               invalid={Boolean(errors.confirmPassword)}
               {...register("confirmPassword")}
             />
           </Field>
-          <div className="flex justify-end">
+          <div className="cms-account-actions">
             <Button type="submit" loading={changeUserPassword.isPending}>
-              Update password
+              Simpan kata sandi
             </Button>
           </div>
         </form>

@@ -6,6 +6,7 @@ import {
   type AuditLogDto,
 } from "@/features/cms/mappers/cms.mapper";
 import type { AuditLogListResult } from "@/features/cms/types/cms.types";
+import { parseAuditData } from "@/features/cms/utils/audit-detail";
 
 export interface AuditLogParams {
   page?: number;
@@ -44,4 +45,8 @@ export async function fetchAuditLogs(
     limit: meta?.limit ?? params.limit ?? 20,
     totalPages: meta?.total_pages ?? 1,
   };
+}
+export async function fetchAuditLog(id: string) {
+  const { data } = await axiosClient.get<{ data: AuditLogDto }>(API_ENDPOINTS.auditLogById(id));
+  return { ...mapAuditLog(data.data), oldData: parseAuditData(data.data.old_data), newData: parseAuditData(data.data.new_data) };
 }

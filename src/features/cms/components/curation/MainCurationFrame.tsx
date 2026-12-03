@@ -5,6 +5,7 @@ import type { CurationPreview } from "@/features/curation/types";
 import type { MainCurationModel } from "@/features/cms/hooks/useMainCuration";
 import { Button } from "@/features/cms/components/ui/Button";
 import { installFrameEditor } from "./frame-editor";
+import { restoreFrameScroll } from "./frame-scroll";
 function connectFrame(frame: HTMLIFrameElement | null, token: string, readOnly: boolean, getModel: () => MainCurationModel, ready: () => void) {
   const document = frame?.contentDocument;
   if (!document) return null;
@@ -17,15 +18,22 @@ function connectFrame(frame: HTMLIFrameElement | null, token: string, readOnly: 
 export function MainCurationFrame({ model, name, readOnly }: { model: MainCurationModel; name: string; readOnly: boolean }) {
   const viewport = useRef<HTMLDivElement>(null), frame = useRef<HTMLIFrameElement>(null), dispose = useRef<(() => void) | null>(null);
   const latest = useRef(model); latest.current = model;
+  const scroll = useRef(0), frameReady = useRef(false);
+  const previousPage = useRef(model.page);
+  const stopScroll = useRef<(() => void) | null>(null);
   const [token, setToken] = useState(""), [ready, setReady] = useState(false), [failed, setFailed] = useState(false), [size, setSize] = useState({ scale: 1, height: 650 });
   const snapshot = JSON.stringify({ slots: model.settled?.slots, articles: model.articles, videos: model.videos, media: model.preview.data });
   const initialized = Boolean(model.settled);
   useEffect(() => {
     if (!initialized || (model.page !== "home" && !model.preview.isSuccess)) return;
+    if (previousPage.current !== model.page) scroll.current = 0;
+    else if (frameReady.current && frame.current?.contentWindow) scroll.current = frame.current.contentWindow.scrollY;
+    previousPage.current = model.page;
+    frameReady.current = false;
     const key = crypto.randomUUID();
     const data: CurationPreview = { ...JSON.parse(snapshot), page: model.page, createdAt: Date.now() };
     sessionStorage.setItem(PREVIEW_PREFIX + key, JSON.stringify(data)); setToken(key); setReady(false); setFailed(false);
-    return () => { sessionStorage.removeItem(PREVIEW_PREFIX + key); dispose.current?.(); };
+    return () => { sessionStorage.removeItem(PREVIEW_PREFIX + key); dispose.current?.(); stopScroll.current?.(); };
   }, [snapshot, initialized, model.page, model.preview.isSuccess, readOnly]);
   useEffect(() => {
     if (!viewport.current) return;
@@ -35,7 +43,10 @@ export function MainCurationFrame({ model, name, readOnly }: { model: MainCurati
   useEffect(() => { if (!token || ready) return; const timer = setTimeout(() => setFailed(true), 30_000); return () => clearTimeout(timer); }, [token, ready]);
   function loaded() {
     dispose.current?.();
-    dispose.current = connectFrame(frame.current, token, readOnly, () => latest.current, () => { setReady(true); setFailed(false); });
+    dispose.current = connectFrame(frame.current, token, readOnly, () => latest.current, () => {
+      stopScroll.current?.(); stopScroll.current = restoreFrameScroll(frame.current, scroll.current);
+      frameReady.current = true; setReady(true); setFailed(false);
+    });
   }
   const url = model.page === "home" ? "/id" : `/id/categories/${model.query.data?.profile?.slug ?? ""}`;
   return <section className="main-curation-canvas cms-card">

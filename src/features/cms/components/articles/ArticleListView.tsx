@@ -81,9 +81,12 @@ export function ArticleListView() {
   );
 
   const toggleAll = () =>
-    setSelected((prev) =>
-      prev.size === editableIds.length ? new Set() : new Set(editableIds),
-    );
+    setSelected((prev) => {
+      const next = new Set(prev);
+      const allSelected = editableIds.every((id) => prev.has(id));
+      editableIds.forEach((id) => allSelected ? next.delete(id) : next.add(id));
+      return next;
+    });
 
   async function applyStatus(
     ids: string[],
@@ -99,11 +102,7 @@ export function ArticleListView() {
       | undefined;
     const failed = results.length - ok;
     if (ok) {
-      const translateNote =
-        next === "published" || next === "scheduled"
-          ? " Translation started — track progress in the bell."
-          : "";
-      toast.success(`${ok} article(s) updated.${translateNote}`);
+      toast.success(`${ok} article(s) updated.`);
     }
     if (failed) {
       toast.error(
@@ -155,9 +154,16 @@ export function ArticleListView() {
   }
 
   async function confirmBulkDelete() {
-    await Promise.allSettled([...selected].map((id) => remove.mutateAsync(id)));
-    toast.success("Selected articles deleted");
-    setSelected(new Set());
+    const ids = [...selected];
+    const results = await Promise.allSettled(ids.map((id) => remove.mutateAsync(id)));
+    const failedIds = ids.filter((_, index) => results[index].status === "rejected");
+    const deletedCount = ids.length - failedIds.length;
+    if (deletedCount) toast.success(`${deletedCount} article(s) deleted`);
+    const rejected = results.find((result) => result.status === "rejected");
+    if (rejected?.status === "rejected") {
+      toast.error(errorMessage(rejected.reason, `${failedIds.length} article(s) could not be deleted`));
+    }
+    setSelected(new Set(failedIds));
     setBulkDeleteOpen(false);
   }
 

@@ -17,6 +17,16 @@ function load(file, imports = {}) {
   return module.exports;
 }
 const { selectHomepageNews, selectTrendingNews } = load("src/shared/utils/homepage-selection.ts");
+test('editorial article service forwards search and global sort with pagination to the server',async()=>{
+  const {API_ENDPOINTS}=load('src/shared/constants/api.constants.ts'),calls=[];
+  const service=load('src/features/cms/services/cms-article.service.ts',{
+    '@/shared/constants/api.constants':{API_ENDPOINTS},
+    '@/shared/lib/axios-client':{axiosClient:{get:async(url,options)=>{calls.push({url,params:options.params});return {data:{data:{items:[{id:'found'}],meta:{total:13,page:2,limit:10,total_pages:2}}}};}}},
+    '@/features/cms/mappers/cms.mapper':{mapCmsArticleListItem:value=>value},
+  });
+  const result=await service.fetchManageArticles({page:2,limit:10,search:'outside current page',sort:'views',status:'draft'});
+  assert.equal(calls[0].url,'/api/v1/articles/manage');assert.equal(calls[0].params.search,'outside current page');assert.equal(calls[0].params.sort,'views');assert.equal(calls[0].params.page,2);assert.equal(calls[0].params.status,'draft');assert.equal(result.total,13);assert.equal(result.totalPages,2);
+});
 test('CMS taxonomy reads private usage counts while public taxonomy contracts stay unchanged',async()=>{
   const {API_ENDPOINTS}=load('src/shared/constants/api.constants.ts'),calls=[];
   const service=load('src/features/cms/services/cms-taxonomy.service.ts',{

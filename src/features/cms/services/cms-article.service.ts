@@ -9,6 +9,7 @@ import {
 } from "@/features/cms/mappers/cms.mapper";
 import type {
   ArticleStatus,
+  ArticleSortKey,
   ArticleWritePayload,
   CmsArticleDetail,
   CmsArticleListResult,
@@ -53,6 +54,7 @@ export async function fetchMyArticles(
  */
 export interface ManageArticlesParams extends CmsMyArticlesParams {
   search?: string;
+  sort?: ArticleSortKey;
   categoryId?: string;
   topicId?: string;
   tagId?: string;
@@ -69,6 +71,7 @@ export async function fetchManageArticles(
       limit: params.limit,
       status: params.status || undefined,
       search: params.search || undefined,
+      sort: params.sort,
       category_id: params.categoryId || undefined,
       topic_id: params.topicId || undefined,
       tag_id: params.tagId || undefined,

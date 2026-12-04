@@ -5,7 +5,8 @@ import { Select } from "@/features/cms/components/ui/Select";
 import { BASE_FIELD } from "@/features/cms/components/ui/Input";
 import { cn } from "@/shared/lib/cn";
 
-export type ArticleSortKey = "newest" | "oldest" | "title" | "views";
+import type { ArticleSortKey } from "@/features/cms/types/cms.types";
+export type { ArticleSortKey } from "@/features/cms/types/cms.types";
 
 interface ArticleFiltersProps {
   search: string;

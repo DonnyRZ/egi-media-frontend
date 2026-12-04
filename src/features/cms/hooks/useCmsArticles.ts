@@ -6,11 +6,11 @@ import { CMS_QUERY_KEYS } from "@/features/cms/constants/cms.constants";
 import {
   fetchCmsArticleById,
   fetchManageArticles,
+  type ManageArticlesParams,
 } from "@/features/cms/services/cms-article.service";
-import type { CmsMyArticlesParams } from "@/features/cms/types/cms.types";
 
 export function useCmsArticles(
-  params: CmsMyArticlesParams & { search?: string },
+  params: ManageArticlesParams,
   options?: { enabled?: boolean },
 ) {
   return useQuery({

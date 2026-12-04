@@ -22,7 +22,6 @@ import { useDebouncedValue } from "@/features/cms/hooks/useDebouncedValue";
 import { usePermissions } from "@/features/cms/hooks/usePermissions";
 import { useAuthStore } from "@/features/auth/stores/auth.store";
 import { useToast } from "@/features/cms/stores/cms-toast.store";
-import { filterAndSortArticles } from "@/features/cms/utils/article-list.utils";
 import type {
   ArticlePlacement,
   ArticleStatus,
@@ -56,12 +55,11 @@ export function ArticleListView() {
     page,
     limit: CMS_DEFAULT_PAGE_SIZE,
     status,
+    search,
+    sort,
   });
 
-  const visible = useMemo(
-    () => filterAndSortArticles(data?.items ?? [], search, sort),
-    [data?.items, search, sort],
-  );
+  const visible = useMemo(() => data?.items ?? [], [data?.items]);
 
   const toggle = (id: string) =>
     setSelected((prev) => {
@@ -191,8 +189,8 @@ export function ArticleListView() {
         <ArticleFilters
           search={searchInput}
           sort={sort}
-          onSearch={setSearchInput}
-          onSort={setSort}
+          onSearch={(value) => { setSearchInput(value); setPage(1); setSelected(new Set()); }}
+          onSort={(value) => { setSort(value); setPage(1); setSelected(new Set()); }}
         />
 
         <BulkActionsBar

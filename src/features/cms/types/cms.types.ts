@@ -1,4 +1,5 @@
 export type CmsRole = "superadmin" | "author";
+export type ArticleSortKey = "newest" | "oldest" | "title" | "views";
 
 export type ArticleStatus =
   | "draft"

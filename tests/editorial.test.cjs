@@ -17,6 +17,11 @@ function load(file, imports = {}) {
   return module.exports;
 }
 const { selectHomepageNews, selectTrendingNews } = load("src/shared/utils/homepage-selection.ts");
+test('audit renders legacy curation publication consistently and offers its resource filter',()=>{
+ const action=load('src/features/cms/utils/audit-action.ts'),resource=load('src/features/cms/utils/audit-resource.ts');
+ for(const value of ['PUBLISH','PUBLISHED']){assert.equal(action.getAuditActionLabel(value),'PUBLISHED');assert.equal(action.getAuditActionTone(value),'success');}
+ assert.equal(resource.resolveResourceTypeLabel(null,'cms_curation_drafts'),'Kurasi');assert.ok(resource.AUDIT_RESOURCE_TYPE_FILTER_OPTIONS.some(option=>option.value==='Kurasi'));
+});
 test('editorial article service forwards search and global sort with pagination to the server',async()=>{
   const {API_ENDPOINTS}=load('src/shared/constants/api.constants.ts'),calls=[];
   const service=load('src/features/cms/services/cms-article.service.ts',{

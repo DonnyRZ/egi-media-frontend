@@ -9,6 +9,7 @@ export const AUDIT_RESOURCE_TYPE_FILTER_OPTIONS = [
   { value: "Tag", label: "Tag" },
   { value: "User", label: "User" },
   { value: "Newsletter", label: "Newsletter" },
+  { value: "Kurasi", label: "Kurasi" },
 ] as const;
 
 const TABLE_NAME_TO_RESOURCE: Record<string, string> = {
@@ -20,6 +21,7 @@ const TABLE_NAME_TO_RESOURCE: Record<string, string> = {
   tags: "Tag",
   users: "User",
   newsletters: "Newsletter",
+  cms_curation_drafts: "Kurasi",
 };
 
 export function resolveResourceTypeLabel(

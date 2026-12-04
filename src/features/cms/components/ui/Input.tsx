@@ -17,6 +17,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
     <input
       {...props}
       ref={ref}
+      aria-invalid={invalid || props["aria-invalid"] || undefined}
       className={cn(
         BASE_FIELD,
         "h-10 min-h-10",

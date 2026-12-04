@@ -76,9 +76,9 @@
   outline: 2px solid #4677dc;
   outline-offset: 2px;
 }
-.dark .cms-root .cms-field,
-.dark .cms-root .cms-card,
-.dark .cms-root .cms-dialog {
+.dark .cms-root .cms-field:not(.cms-login *),
+.dark .cms-root .cms-card:not(.cms-login *),
+.dark .cms-root .cms-dialog:not(.cms-login *) {
   background-image: none;
 }
 .cms-root .cms-button--danger {

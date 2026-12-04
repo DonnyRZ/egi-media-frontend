@@ -9,12 +9,12 @@
 .main-curation-library,.main-curation-canvas { border:1px solid #dfe4ee; border-radius:10px; background:white; overflow:hidden; }
 .main-curation-library header,.main-curation-canvas>header { padding:18px; border-bottom:1px solid #e3e7ef; }
 .main-curation-library h2,.main-curation-canvas h2 { font-size:17px; font-weight:700; letter-spacing:-.3px; }
-.main-curation-library header p,.main-curation-canvas>header span { margin-top:4px; color:#6c778a; font-size:12px; }
+.main-curation-library header p,.main-curation-canvas>header span { margin-top:4px; color:var(--cms-text-muted); font-size:12px; }
 .main-curation-tabs { display:flex; gap:8px; padding:14px 14px 0; }
 .main-curation-tabs button { padding:8px 10px; border-radius:6px; font-size:13px; color:#536077; }
 .main-curation-tabs .is-active { background:#e6edfc; color:#214db4; font-weight:650; }
 .main-curation-search { position:relative; display:block; margin:14px; }
-.main-curation-search>span:first-child { position:absolute; top:11px; left:10px; width:18px; height:18px; color:#657085; }
+.main-curation-search>span:first-child { position:absolute; top:11px; left:10px; width:18px; height:18px; color:var(--cms-text-muted); }
 .main-curation-search input { padding-left:36px; font-size:13px; }
 .main-curation-destination { background:#edf3ff; color:#214db4; padding:9px 14px; font-size:12px; }
 .main-curation-items { max-height:650px; overflow:auto; padding:0 14px; }
@@ -23,10 +23,10 @@
 .main-curation-items article>img { width:84px; height:62px; object-fit:cover; border-radius:5px; }
 .main-curation-items article>div { flex:1; min-width:0; }
 .main-curation-items article h3 { font-size:12px; font-weight:650; line-height:1.5; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
-.main-curation-items article p { margin-top:6px; font-size:11px; color:#68748a; }
+.main-curation-items article p { margin-top:6px; font-size:11px; color:var(--cms-text-muted); }
 .main-curation-items article button { font-size:12px; color:#214db4; margin-top:7px; }
 .main-curation-items article button:disabled { color:#9ca6b6; }
-.main-curation-items article>span { color:#778299; }
+.main-curation-items article>span { color:var(--cms-text-muted); }
 .main-curation-library>footer { display:flex; align-items:center; justify-content:space-between; padding:10px 4px; font-size:11px; }
 .main-curation-library>footer button { font-size:11px; padding:0 7px; }
 .main-curation-canvas>header { display:flex; align-items:center; justify-content:space-between; gap:12px; }

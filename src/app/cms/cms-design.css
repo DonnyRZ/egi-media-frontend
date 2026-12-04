@@ -1,3 +1,4 @@
+@import "./styles/palette.css";
 @import "./styles/shell.css";
 @import "./styles/inventory.css";
 @import "./styles/responsive-shell.css";

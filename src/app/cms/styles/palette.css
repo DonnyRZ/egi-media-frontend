@@ -1,0 +1,62 @@
+/* Shared CMS palette. Public pages and publication brand accents are separate. */
+.cms-root {
+  color-scheme: light;
+  --cms-canvas: #f3f6fa;
+  --cms-surface: #fff;
+  --cms-surface-muted: #f1f5f9;
+  --cms-text: #17273f;
+  --cms-text-muted: #52637a;
+  --cms-border: #d8e1ec;
+  --cms-control-border: #7b8ca4;
+  --cms-primary: #214db4;
+  --cms-primary-subtle: #eaf1ff;
+  --cms-sidebar: #142244;
+  --color-accent: var(--cms-primary);
+  --color-neutral-50: #f8fafc;
+  --color-neutral-100: var(--cms-surface-muted);
+  --color-neutral-200: var(--cms-border);
+  --color-neutral-300: #b9c6d7;
+  --color-neutral-400: #61718a;
+  --color-neutral-500: var(--cms-text-muted);
+  --color-neutral-600: #43546c;
+  --color-neutral-700: #33445d;
+  --color-neutral-800: #24354e;
+  --color-neutral-900: var(--cms-text);
+  --color-slate-400: #61718a;
+  --color-slate-500: var(--cms-text-muted);
+  --color-slate-600: #43546c;
+  --color-success: #17663c;
+  --color-warning: #8c570b;
+  --color-error: #b42318;
+  --color-info: var(--cms-primary);
+  --color-red-500: var(--color-error);
+  --color-red-600: var(--color-error);
+  --color-amber-600: var(--color-warning);
+  --color-emerald-600: var(--color-success);
+  background: var(--cms-canvas);
+  color: var(--cms-text);
+}
+.cms-root .cms-card,
+.cms-root .cms-dialog {
+  background-color: var(--cms-surface);
+  border-color: var(--cms-border);
+}
+.cms-root :is(input, textarea, select):not([type="checkbox"], [type="radio"], [type="color"]) {
+  color: var(--cms-text);
+  background-color: var(--cms-surface);
+  border-color: var(--cms-control-border);
+}
+.cms-root :is(input, textarea)::placeholder {
+  color: var(--cms-text-muted);
+  opacity: 1;
+}
+.cms-root :is(input, textarea, select):focus {
+  border-color: var(--cms-primary);
+}
+.cms-root .cms-field.border-error,
+.cms-root :is(input, textarea, select)[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+.cms-root :is(input[type="checkbox"], input[type="radio"]) {
+  accent-color: var(--cms-primary);
+}

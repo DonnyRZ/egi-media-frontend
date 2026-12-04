@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { useAuthStore } from "@/features/auth/stores/auth.store";
-import { ThemeToggle } from "./ThemeToggle";
 import { Icons } from "@/features/cms/components/ui/Icons";
 import { CMS_BASE_PATH } from "@/features/cms/constants/cms.constants";
 import { useToast } from "@/features/cms/stores/cms-toast.store";
@@ -61,7 +60,7 @@ export function UserMenu() {
       </button>
 
       {open ? (
-        <div className="absolute right-0 mt-2 w-56 overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-lg dark:border-neutral-800 dark:bg-neutral-900">
+        <div className="absolute right-0 z-50 mt-2 w-56 overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-lg dark:border-neutral-800 dark:bg-neutral-900">
           <div className="border-b border-neutral-200 px-4 py-3 dark:border-neutral-800">
             <p className="truncate text-sm font-semibold text-neutral-900 dark:text-neutral-100">
               {user.fullName}
@@ -92,10 +91,6 @@ export function UserMenu() {
           >
             <Icons.external /> Lihat situs
           </a>
-          <div className="flex items-center justify-between px-4 py-2 text-sm">
-            <span>Tema tampilan</span>
-            <ThemeToggle />
-          </div>
           <button
             className="flex w-full items-center gap-2 px-4 py-2.5 text-left text-sm text-error transition-colors hover:bg-red-50 dark:hover:bg-red-950/40"
             onClick={handleLogout}

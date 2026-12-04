@@ -1,12 +1,12 @@
-.cms-ad-table th { padding:16px 20px; background:#f8faff; color:#647187; font-size:12px; font-weight:550; border-bottom:1px solid #e0e5ed; }
+.cms-ad-table th { padding:16px 20px; background:#f8faff; color:var(--cms-text-muted); font-size:12px; font-weight:550; border-bottom:1px solid #e0e5ed; }
 .cms-ad-table { table-layout:fixed; min-width:798px; }
 .cms-ad-table td { overflow-wrap:anywhere; }
 .cms-ad-table td:nth-last-child(2),.cms-ad-table td:last-child { padding-inline:8px; white-space:nowrap; }
 .cms-ad-table td { padding:20px; border-bottom:1px solid #e6eaf1; vertical-align:middle; }
 .cms-ad-table tr:last-child td { border:0; }
 .cms-ad-table td strong { display:block; font-size:14px; font-weight:600; }
-.cms-ad-table td>strong+span { display:block; color:#758096; font-size:12px; margin-top:6px; }
-.cms-ad-table td p { color:#758096; max-width:210px; font-size:12px; line-height:1.6; margin-top:8px; }
+.cms-ad-table td>strong+span { display:block; color:var(--cms-text-muted); font-size:12px; margin-top:6px; }
+.cms-ad-table td p { color:var(--cms-text-muted); max-width:210px; font-size:12px; line-height:1.6; margin-top:8px; }
 .cms-ad-miniature { width:150px; height:130px; display:grid; place-items:center; background:#f7f9fc; border:1px solid #e3e7ee; border-radius:5px; }
 .cms-ad-miniature>div { max-height:130px; }
 .cms-advertising.has-side-panel { padding-right:430px; }

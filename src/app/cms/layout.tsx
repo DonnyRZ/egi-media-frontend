@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Inter, Source_Serif_4 } from "next/font/google";
 
 import { AuthProvider } from "@/features/auth/components/AuthProvider";
-import { CmsBootstrap } from "@/features/cms/components/CmsBootstrap";
 import { Toaster } from "@/features/cms/components/ui/Toaster";
 import { QueryProvider } from "@/shared/providers/QueryProvider";
 import { SITE_ICONS } from "@/shared/constants/site.constants";
@@ -31,14 +30,14 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-// Applied before paint to avoid a light/dark flash on first load.
-const THEME_INIT_SCRIPT = `try{var t=localStorage.getItem('cms_theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme:dark)').matches)){document.documentElement.classList.add('dark');}}catch(e){}`;
+// Normalize legacy dark sessions before paint: CMS uses one editorial palette.
+const THEME_INIT_SCRIPT = `document.documentElement.classList.remove('dark');document.documentElement.style.colorScheme='light';`;
 
 export default function CmsRootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="id" suppressHydrationWarning>
+    <html lang="id" data-cms-theme="light" suppressHydrationWarning>
       <head>
         <script
           suppressHydrationWarning
@@ -51,7 +50,6 @@ export default function CmsRootLayout({
       >
         <QueryProvider>
           <AuthProvider>
-            <CmsBootstrap />
             {children}
             <Toaster />
           </AuthProvider>

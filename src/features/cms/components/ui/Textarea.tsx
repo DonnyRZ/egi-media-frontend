@@ -19,6 +19,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           className,
         )}
         {...props}
+        aria-invalid={invalid || props["aria-invalid"] || undefined}
       />
     );
   },

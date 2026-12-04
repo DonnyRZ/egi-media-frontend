@@ -23,6 +23,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
       ref={ref}
       className={cn(BASE_FIELD, "pr-8", invalid && "border-error", className)}
       {...props}
+      aria-invalid={invalid || props["aria-invalid"] || undefined}
     >
       {placeholder ? <option value="">{placeholder}</option> : null}
       {options.map((option) => (

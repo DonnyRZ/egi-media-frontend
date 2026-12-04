@@ -6,8 +6,6 @@ import type {
 
 export const CMS_BASE_PATH = "/cms";
 
-export const CMS_THEME_STORAGE_KEY = "cms_theme";
-
 export const CMS_ROLES = {
   superadmin: "superadmin",
   author: "author",

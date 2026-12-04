@@ -1,12 +1,11 @@
 .cms-root {
-  --color-accent: #214db4;
   font-family: var(--font-inter), Inter, Arial, sans-serif;
   font-size: 16px;
-  color: #0f1629;
+  color: var(--cms-text);
 }
 .cms-layout {
   min-height: 100vh;
-  background: #fafbfe;
+  background: var(--cms-canvas);
 }
 .cms-main-column {
   margin-left: 264px;
@@ -24,7 +23,8 @@
   display: flex;
   flex-direction: column;
   color: #f7f9ff;
-  background: linear-gradient(155deg, #142244, #0d1936 68%);
+  background-color: var(--cms-sidebar);
+  background-image: linear-gradient(155deg, #142244, #0d1936 68%);
 }
 .cms-brand {
   height: 72px;
@@ -57,6 +57,8 @@
   white-space: nowrap;
 }
 .cms-sidebar nav {
+  scrollbar-width: thin;
+  scrollbar-color: #586987 transparent;
   overflow-y: auto;
   flex: 1;
   padding: 22px 10px;
@@ -100,6 +102,7 @@
   color: #fff;
   font-weight: 600;
   background: linear-gradient(105deg, #365fba, #2c4e98);
+  background-color: var(--cms-primary);
   box-shadow: inset 0 0 0 1px #5986dd36;
 }
 .cms-topbar {

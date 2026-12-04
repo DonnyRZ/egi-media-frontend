@@ -67,7 +67,7 @@
 .cms-library-tabs button {
   padding: 0 12px 14px;
   font-size: 16px;
-  color: #687387;
+  color:var(--cms-text-muted);
   border-bottom: 3px solid transparent;
 }
 .cms-library-tabs button[aria-selected="true"] {
@@ -106,7 +106,7 @@
 .cms-video-section > h2 > span {
   font-size: 14px;
   font-weight: 400;
-  color: #758097;
+  color:var(--cms-text-muted);
   margin-left: 8px;
 }
 .cms-video-grid {
@@ -152,7 +152,7 @@
   justify-content: space-between;
   gap: 8px;
   align-items: center;
-  color: #778197;
+  color:var(--cms-text-muted);
   font-size: 12px;
 }
 .cms-video-card-meta details {

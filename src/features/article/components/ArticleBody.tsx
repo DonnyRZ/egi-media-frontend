@@ -1,4 +1,5 @@
 import { splitArticleParagraphs } from "@/features/article/utils/article.utils";
+import { sanitizeEditorialHtml } from "@/shared/utils/editorial-html";
 
 interface ArticleBodyProps {
   content: string;
@@ -14,7 +15,7 @@ export function ArticleBody({ content }: ArticleBodyProps) {
     return (
       <div
         className="article-prose editorial-reader"
-        dangerouslySetInnerHTML={{ __html: content }}
+        dangerouslySetInnerHTML={{ __html: sanitizeEditorialHtml(content) }}
       />
     );
   }

@@ -17,6 +17,20 @@ function load(file, imports = {}) {
   return module.exports;
 }
 const { selectHomepageNews, selectTrendingNews } = load("src/shared/utils/homepage-selection.ts");
+test('CMS draft reads use the private endpoint while public reads and editorial writes retain their contracts', async () => {
+  const { API_ENDPOINTS }=load('src/shared/constants/api.constants.ts');
+  const calls=[];
+  const axiosClient={get:async url=>{calls.push(['GET',url]);return {data:{data:{id:'draft'}}};},
+    put:async url=>calls.push(['PUT',url]),delete:async url=>calls.push(['DELETE',url])};
+  const service=load('src/features/cms/services/cms-article.service.ts',{
+    '@/shared/constants/api.constants':{API_ENDPOINTS},'@/shared/lib/axios-client':{axiosClient},
+    '@/features/cms/mappers/cms.mapper':{mapCmsArticleDetail:value=>value,mapCmsArticleListItem:value=>value},
+  });
+  assert.equal((await service.fetchCmsArticleById('draft')).id,'draft');
+  await service.updateArticle('draft',{}); await service.deleteArticle('draft');
+  assert.deepEqual(calls,[['GET','/api/v1/cms/articles/draft'],['PUT','/api/v1/articles/draft'],['DELETE','/api/v1/articles/draft']]);
+  assert.equal(API_ENDPOINTS.articleById('draft'),'/api/v1/articles/draft');
+});
 const { selectCategoryPackage } = load("src/shared/utils/category-selection.ts");
 const { extractYoutubeId } = load("src/shared/utils/format.ts");
 const {articleNavigation} = load('src/features/article/utils/article-navigation.ts');

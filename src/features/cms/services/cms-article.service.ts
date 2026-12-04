@@ -89,7 +89,7 @@ export async function fetchCmsArticleById(
   id: string,
 ): Promise<CmsArticleDetail> {
   const response = await axiosClient.get<ApiSuccessResponse<CmsArticleDetailDto>>(
-    API_ENDPOINTS.articleById(id),
+    API_ENDPOINTS.cmsArticleById(id),
   );
   return mapCmsArticleDetail(response.data.data);
 }

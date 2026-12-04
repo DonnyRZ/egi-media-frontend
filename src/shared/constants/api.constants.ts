@@ -15,6 +15,7 @@ export const API_ENDPOINTS = {
     `/api/v1/subscriptions/stats/${topicId}/subscribers`,
   youtubeVideoById: (id: string) => `/api/v1/youtube-videos/${id}`,
   articleById: (id: string) => `/api/v1/articles/${id}`,
+  cmsArticleById: (id: string) => `/api/v1/cms/articles/${id}`,
   articleBySlug: (slug: string) =>
     `/api/v1/articles/slug/${encodeURIComponent(slug)}`,
   articleView: (id: string) => `/api/v1/articles/${id}/view`,

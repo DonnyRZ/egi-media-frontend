@@ -106,8 +106,8 @@ async function fetchTaxonomyList(
 }
 
 export const fetchCmsCategories = () =>
-  fetchTaxonomyList(API_ENDPOINTS.categories);
-export const fetchCmsTopics = () => fetchTaxonomyList(API_ENDPOINTS.topics);
+  fetchTaxonomyList(API_ENDPOINTS.cmsCategories);
+export const fetchCmsTopics = () => fetchTaxonomyList(API_ENDPOINTS.cmsTopics);
 export const fetchCmsTags = () => fetchTaxonomyList(API_ENDPOINTS.tags);
 
 export async function createCategory(

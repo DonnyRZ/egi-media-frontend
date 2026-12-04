@@ -17,6 +17,18 @@ function load(file, imports = {}) {
   return module.exports;
 }
 const { selectHomepageNews, selectTrendingNews } = load("src/shared/utils/homepage-selection.ts");
+test('CMS taxonomy reads private usage counts while public taxonomy contracts stay unchanged',async()=>{
+  const {API_ENDPOINTS}=load('src/shared/constants/api.constants.ts'),calls=[];
+  const service=load('src/features/cms/services/cms-taxonomy.service.ts',{
+    '@/shared/constants/api.constants':{API_ENDPOINTS},
+    '@/features/cms/mappers/cms.mapper':{mapTag:value=>value},
+    '@/shared/lib/axios-client':{axiosClient:{get:async url=>{calls.push(url);return {data:{data:[{id:'used',name:'Used',article_count:7}]}};}}},
+  });
+  assert.equal((await service.fetchCmsCategories())[0].articleCount,7);
+  assert.equal((await service.fetchCmsTopics())[0].articleCount,7);
+  assert.deepEqual(calls,['/api/v1/cms/categories','/api/v1/cms/topics']);
+  assert.equal(API_ENDPOINTS.categories,'/api/v1/categories');assert.equal(API_ENDPOINTS.topics,'/api/v1/topics');
+});
 test('CMS draft reads use the private endpoint while public reads and editorial writes retain their contracts', async () => {
   const { API_ENDPOINTS }=load('src/shared/constants/api.constants.ts');
   const calls=[];

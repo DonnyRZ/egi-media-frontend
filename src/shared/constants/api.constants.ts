@@ -34,6 +34,8 @@ export const API_ENDPOINTS = {
   categoryTranslationRetry: (id: string) =>
     `/api/v1/categories/${id}/translations/retry`,
   topics: "/api/v1/topics",
+  cmsTopics: "/api/v1/cms/topics",
+  cmsCategories: "/api/v1/cms/categories",
   topicsCatalog: "/api/v1/topics/catalog",
   topicById: (idOrSlug: string) =>
     `/api/v1/topics/${encodeURIComponent(idOrSlug)}`,

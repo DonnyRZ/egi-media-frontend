@@ -2,6 +2,7 @@
 import { Card } from "@/features/cms/components/ui/Card";
 import { Icons, type IconName } from "@/features/cms/components/ui/Icons";
 import { useDashboardStats } from "@/features/cms/hooks/useDashboard";
+import { usePermissions } from "@/features/cms/hooks/usePermissions";
 import type { DashboardStats } from "@/features/cms/types/cms.types";
 
 const STATS: {
@@ -21,10 +22,11 @@ const STATS: {
   { key: "activeAds", label: "Iklan aktif", icon: "media", tone: "amber" },
 ];
 export function StatCards() {
+  const { isSuperadmin } = usePermissions();
   const { data, isLoading, isError, refetch } = useDashboardStats();
   return (
     <div className="cms-dashboard-stats">
-      {STATS.map((stat) => {
+      {STATS.filter(stat => stat.key !== "activeAds" || isSuperadmin).map((stat) => {
         const Icon = Icons[stat.icon];
         return (
           <Card key={stat.key} className="cms-stat-card">

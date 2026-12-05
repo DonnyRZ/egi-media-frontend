@@ -8,6 +8,7 @@ import { useAuthStore } from "@/features/auth/stores/auth.store";
 import { Icons } from "@/features/cms/components/ui/Icons";
 import { CMS_BASE_PATH } from "@/features/cms/constants/cms.constants";
 import { useToast } from "@/features/cms/stores/cms-toast.store";
+import { usePermissions } from "@/features/cms/hooks/usePermissions";
 
 function initials(name: string) {
   return name
@@ -19,6 +20,7 @@ function initials(name: string) {
 }
 
 export function UserMenu() {
+  const { isSuperadmin } = usePermissions();
   const router = useRouter();
   const toast = useToast();
   const user = useAuthStore((state) => state.user);
@@ -76,13 +78,13 @@ export function UserMenu() {
           >
             <Icons.settings className="h-4 w-4" /> Pengaturan Akun
           </Link>
-          <Link
+          {isSuperadmin && <Link
             href="/cms/settings/company"
             className="flex items-center gap-2 px-4 py-2.5 text-sm hover:bg-neutral-100"
             onClick={() => setOpen(false)}
           >
             Profil Perusahaan
-          </Link>
+          </Link>}
           <a
             href="/"
             target="_blank"

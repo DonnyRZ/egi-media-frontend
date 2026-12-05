@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 
 import { Card } from "@/features/cms/components/ui/Card";
 import { EmptyState, ErrorState, LoadingState } from "@/features/cms/components/ui/StateViews";
@@ -15,7 +16,7 @@ import { ConfirmDialog } from "@/features/cms/components/ui/ConfirmDialog";
 import { ScheduleModal } from "@/features/cms/components/articles/ScheduleModal";
 import { PlacementModal } from "@/features/cms/components/articles/PlacementModal";
 import { Icons } from "@/features/cms/components/ui/Icons";
-import { CMS_DEFAULT_PAGE_SIZE } from "@/features/cms/constants/cms.constants";
+import { ARTICLE_STATUSES, CMS_DEFAULT_PAGE_SIZE } from "@/features/cms/constants/cms.constants";
 import { useCmsArticles } from "@/features/cms/hooks/useCmsArticles";
 import { useArticleMutations } from "@/features/cms/hooks/useArticleMutations";
 import { useDebouncedValue } from "@/features/cms/hooks/useDebouncedValue";
@@ -34,13 +35,17 @@ function errorMessage(error: unknown, fallback: string): string {
 }
 
 export function ArticleListView() {
+  const searchParams = useSearchParams();
+  const statusQuery = searchParams.get("status");
+  const requestedStatus: ArticleStatus | "" = ARTICLE_STATUSES.includes(statusQuery as ArticleStatus)
+    ? statusQuery as ArticleStatus : "";
   const toast = useToast();
   const { canPublish, isSuperadmin } = usePermissions();
   const currentUserId = useAuthStore((state) => state.user?.id ?? null);
   const { changeStatus, remove, update } = useArticleMutations();
 
   const [page, setPage] = useState(1);
-  const [status, setStatus] = useState<ArticleStatus | "">("");
+  const [status, setStatus] = useState<ArticleStatus | "">(requestedStatus);
   const [searchInput, setSearchInput] = useState("");
   const [sort, setSort] = useState<ArticleSortKey>("newest");
   const [selected, setSelected] = useState<Set<string>>(new Set());
@@ -49,6 +54,12 @@ export function ArticleListView() {
   const [scheduleIds, setScheduleIds] = useState<string[] | null>(null);
   const [placementArticle, setPlacementArticle] =
     useState<CmsArticleListItem | null>(null);
+
+  useEffect(() => {
+    setStatus(requestedStatus);
+    setPage(1);
+    setSelected(new Set());
+  }, [requestedStatus]);
 
   const search = useDebouncedValue(searchInput, 300);
   const { data, isLoading, isError } = useCmsArticles({

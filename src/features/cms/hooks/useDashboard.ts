@@ -13,11 +13,15 @@ import {
   fetchTopArticlesByViews,
 } from "@/features/cms/services/cms-dashboard.service";
 import { usePermissions } from "@/features/cms/hooks/usePermissions";
+import { useAuthStore } from "@/features/auth/stores/auth.store";
 
 export function useDashboardStats() {
+  const { isSuperadmin } = usePermissions();
+  const userId = useAuthStore(state => state.user?.id ?? null);
   return useQuery({
-    queryKey: [...CMS_QUERY_KEYS.dashboard.all, "stats"],
-    queryFn: fetchDashboardStats,
+    queryKey: [...CMS_QUERY_KEYS.dashboard.all, "stats", { scope: isSuperadmin ? "all" : userId }],
+    queryFn: () => fetchDashboardStats(isSuperadmin),
+    enabled: Boolean(userId),
     staleTime: 30_000,
   });
 }

@@ -1,5 +1,7 @@
 "use client";
-import {createContext,useContext,useEffect,useState} from 'react';
+import {createContext,useContext,useEffect,useMemo,useState} from 'react';
+import {useCurationPreview} from '@/features/curation/useCurationPreview';
+import {applyMedia} from '@/features/curation/media-selection';
 import {useLocale} from 'next-intl';
 import {useQuery} from '@tanstack/react-query';
 import {usePathname} from '@/i18n/navigation';
@@ -21,8 +23,10 @@ export function useCompactMedia(){
 }
 export function useMediaLanding(id:string){
  const lang=useLocale();const compact=useCompactMedia();
+ const preview=useCurationPreview(id);
  const query=useQuery({queryKey:['media','landing',id,lang,compact],queryFn:()=>fetchMediaLanding(id,lang,compact?'compact':'desktop'),enabled:compact!==null,
   refetchInterval:()=>document.visibilityState==='visible'?60_000:false,
   refetchIntervalInBackground:false,refetchOnWindowFocus:true,refetchOnReconnect:true});
- return {query,compact,lang};
+ const data=useMemo(()=>query.data&&preview?applyMedia(preview.media??query.data,preview):query.data,[query.data,preview]);
+ return {query:{...query,data},compact,lang,preview};
 }

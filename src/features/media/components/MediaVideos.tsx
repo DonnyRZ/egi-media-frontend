@@ -11,20 +11,21 @@ import {selectVideoPage} from '../video-carousel';
 import {mediaCopy} from '../copy';
 import type {MediaLanding} from '../types';
 
-export function MediaVideos({data,compact}:{data:MediaLanding;compact:boolean|null}){
+export function MediaVideos({data,compact,preview=false}:{data:MediaLanding;compact:boolean|null;preview?:boolean}){
   const t=mediaCopy(useLocale(),data.media.name);const a11y=useTranslations('homepageHighlights');
   const [anchor,setAnchor]=useState<string|null>(data.videos[0]?.id??null);
   const [playing,setPlaying]=useState(false);
+  const [previewPage,setPreviewPage]=useState(0);
   // An open player keeps its source list until the reader moves the carousel.
   const [playbackVideos,setPlaybackVideos]=useState(data.videos);
   if(!playing&&playbackVideos!==data.videos)setPlaybackVideos(data.videos);
   const interaction=useHighlightSnapshot(playbackVideos,Date.parse(data.latest_pagination.as_of));
-  const videos=interaction.snapshot??playbackVideos;
-  const carousel=selectVideoPage(videos,anchor,compact);
+  const videos=preview?data.videos:interaction.snapshot??playbackVideos;
+  const carousel=selectVideoPage(videos,preview?data.videos[previewPage]?.id??null:anchor,compact);
   const label=(page:number)=>t.page.replace('{current}',String(page+1)).replace('{total}',String(carousel.count));
   const changePage=(page:number)=>{
     if(page<0||page>=carousel.count||page===carousel.page)return;
-    setPlaying(false);setAnchor(videos[page].id);
+    setPlaying(false);setAnchor(videos[page].id);setPreviewPage(page);
   };
   const track=useMediaTrack({position:carousel.page,count:videos.length,visible:carousel.size,gap:20,onChange:changePage});
   // A bounded dot window keeps controls inside even a 320px viewport.

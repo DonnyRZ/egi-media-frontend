@@ -1,6 +1,9 @@
 "use client";
 
 import { useLocale } from "next-intl";
+import { useMemo } from "react";
+import { useCurationPreview } from "@/features/curation/useCurationPreview";
+import { applyHome } from "@/features/curation/selection";
 import { useQuery } from "@tanstack/react-query";
 
 import {
@@ -14,10 +17,13 @@ import { toContentLocale } from "@/shared/utils/locale";
 export function useHomepageNews() {
   const lang = toContentLocale(useLocale());
 
-  return useQuery({
+  const preview = useCurationPreview("home");
+  const query = useQuery({
     queryKey: QUERY_KEYS.homepage.news(lang),
     queryFn: () => getHomepageNews(lang),
     staleTime: QUERY_STALE_TIME.homepage,
     gcTime: QUERY_GC_TIME.homepage,
   });
+  const data = useMemo(() => query.data && preview ? applyHome(query.data, preview) : query.data, [query.data, preview]);
+  return { ...query, data };
 }

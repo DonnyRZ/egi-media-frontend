@@ -24,6 +24,7 @@ function Workspace({ page, change }: { page: string; change: (page: string) => v
         <Button disabled={!model.edit || model.busy || model.preview.isError} onClick={() => setConfirm(true)}><Icons.upload />Terbitkan</Button></div>
     </div>
     {(model.error || model.preview.isError) && <div className="main-curation-inline-error" role="alert">{model.error || model.preview.error?.message}
+      {model.preview.isError && !model.conflict && <Button variant="secondary" onClick={() => void model.preview.refetch()}>Ulangi validasi pratinjau</Button>}
       {model.conflict && <><p>Perubahan Anda tetap ada. Muat versi terbaru untuk meninjau kembali draf.</p><Button variant="secondary" disabled={model.busy} onClick={() => void model.rebase()}>Tinjau ulang draf dengan versi terbaru</Button></>}
     </div>}
     {model.query.isPending && <p role="status">Memuat susunan halaman…</p>}

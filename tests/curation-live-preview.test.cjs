@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),ts=require('typescript'),path=require('node:path');
-function load(file,imports={},globals={}){const module={exports:{}};vm.runInNewContext(ts.transpileModule(fs.readFileSync(path.join(__dirname,'..',file),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{module,exports:module.exports,Date,Map,Set,URL,URLSearchParams,...globals,require:name=>{if(!(name in imports))throw Error(name);return imports[name]}});return module.exports;}
+function load(file,imports={},globals={}){const module={exports:{}};vm.runInNewContext(ts.transpileModule(fs.readFileSync(path.join(__dirname,'..',file),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText,{module,exports:module.exports,Date,Map,Set,URL,URLSearchParams,...globals,require:name=>{if(!(name in imports))throw Error(name);return imports[name]}});return module.exports;}
 const selection=load('src/features/curation/selection.ts');
 const {applyMedia}=load('src/features/curation/media-selection.ts',{'./selection':selection});
 test('live media projection uses the newest slots over a delayed server preview without changing layout metadata',()=>{
@@ -22,4 +22,16 @@ test('live updates accept only the same-origin parent with the current token and
  const {useCurationPreview}=load('src/features/curation/useCurationPreview.ts',{'./preview-storage':{PREVIEW_MESSAGE:'update',readPreview:()=>null},react:{useCallback:fn=>fn,useSyncExternalStore:subscribe=>subscribe(()=>notifications++)}},{window,location});const dispose=useCurationPreview('home');
  const valid={origin:location.origin,source:parent,data:{type:'update',token:'token',page:'home'}};
  for(const patch of [{origin:'https://attacker.test'},{source:{}},{data:{...valid.data,page:'other'}},{data:{...valid.data,token:'old'}},{data:null}])listener({...valid,...patch});assert.equal(notifications,0);listener(valid);assert.equal(notifications,1);dispose();assert.equal(listener,null);
+});
+test('background validation exposes a retry action while version conflicts retain explicit review',()=>{
+ const React=require('react'),{renderToStaticMarkup}=require('react-dom/server');let conflict=false;
+ const {MainCurationView}=load('src/features/cms/components/curation/MainCurationView.tsx',{
+  react:React,'react/jsx-runtime':require('react/jsx-runtime'),
+  '@/features/cms/hooks/useMainCuration':{useMainCuration:()=>({page:'home',query:{},directory:{},preview:{isError:true,error:{message:'Validation unavailable'},refetch(){}},conflict})},
+  '@/features/cms/components/auth/RouteGuard':{RouteGuard:({children})=>children},
+  '@/features/cms/components/ui/Button':{Button:({children,variant,loading,...props})=>React.createElement('button',props,children)},
+  '@/features/cms/components/ui/Modal':{Modal:()=>null},'@/features/cms/components/ui/Icons':{Icons:new Proxy({},{get:()=>()=>null})},
+  './MainCurationLibrary':{MainCurationLibrary:()=>null},'./MainCurationFrame':{MainCurationFrame:()=>null},'./slot-config':{HOME_GROUPS:[],MEDIA_GROUPS:[]},
+ });
+ assert.match(renderToStaticMarkup(React.createElement(MainCurationView)),/Ulangi validasi pratinjau/);conflict=true;const markup=renderToStaticMarkup(React.createElement(MainCurationView));assert.doesNotMatch(markup,/Ulangi validasi pratinjau/);assert.match(markup,/Tinjau ulang draf dengan versi terbaru/);
 });

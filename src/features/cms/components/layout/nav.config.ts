@@ -26,5 +26,4 @@ export const NAV_SECTIONS: NavSection[] = [
 ];
 export const SETTINGS_NAV: NavItem = { label: "Pengaturan Akun", href: "/cms/settings", icon: "settings", permission: "always" };
 export const COMPANY_PROFILE_NAV: NavItem = { label: "Profil Perusahaan", href: "/cms/settings/company", icon: "globe", permission: "canViewActivity", matchPrefix: true };
-export const SOCIAL_MEDIA_NAV = COMPANY_PROFILE_NAV;
 export const SETTINGS_NAV_ITEMS = [SETTINGS_NAV, COMPANY_PROFILE_NAV];

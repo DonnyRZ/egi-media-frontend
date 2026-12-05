@@ -4,7 +4,6 @@ export const API_ENDPOINTS = {
   articlesMe: "/api/v1/articles/me",
   articlesManage: "/api/v1/articles/manage",
   articlesStats: "/api/v1/articles/stats",
-  articlesTopViewed: "/api/v1/articles/top-viewed",
   newsFeedViral: "/api/v1/news-feed/viral",
   newsFeedRecommendations: "/api/v1/news-feed/recommendations",
   newsFeedStatus: "/api/v1/news-feed/status",

@@ -65,6 +65,8 @@
 .cms-root .cms-button {
   position: relative;
   overflow: hidden;
+  /* Text and raster surface states must change in the same paint. */
+  transition-property: box-shadow, filter, transform;
 }
 .cms-root .cms-button--primary:hover:not(:disabled) {
   filter: brightness(0.95);

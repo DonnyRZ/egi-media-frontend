@@ -22,7 +22,7 @@ export function TopicSubscribersModal({
   topicName,
   onClose,
 }: TopicSubscribersModalProps) {
-  const { data, isLoading, isError } = useCmsTopicSubscribers(topicId);
+  const { data, isLoading, isError, refetch } = useCmsTopicSubscribers(topicId);
   const items = data?.items ?? [];
 
   return (
@@ -37,7 +37,7 @@ export function TopicSubscribersModal({
       }
     >
       {isLoading ? <LoadingState /> : null}
-      {isError ? <ErrorState /> : null}
+      {isError ? <ErrorState action={<Button variant="secondary" onClick={() => void refetch()}>Coba lagi</Button>} /> : null}
       {!isLoading && !isError && items.length === 0 ? (
         <EmptyState title="Belum ada pelanggan" />
       ) : null}

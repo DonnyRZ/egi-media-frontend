@@ -17,6 +17,7 @@ import type {
 import { formatRelativeTime } from "@/shared/utils/format";
 import { cn } from "@/shared/lib/cn";
 import { ApiError } from "@/shared/lib/errors";
+import { canRetryTranslationJob } from "@/features/cms/utils/translation-retry";
 import { useOutsideClick } from "@/shared/hooks/useOutsideClick";
 
 const JOB_LABEL: Record<TranslationJobStatus, string> = {
@@ -92,14 +93,14 @@ function JobRow({
           <p className="line-clamp-2 text-[11px] text-red-600 dark:text-red-400">
             {job.errorMessage || "Translation failed"}
           </p>
-          <button
+          {canRetryTranslationJob(job) && <button
             type="button"
             disabled={retrying}
             onClick={() => onRetry(job)}
             className="shrink-0 rounded-md bg-accent px-2 py-1 text-[11px] font-semibold text-white hover:bg-accent/90 disabled:opacity-50"
           >
             Retry
-          </button>
+          </button>}
         </div>
       ) : null}
 

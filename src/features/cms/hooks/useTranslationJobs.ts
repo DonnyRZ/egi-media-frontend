@@ -12,6 +12,7 @@ import type {
   TranslationJob,
 } from "@/features/cms/types/cms.types";
 import { QUERY_KEYS } from "@/shared/constants/query-keys.constants";
+import { countRetryableTranslations } from "@/features/cms/utils/translation-retry";
 
 const ACTIVE_STATUSES = new Set(["queued", "processing"]);
 
@@ -30,7 +31,7 @@ export function useTranslationJobs() {
 
   const jobs = query.data ?? [];
   const activeCount = jobs.filter((j) => ACTIVE_STATUSES.has(j.jobStatus)).length;
-  const failedCount = jobs.filter((j) => j.jobStatus === "failed").length;
+  const failedCount = countRetryableTranslations(jobs);
 
   return {
     jobs,

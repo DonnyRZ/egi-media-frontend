@@ -17,6 +17,16 @@ function load(file, imports = {}) {
   return module.exports;
 }
 const { selectHomepageNews, selectTrendingNews } = load("src/shared/utils/homepage-selection.ts");
+test('translation retry follows the current entity state rather than a historical failed job',()=>{
+ const {canRetryTranslationJob,countRetryableTranslations}=load('src/features/cms/utils/translation-retry.ts');
+ const base={entityType:'article',entityId:'a',articleStatus:'published',jobStatus:'failed',translationStatus:'failed'};
+ assert.equal(canRetryTranslationJob(base),true);assert.equal(canRetryTranslationJob({...base,articleStatus:'scheduled'}),true);
+ for(const translationStatus of ['none','pending','processing','ready'])assert.equal(canRetryTranslationJob({...base,translationStatus}),false);
+ for(const jobStatus of ['queued','processing','succeeded'])assert.equal(canRetryTranslationJob({...base,jobStatus}),false);
+ for(const articleStatus of ['draft','review','archived'])assert.equal(canRetryTranslationJob({...base,articleStatus}),false);
+ assert.equal(canRetryTranslationJob({...base,entityType:'column'}),true);assert.equal(canRetryTranslationJob({...base,entityType:'column',articleStatus:'scheduled'}),false);
+ assert.equal(countRetryableTranslations([base,{...base,id:'second attempt'},{...base,translationStatus:'ready'},{...base,entityType:'column'}]),2);
+});
 test('author dashboard loads permitted metrics without calling private ad administration',async()=>{
  const {API_ENDPOINTS}=load('src/shared/constants/api.constants.ts'),calls=[];
  const service=load('src/features/cms/services/cms-dashboard.service.ts',{

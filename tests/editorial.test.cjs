@@ -17,6 +17,19 @@ function load(file, imports = {}) {
   return module.exports;
 }
 const { selectHomepageNews, selectTrendingNews } = load("src/shared/utils/homepage-selection.ts");
+test('user table labels actions and prevents deleting the active account without blocking other users',()=>{
+ const React=require('react'),{renderToStaticMarkup}=require('react-dom/server');
+ const {UserTable}=load('src/features/cms/components/users/UserTable.tsx',{
+  'react/jsx-runtime':require('react/jsx-runtime'),
+  '@/features/cms/components/ui/Badge':{Badge:({children})=>React.createElement('span',null,children)},
+  '@/features/cms/components/ui/Button':{Button:({children,size,variant,...props})=>React.createElement('button',props,children)},
+  '@/features/cms/components/ui/Icons':{Icons:{edit:()=>null,trash:()=>null}},
+ });
+ const users=[{id:'me',fullName:'Admin aktif',email:'me@example.test',role:'superadmin'},{id:'other',fullName:'Editor lain',email:'other@example.test',role:'author'}];
+ const markup=renderToStaticMarkup(React.createElement(UserTable,{users,canManageUsers:true,currentUserId:'me',onEdit(){},onDelete(){}}));
+ assert.match(markup,/<button[^>]*aria-label="Hapus Admin aktif"[^>]*disabled/);assert.doesNotMatch(markup,/<button[^>]*aria-label="Hapus Editor lain"[^>]*disabled/);assert.match(markup,/aria-label="Edit Admin aktif"/);
+ const readonly=renderToStaticMarkup(React.createElement(UserTable,{users,canManageUsers:false,onEdit(){},onDelete(){}}));assert.doesNotMatch(readonly,/<button/);
+});
 test('translation retry follows the current entity state rather than a historical failed job',()=>{
  const {canRetryTranslationJob,countRetryableTranslations}=load('src/features/cms/utils/translation-retry.ts');
  const base={entityType:'article',entityId:'a',articleStatus:'published',jobStatus:'failed',translationStatus:'failed'};

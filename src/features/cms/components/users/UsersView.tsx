@@ -4,7 +4,6 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import { PageHeader } from "@/features/cms/components/layout/PageHeader";
-import { Badge } from "@/features/cms/components/ui/Badge";
 import { Button } from "@/features/cms/components/ui/Button";
 import { Card } from "@/features/cms/components/ui/Card";
 import { ConfirmDialog } from "@/features/cms/components/ui/ConfirmDialog";
@@ -32,15 +31,11 @@ import { usePermissions } from "@/features/cms/hooks/usePermissions";
 import { useToast } from "@/features/cms/stores/cms-toast.store";
 import type { AddAuthorValues } from "@/features/cms/schemas/cms.schemas";
 import type { CmsUser } from "@/features/cms/types/cms.types";
-
-const ROLE_TONE: Record<string, "info" | "success" | "neutral" | "muted"> = {
-  superadmin: "success",
-  author: "info",
-  member: "neutral",
-  visitor: "muted",
-};
+import { useAuthStore } from "@/features/auth/stores/auth.store";
+import { UserTable } from "@/features/cms/components/users/UserTable";
 
 export function UsersView() {
+  const currentUser = useAuthStore(state => state.user);
   const toast = useToast();
   const router = useRouter();
   const { canManageUsers, canViewUsers } = usePermissions();
@@ -94,6 +89,9 @@ export function UsersView() {
     if (!editing) return;
     try {
       await update.mutateAsync({ id: editing.id, payload: values });
+      if (currentUser && editing.id === currentUser.id) {
+        useAuthStore.getState().setUser({ ...currentUser, fullName: values.fullName });
+      }
       toast.success("User updated");
       setEditing(null);
     } catch {
@@ -160,57 +158,7 @@ export function UsersView() {
         ) : users.length === 0 ? (
           <EmptyState title="No users found" />
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead className="border-b border-neutral-200 text-xs uppercase tracking-wide text-neutral-500 dark:border-neutral-800">
-                <tr>
-                  <th className="px-5 py-3 font-semibold">Name</th>
-                  <th className="px-5 py-3 font-semibold">Email</th>
-                  <th className="px-5 py-3 font-semibold">Role</th>
-                  {canManageUsers ? (
-                    <th className="px-5 py-3 text-right font-semibold">Actions</th>
-                  ) : null}
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800">
-                {users.map((user) => (
-                  <tr key={user.id}>
-                    <td className="px-5 py-3 font-medium text-neutral-900 dark:text-neutral-100">
-                      {user.fullName}
-                    </td>
-                    <td className="px-5 py-3 text-neutral-500 dark:text-neutral-400">
-                      {user.email}
-                    </td>
-                    <td className="px-5 py-3">
-                      <Badge tone={ROLE_TONE[user.role] ?? "neutral"}>
-                        {user.role}
-                      </Badge>
-                    </td>
-                    {canManageUsers ? (
-                      <td className="px-5 py-3">
-                        <div className="flex justify-end gap-1">
-                          <Button
-                            size="sm"
-                            variant="ghost"
-                            onClick={() => setEditing(user)}
-                          >
-                            <Icons.edit className="h-4 w-4" />
-                          </Button>
-                          <Button
-                            size="sm"
-                            variant="ghost"
-                            onClick={() => setPendingDelete(user)}
-                          >
-                            <Icons.trash className="h-4 w-4 text-error" />
-                          </Button>
-                        </div>
-                      </td>
-                    ) : null}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <UserTable users={users} canManageUsers={canManageUsers} currentUserId={currentUser?.id} onEdit={setEditing} onDelete={setPendingDelete} />
         )}
         <Pagination
           page={data?.page ?? 1}
@@ -230,6 +178,7 @@ export function UsersView() {
         open={Boolean(editing)}
         saving={update.isPending}
         user={editing}
+        lockRole={editing?.id === currentUser?.id}
         onClose={() => setEditing(null)}
         onSubmit={saveUser}
       />

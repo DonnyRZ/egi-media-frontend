@@ -23,6 +23,7 @@ interface EditUserModalProps {
   open: boolean;
   saving: boolean;
   user: CmsUser | null;
+  lockRole?: boolean;
   onClose: () => void;
   onSubmit: (values: EditUserValues) => void;
 }
@@ -31,6 +32,7 @@ export function EditUserModal({
   open,
   saving,
   user,
+  lockRole = false,
   onClose,
   onSubmit,
 }: EditUserModalProps) {
@@ -74,7 +76,11 @@ export function EditUserModal({
           <Input id="user-name" invalid={Boolean(errors.fullName)} {...register("fullName")} />
         </Field>
         <Field label="Role" htmlFor="user-role" error={errors.role?.message} required>
-          <Select id="user-role" options={ROLE_OPTIONS} {...register("role")} />
+          {lockRole ? <>
+            <Select id="user-role" options={ROLE_OPTIONS} value={user?.role ?? "superadmin"} disabled />
+            <input type="hidden" {...register("role")} />
+            <p className="text-xs text-neutral-500">Peran akun yang sedang digunakan tidak dapat diubah.</p>
+          </> : <Select id="user-role" options={ROLE_OPTIONS} {...register("role")} />}
         </Field>
       </div>
     </Modal>

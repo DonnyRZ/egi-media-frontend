@@ -18,7 +18,7 @@ export function RadarHealth({enabled}: {enabled: boolean}) {
         <p className="font-medium">{source.label} · {source.active ? (health.length ? health.map(h=>h.state).join(", ") : "belum diperiksa") : "paused"}</p>
         <p className="text-xs text-neutral-500">{source.reason}</p>
         <p className="text-xs text-neutral-500">Kelompok media: {source.ownershipVerified === false ? "belum diverifikasi; bukan suara independen tambahan" : source.group}</p>
-        {source.channels.map(channel=><p key={channel.id} className="text-xs text-neutral-500">{channel.id}: {channel.desks.length ? channel.desks.join(", ") : "cakupan desk belum divalidasi"}</p>)}
+        {source.channels.map(channel=><p key={channel.id} className="text-xs text-neutral-500">{channel.id}: {channel.desks?.length ? channel.desks.join(", ") : "cakupan desk belum divalidasi"}</p>)}
         {health.map(h=><p key={h.channel} className="text-xs text-neutral-500">{h.channel}: {h.reason ?? (h.complete ? "pengambilan lengkap" : "kelengkapan belum terbukti")}</p>)}
         {data.attempts?.filter(a=>a.source_id===source.id).map(a=><p key={a.source_id} className="text-xs text-neutral-500">Fetch 24 jam: {a.succeeded}/{a.attempts} berhasil · {a.blocked} terblokir · {a.retry_scheduled} retry</p>)}
         {data.pending?.filter(p=>p.source_id===source.id).map(p=><p key={p.status} className="text-xs text-neutral-500">{p.status}: {p.count} URL</p>)}

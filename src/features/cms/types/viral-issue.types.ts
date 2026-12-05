@@ -39,7 +39,7 @@ export interface ViralIssue {
 export interface RadarSource {
   id: string; label: string; group: string; active: boolean; reason: string;
   ownershipVerified?: boolean;
-  channels: { id: string; desks: string[]; coverage?: string }[];
+  channels: { id: string; desks?: string[]; coverage?: string }[];
 }
 export interface RadarMeta {
   availability?: string; algorithmVersion?: string; cohortVersion?: string;

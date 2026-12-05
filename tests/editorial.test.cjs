@@ -17,6 +17,15 @@ function load(file, imports = {}) {
   return module.exports;
 }
 const { selectHomepageNews, selectTrendingNews } = load("src/shared/utils/homepage-selection.ts");
+test('radar health renders a truthful fallback when the source omits channel desk metadata',()=>{
+ const React=require('react'),{renderToStaticMarkup}=require('react-dom/server');
+ const {RadarHealth}=load('src/features/cms/components/news-feed/RadarHealth.tsx',{
+  'react/jsx-runtime':require('react/jsx-runtime'),
+  '@tanstack/react-query':{useQuery:()=>({data:{enabled:true,availability:'degraded',sources:[{id:'qa',label:'QA source',reason:'Synthetic metadata',group:'QA group',active:true,channels:[{id:'unknown-desk'},{id:'known-desk',desks:['politics']}]}]}})},
+  '@/features/cms/services/viral-issue.service':{fetchRadarStatus:()=>{throw Error('No network in render regression');}},
+ });
+ const markup=renderToStaticMarkup(React.createElement(RadarHealth,{enabled:true}));assert.match(markup,/cakupan desk belum divalidasi/);assert.match(markup.replace(/<!--.*?-->/g,''),/known-desk: politics/);assert.equal(renderToStaticMarkup(React.createElement(RadarHealth,{enabled:false})), '');
+});
 test('user table labels actions and prevents deleting the active account without blocking other users',()=>{
  const React=require('react'),{renderToStaticMarkup}=require('react-dom/server');
  const {UserTable}=load('src/features/cms/components/users/UserTable.tsx',{

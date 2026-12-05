@@ -9,10 +9,9 @@ The owner requires direct commits and pushes to `main` for EGI Media, without
 pull requests (instruction dated 2026-11-30). Fetch first, preserve local work,
 and use fast-forward updates without force-pushing. Deploy an exact pushed
 `main` commit, recording its SHA and archive checksum; do not pull moving
-branches on the VPS. The former staging deployment described in `.agents/DEPLOY.md` is
-retired: its workflow now requires manual dispatch and the repository variable
-`STAGING_DEPLOY_ENABLED=true`. Keep the variable unset for the production host
-and leave the VPS develop polling timers disabled.
+branches on the VPS. The retired staging workflow, deploy script and polling unit templates have been
+removed from this repository. Remove their installed VPS unit files and mask the
+old sync service/timer names so a legacy polling deployment cannot replace main.
 
 Build a clean candidate before stopping the live service. Preserve the production
 environment, uploads, accounts, database contents, encryption keys, Redis queues

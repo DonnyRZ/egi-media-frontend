@@ -173,7 +173,7 @@ export function NewsFeedView() {
                 issues={viralIssues}
                 selectedId={selectedIssue?.id ?? null}
                 onSelect={issue=>{setSelectedIssue(issue);setSelectionRunId(radarData ? viralData?.meta.runId ?? null : null);}}
-                rankOffset={(page-1)*20}
+                rankOffset={((viralData?.page ?? page)-1)*20}
               />
             </div>
           )

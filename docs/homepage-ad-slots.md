@@ -1,20 +1,23 @@
-# Homepage advertisements
+# Fixed advertisement positions
 
-Four fixed slots, on `/id`, `/en`, `/uz` only:
+`src/shared/contracts/ad-profiles.json`, synchronized from the backend before build, defines the current dimensions and labels.
 
-| API placement | CMS location | Image | Homepage content |
+| API placement | CMS label | Image | Scope |
 | --- | --- | --- | --- |
-| LEADERBOARD | Above header | 970×250 / 97:25 | Centered up to 970px on a light gray band; label above, aligned right |
-| HERO_BELOW | Below main story | 1280×720 / 16:9 | Below the hero metadata, centered inside its desktop column; full width after Featured Video on compact layouts |
-| IN_FEED | Latest News | 1080×1080 / 1:1 | Five desktop articles / three compact articles, then ad |
-| LATEST_VIDEOS | Latest Videos | 1080×1080 / 1:1 | Five desktop videos / three compact videos, then ad |
+| LEADERBOARD | Atas header | 1983×264 | Homepage and media |
+| HERO_BELOW | Pembuka editorial | 1920×1080 | Homepage and media |
+| IN_FEED | Berita Terbaru | 1080×1440 | Homepage |
+| LATEST_VIDEOS | Video Terbaru | 1080×1620 | Homepage |
+| MEDIA_VIRAL | Perkembangan Terbaru — bawah Viral | 1920×1080 | Media |
 
-White reservations remain when inactive, empty or unavailable. Images use containment, including legacy creatives. Labels are localized. Mobile gutters are the shared symmetrical 12px safe-area gutters. The banner scrolls before the sticky header. Its frame is centered, capped at 970px, with a label above the image aligned right. Existing creatives retain their intrinsic ratio.
+The page selector chooses the homepage or one enabled media. Four rows appear for the homepage and three for each media. Retained category IN_FEED and legacy Sidebar campaigns are not offered as native positions. Campaigns are independent by scope/category. Editing an advertisement does not rearrange sections of the existing public page.
 
-The hero placement mounts once, outside the article link, only in the homepage hero. It remains separate from category pages and the two square inventory slots. Desktop uses the same 560px outer maximum and 20px inset as the lead card, with vertical centering in the remaining column space. Compact layouts show Hero → Featured Video → Hero ad, using shared 12px safe-area gutters. When no video is available, the ad follows the hero. Named grid areas reposition a single ad instance; there are no duplicated mobile/desktop campaigns or hidden ad links. An absent hero does not create an orphaned ad. The CMS provides desktop/mobile previews and the normal upload, target URL, active state, cache invalidation, and per-placement tracking.
+The side panel edits campaign name, target URL, original image and active state, with desktop/mobile previews using the public `AdMedia` component. Image containment and intrinsic dimensions preserve the whole creative. Existing legacy material stays editable without re-upload; replacements use the current profile. Earlier square-content and 970×250 examples are historical.
 
-CMS selects a fixed slot, uploads the original creative (maximum 5 MiB), and saves its target URL and active state. Upload validates dimensions in browser and backend, within 0.5% relative ratio tolerance. Original bytes are preserved. Existing legacy assets remain editable without forcing re-upload. New images require a backend-signed metadata receipt; identical square creatives can be reused across the two content slots. The preview uses the public media component.
+Ad uploads preserve original bytes, up to 5 MiB. Browser validation checks the supported format, decodability and ratio within 0.5% relative tolerance. Backend validation decodes the image before storage and returns dimensions plus a signed receipt. A changed image requires that receipt when saving. Reuse is offered only when another available creative has a compatible ratio and valid receipt; the two homepage portrait slots have different ratios.
 
-Image metadata is optional for legacy records. Normal article uploads retain their existing optimization. Slot refresh is every 60 seconds in an active tab and on focus/reconnect. Impressions require a loaded image, at least 50% visibility for a continuous second, and an active tab; placeholders do not count. The section uses a single ad instance across layout changes. Content ad cards size to their media and label and are centered vertically within their grid row. Equal image gutters and top/bottom padding keep the creative away from the cell edges. Legacy images retain their intrinsic ratio until replaced; newly uploaded content ads must be square.
+Homepage reservations remain when inactive, empty or unavailable. Media slots follow the native section visibility: the opening slot needs a lead, and the Viral sidebar belongs to the latest-content section. An inactive media slot does not render its creative. CMS previews do not change these public rules.
 
-QA fixtures remain local. The explicitly requested square test creative is provided at `/ads/samples/dummy-square-1080.png`, marked DUMMY / CONTOH, and can be selected through the regular CMS upload flow. Migration 034 initializes the original slots as empty/inactive and retains the legacy Sidebar record. Migration `035_homepage_hero_ad` adds the fourth placement empty/inactive, preserving every existing campaign and counter. Apply it with `node scripts/run-homepage-hero-ad-migration.js --expect-database=<exact database>` after migration 034. Its runner uses the existing checksum, advisory lock, and transaction convention. No sample campaign is seeded into production.
+Slot refresh remains every 60 seconds in an active tab and on focus/reconnect. Impressions require a loaded image, at least 50% visibility for a continuous second, and an active tab. Placeholders do not count. Scope is part of the query key; saving invalidates CMS and public ad queries. Normal article image optimization remains separate.
+
+Local browser verification uses synthetic QA images for all five profiles, checks untouched bytes and scoped placement, and restores campaign snapshots and counters afterward. No production campaign is seeded by these tests.

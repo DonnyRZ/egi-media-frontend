@@ -121,7 +121,8 @@ export function RegisterForm() {
 
         <Button
           className="w-full rounded-none"
-          disabled={isSubmitting}
+          loading={isSubmitting}
+            disabled={isSubmitting}
           type="submit"
         >
           {isSubmitting ? t("creatingAccount") : t("createAccount")}

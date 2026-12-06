@@ -194,7 +194,8 @@ export function MyColumnsView() {
                     {canSubmit(column) ? (
                       <Button
                         className="rounded-none"
-                        disabled={submit.isPending}
+                        loading={submit.isPending}
+          disabled={submit.isPending}
                         onClick={() => void submit.mutateAsync(column.id)}
                         type="button"
                       >

@@ -1,4 +1,5 @@
 "use client";
+import {ActivitySpinner} from "@/shared/components/ui/LoadingIndicator";
 
 import { useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
@@ -84,11 +85,12 @@ export function ColumnShareBar({
                 copied &&
                 "border-accent text-accent",
             )}
-            disabled={pending === action.platform}
+            aria-busy={pending === action.platform}
+              disabled={pending === action.platform}
             onClick={() => void handleShare(action.platform)}
             type="button"
           >
-            <span className="editorial-mobile-only"><ArticleActionIcon name={action.platform} /></span>
+            {pending===action.platform?<ActivitySpinner className="mr-2"/>:<span className="editorial-mobile-only"><ArticleActionIcon name={action.platform} /></span>}
             <span className="editorial-wide-only">{action.platform === "copy_link" && copied
               ? t("linkCopied")
               : t(action.labelKey)}</span>

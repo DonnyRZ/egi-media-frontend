@@ -102,7 +102,8 @@ export function ProfileNameForm() {
 
         <Button
           className="rounded-none"
-          disabled={isSubmitting || !isDirty}
+          loading={isSubmitting}
+            disabled={isSubmitting || !isDirty}
           type="submit"
         >
           {isSubmitting ? t("saving") : t("saveName")}

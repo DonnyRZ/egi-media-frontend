@@ -1,4 +1,5 @@
 "use client";
+import { ActivitySpinner } from "@/shared/components/ui/LoadingIndicator";
 import { useAuthStore } from "@/features/auth/stores/auth.store";
 import { useTopicSubscriptionToggle } from "@/features/topic-subscriptions/hooks/useTopicSubscriptionToggle";
 import { Link } from "@/i18n/navigation";
@@ -14,7 +15,7 @@ export function TopicFollow({ id }: { id: string }) {
       {loggedIn ? (
         <button className="topic-follow" aria-pressed={following} disabled={pending}
           onClick={() => void toggle.toggle(id)} type="button">
-          {pending ? t("followProcessing") : following ? t("following") : t("followTopic")}
+          {pending ? <ActivitySpinner className="mr-2" /> : null}{pending ? t("followProcessing") : following ? t("following") : t("followTopic")}
         </button>
       ) : (
         <Link

@@ -1,4 +1,5 @@
 "use client";
+import { LoadingIndicator } from "@/shared/components/ui/LoadingIndicator";
 
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -49,6 +50,7 @@ export function VerifyEmailView() {
 
   return (
     <div className="space-y-6">
+      {status === "loading" ? <LoadingIndicator label={t("verifyingTitle")} /> : null}
       <div>
         <h2 className="editorial-section-title font-serif text-2xl font-bold text-ink">
           {status === "loading"

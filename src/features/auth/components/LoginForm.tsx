@@ -136,6 +136,7 @@ export function LoginForm() {
 
           <Button
             className="w-full rounded-none"
+            loading={isSubmitting}
             disabled={isSubmitting || showSuccess}
             type="submit"
           >

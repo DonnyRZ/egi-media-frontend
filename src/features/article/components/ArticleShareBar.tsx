@@ -1,4 +1,5 @@
 "use client";
+import {ActivitySpinner} from "@/shared/components/ui/LoadingIndicator";
 
 import { useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
@@ -91,11 +92,12 @@ export function ArticleShareBar({
                   copied &&
                   "border-accent bg-accent/5",
               )}
+              aria-busy={pending === action.platform}
               disabled={pending === action.platform}
               onClick={() => void handleShare(action.platform)}
               type="button"
             >
-              <ArticleActionIcon name={action.platform} outline={outlineIcons}/>
+              {pending===action.platform?<ActivitySpinner/>:<ArticleActionIcon name={action.platform} outline={outlineIcons}/>}
             </button>
           );
         })}

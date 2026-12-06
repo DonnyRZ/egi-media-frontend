@@ -1,9 +1,11 @@
+import { ActivitySpinner } from "./LoadingIndicator";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
 import { cn } from "@/shared/lib/cn";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children: ReactNode;
+  loading?: boolean;
   variant?: "primary" | "secondary" | "ghost";
 }
 
@@ -11,6 +13,8 @@ export function Button({
   variant = "primary",
   className,
   children,
+  loading = false,
+  disabled,
   ...props
 }: ButtonProps) {
   const variants = {
@@ -30,7 +34,10 @@ export function Button({
         className,
       )}
       {...props}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
     >
+      {loading ? <ActivitySpinner className="mr-2" /> : null}
       {children}
     </button>
   );

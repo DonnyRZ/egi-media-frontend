@@ -1,4 +1,5 @@
 "use client";
+import { ActivitySpinner } from "@/shared/components/ui/LoadingIndicator";
 
 import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
@@ -78,7 +79,7 @@ export function ColumnFeaturedImageField({
               onClick={() => inputRef.current?.click()}
               type="button"
             >
-              {busy ? t("form.featuredImageUploading") : t("form.featuredImageReplace")}
+              {busy ? <ActivitySpinner className="mr-2" /> : null}{busy ? t("form.featuredImageUploading") : t("form.featuredImageReplace")}
             </button>
             <button
               className="px-3 py-1.5 text-sm font-medium text-red-700 hover:bg-red-50 disabled:opacity-60"
@@ -130,7 +131,7 @@ export function ColumnFeaturedImageField({
             <path d="m5 18 5-5 4 4 3-3 2 2" />
           </svg>
           <span className="text-sm font-medium text-ink">
-            {busy ? t("form.featuredImageUploading") : t("form.featuredImageSet")}
+            {busy ? <ActivitySpinner className="mr-2" /> : null}{busy ? t("form.featuredImageUploading") : t("form.featuredImageSet")}
           </span>
           <span className="text-xs text-neutral-500">
             {t("form.featuredImageDrop")}

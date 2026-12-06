@@ -1,4 +1,5 @@
 "use client";
+import { LoadingState } from '@/features/cms/components/ui/StateViews';
 import { Field } from "@/features/cms/components/ui/Field";
 import { Input } from "@/features/cms/components/ui/Input";
 import { Select } from "@/features/cms/components/ui/Select";
@@ -7,7 +8,7 @@ import type { CatalogFieldsProps } from "@/features/cms/components/videos/Catalo
 function CollectionLoadNotices({ form }: CatalogFieldsProps) {
   return (
     <>
-      {form.videos.isLoading ? <p>Loading videos…</p> : null}
+      {form.videos.isLoading ? <LoadingState label="Memuat pilihan video" compact /> : null}
       {form.videos.isError ? (
         <p role="alert">Could not load video choices.</p>
       ) : null}

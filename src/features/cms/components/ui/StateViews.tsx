@@ -1,37 +1,10 @@
 import type { ReactNode } from "react";
-import { Icons } from "./Icons";
-
 import { cn } from "@/shared/lib/cn";
+import { ActivitySpinner, LoadingIndicator } from "@/shared/components/ui/LoadingIndicator";
 
-export function Spinner({ className }: { className?: string }) {
-  return (
-    <Icons.refresh
-      className={cn(
-        "inline-block h-5 w-5 animate-spin text-accent",
-        className,
-      )}
-    />
-  );
-}
-
-export function LoadingState({
-  label = "Loading…",
-  compact = false,
-}: {
-  label?: string;
-  compact?: boolean;
-}) {
-  return (
-    <div
-      className={cn(
-        "flex flex-col items-center justify-center text-sm text-neutral-500 dark:text-neutral-400",
-        compact ? "gap-2 py-5" : "gap-3 py-16",
-      )}
-    >
-      <Spinner className={compact ? "h-4 w-4" : undefined} />
-      <span className={compact ? "text-xs" : undefined}>{label}</span>
-    </div>
-  );
+export const Spinner = ActivitySpinner;
+export function LoadingState({label = "Memuat", compact = false, variant = "list"}: {label?: string; compact?: boolean; variant?: "block" | "list" | "page"}) {
+  return <LoadingIndicator label={label} compact={compact} layout={variant} />;
 }
 
 interface MessageStateProps {

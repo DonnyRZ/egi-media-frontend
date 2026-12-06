@@ -60,6 +60,7 @@ export function CheckEmailView() {
       <div className="space-y-3">
         <Button
           className="w-full rounded-none"
+          loading={status === "sending"}
           disabled={!email || status === "sending"}
           onClick={() => void handleResend()}
           type="button"

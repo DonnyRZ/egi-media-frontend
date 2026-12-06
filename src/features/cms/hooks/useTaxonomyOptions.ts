@@ -1,4 +1,5 @@
 "use client";
+import {isTopicActive} from "@/shared/utils/active-topics";
 
 import { useQuery } from "@tanstack/react-query";
 
@@ -20,7 +21,7 @@ export function useCategoryOptions() {
 export function useTopicOptions() {
   return useQuery({
     queryKey: CMS_QUERY_KEYS.topics.all,
-    queryFn: () => fetchTopics({ page: 1, limit: 100 }),
+    queryFn: async () => { const result=await fetchTopics({page:1,limit:100});return {...result,items:result.items.filter(isTopicActive)}; },
     staleTime: OPTION_STALE_TIME,
   });
 }

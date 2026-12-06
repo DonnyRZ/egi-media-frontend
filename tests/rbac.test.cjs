@@ -32,6 +32,7 @@ test('approval discards a pending pre-approval search before fetching the new vi
  const unsubscribe=observer.subscribe(()=>{});assert.equal(reads,1);
  const {ContentReviewPanel}=load('src/features/cms/components/editorial/ContentReviewPanel.tsx',{
   'react/jsx-runtime':require('react/jsx-runtime'),'react':{useState:value=>[value,()=>{}]},
+  '@/shared/components/ui/LoadingIndicator':{LoadingIndicator:()=>null},
   '@tanstack/react-query':{useQueryClient:()=>client},'@/features/cms/components/ui/Button':{Button:()=>null},
   '@/features/cms/hooks/usePermissions':{usePermissions:()=>({canApprove:true,isAuthor:false})},
   '@/features/cms/services/editorial-review.service':{reviewContent:async()=>{},changeVideoStatus:async()=>{}},

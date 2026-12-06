@@ -20,6 +20,7 @@ interface TopicParentCategoryDto {
 }
 
 interface TopicDto {
+  navigation_active?: boolean;
   id: string;
   name: string;
   slug: string;
@@ -77,6 +78,7 @@ export function mapTopicDto(dto: TopicDto): Topic {
     slug: dto.slug,
     description: dto.description,
     categoryId,
+    navigationActive: dto.navigation_active === true,
     category: mapParentCategory(dto.category, categoryId),
     createdAt: dto.created_at ?? null,
   };

@@ -128,7 +128,8 @@ export function ProfilePasswordForm() {
           </p>
         ) : null}
 
-        <Button className="rounded-none" disabled={isSubmitting} type="submit">
+        <Button className="rounded-none" loading={isSubmitting}
+            disabled={isSubmitting} type="submit">
           {isSubmitting ? t("saving") : t("savePassword")}
         </Button>
       </form>

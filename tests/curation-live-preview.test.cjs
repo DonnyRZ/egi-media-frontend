@@ -27,6 +27,7 @@ test('background validation exposes a retry action while version conflicts retai
  const React=require('react'),{renderToStaticMarkup}=require('react-dom/server');let conflict=false;
  const {MainCurationView}=load('src/features/cms/components/curation/MainCurationView.tsx',{
   react:React,'react/jsx-runtime':require('react/jsx-runtime'),
+  '@/features/cms/components/ui/StateViews':{LoadingState:()=>null},
   '@/features/cms/hooks/useMainCuration':{useMainCuration:()=>({page:'home',query:{},directory:{},preview:{isError:true,error:{message:'Validation unavailable'},refetch(){}},conflict})},
   '@/features/cms/components/auth/RouteGuard':{RouteGuard:({children})=>children},
   '@/features/cms/components/ui/Button':{Button:({children,variant,loading,...props})=>React.createElement('button',props,children)},

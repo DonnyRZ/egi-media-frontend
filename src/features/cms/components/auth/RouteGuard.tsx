@@ -33,7 +33,7 @@ export function RouteGuard({ children, requireSuperadmin }: RouteGuardProps) {
   }, [isHydrated, isAuthenticated, router]);
 
   if (!isHydrated || (!isAuthenticated && !user)) {
-    return <LoadingState label="Checking your session…" />;
+    return <LoadingState label="Memeriksa sesi" variant="page" />;
   }
 
   if (isAuthenticated && !isCmsUser) {
@@ -62,7 +62,7 @@ export function RouteGuard({ children, requireSuperadmin }: RouteGuardProps) {
   }
 
   if (!isAuthenticated) {
-    return <LoadingState label="Redirecting…" />;
+    return <LoadingState label="Membuka halaman" variant="page" />;
   }
 
   return <>{children}</>;

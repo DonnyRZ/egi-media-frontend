@@ -1,4 +1,5 @@
 "use client";
+import { LoadingIndicator } from '@/shared/components/ui/LoadingIndicator';
 import {useState} from 'react';
 import {useQueryClient} from '@tanstack/react-query';
 import {Button} from '@/features/cms/components/ui/Button';
@@ -18,13 +19,14 @@ export function ContentReviewPanel({kind,id,status,version,approvedVersion,revie
    await client.invalidateQueries({queryKey:['cms',kind==='article'?'articles':'videos']});setNote('');setMessage(action==='approve'?'Versi konten ini telah disetujui.':action==='revision'?'Konten dikembalikan untuk revisi.':action==='review'?'Konten diajukan untuk persetujuan.':'Video berhasil diterbitkan.');
   }catch(error){setMessage(error instanceof Error?error.message:'Tindakan belum dapat disimpan.');}finally{setBusy(false);}
  }
- return <section className="cms-review-panel" aria-label="Persetujuan editorial"><h2>Persetujuan editorial</h2><p>Versi {label} {version}</p>
+ return <section aria-busy={busy} className="cms-review-panel" aria-label="Persetujuan editorial"><h2>Persetujuan editorial</h2><p>Versi {label} {version}</p>
   {reviewNote&&<p><strong>Catatan revisi:</strong> {reviewNote}</p>}
   {status==='review'&&canApprove?<><p>Periksa isi, sumber, dan kelengkapan sebelum memberikan persetujuan.</p><label htmlFor={'review-note-'+id}>Catatan revisi</label><textarea id={'review-note-'+id} value={note} onChange={e=>setNote(e.target.value)} maxLength={3000} placeholder="Jelaskan bagian yang perlu diperbaiki"/>
    <div className="cms-review-actions"><Button disabled={disabled||busy} onClick={()=>void act('approve')}>Setujui {label}</Button><Button variant="secondary" disabled={disabled||busy} onClick={()=>void act('revision')}>Minta revisi</Button></div></>:
    <p>{approved?'Versi ini sudah disetujui dan siap diterbitkan.':status==='review'?'Menunggu persetujuan Pemimpin Redaksi.':isAuthor?'Ajukan konten untuk mendapatkan persetujuan Pemimpin Redaksi.':'Anda dapat mengelola dan menerbitkan konten redaksi.'}</p>}
   {kind==='video'&&<div className="cms-review-actions">{status==='draft'&&<Button variant="secondary" disabled={disabled||busy} onClick={()=>void act('review')}>Ajukan persetujuan</Button>}{(approved||canApprove&&status!=='published')&&<Button disabled={disabled||busy} onClick={()=>void act('published')}>Terbitkan video</Button>}</div>}
   {disabled?<p>Simpan perubahan sebelum memberikan persetujuan atau menerbitkan.</p>:<p>Perubahan setelah disetujui memerlukan persetujuan ulang.</p>}
+  {busy&&<LoadingIndicator layout="inline" label="Menyimpan tindakan editorial"/>}
   {message&&<p role="status">{message}</p>}
  </section>;
 }

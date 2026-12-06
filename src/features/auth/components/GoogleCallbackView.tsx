@@ -1,4 +1,5 @@
 "use client";
+import { LoadingIndicator } from "@/shared/components/ui/LoadingIndicator";
 
 import { useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -51,6 +52,7 @@ export function GoogleCallbackView() {
 
   return (
     <>
+      {!error && !showSuccess ? <LoadingIndicator label={t("googleLoadingTitle")} /> : null}
       <div className="space-y-4 text-center">
         <h2 className="editorial-section-title font-serif text-2xl font-bold text-ink">
           {error ? t("googleFailedTitle") : t("googleLoadingTitle")}

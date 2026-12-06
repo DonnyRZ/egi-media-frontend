@@ -86,6 +86,7 @@ export function ConfirmDialog({
               tone === "danger" &&
                 "bg-error text-white hover:bg-error/90 focus-visible:ring-error",
             )}
+            loading={isPending}
             disabled={isPending}
             onClick={onConfirm}
             type="button"

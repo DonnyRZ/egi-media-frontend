@@ -54,6 +54,7 @@ export interface CmsTaxonomyParent {
 }
 
 export interface CmsTaxonomyItem {
+  navigationActive?: boolean;
   id: string;
   name: string;
   slug: string | null;
@@ -71,6 +72,7 @@ interface TaxonomyParentDto {
 }
 
 interface TaxonomyItemDto {
+  navigation_active?: boolean;
   id: string;
   name: string;
   slug?: string | null;
@@ -86,28 +88,37 @@ function mapParent(dto: TaxonomyParentDto | null | undefined): CmsTaxonomyParent
   return { id: dto.id, name: dto.name, slug: dto.slug ?? null };
 }
 
-async function fetchTaxonomyList(
-  endpoint: string,
-): Promise<CmsTaxonomyItem[]> {
-  const response = await axiosClient.get<PaginatedApiResponse<TaxonomyItemDto>>(
-    endpoint,
-    { params: { limit: 100 } },
-  );
-  return (response.data.data ?? []).map((dto) => ({
+function mapTaxonomyItem(dto: TaxonomyItemDto): CmsTaxonomyItem {
+ return {
     id: dto.id,
     name: dto.name,
     slug: dto.slug ?? null,
     description: dto.description ?? null,
     image: dto.image ?? null,
     articleCount: dto.article_count ?? 0,
+    navigationActive: dto.navigation_active === true,
     categoryId: dto.category_id ?? dto.category?.id ?? null,
     category: mapParent(dto.category),
-  }));
+  };
+}
+
+async function fetchTaxonomyList(endpoint: string, allPages = false): Promise<CmsTaxonomyItem[]> {
+ const items: CmsTaxonomyItem[] = [];
+ let page=1,total=0;
+ do {
+  const response=await axiosClient.get<PaginatedApiResponse<TaxonomyItemDto>>(endpoint,{params:{limit:100,page}});
+  const batch=response.data.data??[];
+  items.push(...batch.map(mapTaxonomyItem));
+  total=response.data.meta?.total??items.length;
+  if(!allPages||!batch.length)break;
+  page++;
+ } while(items.length<total);
+ return items;
 }
 
 export const fetchCmsCategories = () =>
   fetchTaxonomyList(API_ENDPOINTS.cmsCategories);
-export const fetchCmsTopics = () => fetchTaxonomyList(API_ENDPOINTS.cmsTopics);
+export const fetchCmsTopics = () => fetchTaxonomyList(API_ENDPOINTS.cmsTopics,true);
 export const fetchCmsTags = () => fetchTaxonomyList(API_ENDPOINTS.tags);
 
 export async function createCategory(

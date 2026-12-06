@@ -1,4 +1,5 @@
 "use client";
+import { ActivitySpinner } from "@/shared/components/ui/LoadingIndicator";
 
 import { useState } from "react";
 import { ArticleActionIcon } from "@/features/article/components/ArticleActionIcon";
@@ -53,8 +54,8 @@ export function SaveColumnButton({ columnId }: SaveColumnButtonProps) {
         onClick={handleClick}
         type="button"
       >
-        <span className="editorial-mobile-only"><ArticleActionIcon name="bookmark" /></span>
-        <BookmarkIcon className="editorial-wide-only h-4 w-4" filled={isSaved} />
+        {isPending ? <ActivitySpinner /> : <span className="editorial-mobile-only"><ArticleActionIcon name="bookmark" /></span>}
+        {!isPending && <BookmarkIcon className="editorial-wide-only h-4 w-4" filled={isSaved} />}
         <span className="editorial-wide-only">{label}</span>
       </button>
       {error ? (

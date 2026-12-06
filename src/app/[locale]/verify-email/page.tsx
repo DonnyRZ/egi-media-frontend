@@ -1,3 +1,4 @@
+import { LoadingIndicator } from "@/shared/components/ui/LoadingIndicator";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -28,7 +29,7 @@ export default async function VerifyEmailPage({ params }: VerifyEmailPageProps) 
 
   return (
     <AuthShell title={t("verifyHeadline")}>
-      <Suspense fallback={<p>{t("loading")}</p>}>
+      <Suspense fallback={<LoadingIndicator label={t("loading")} />}>
         <VerifyEmailView />
       </Suspense>
     </AuthShell>

@@ -1,4 +1,5 @@
 "use client";
+import { ActivitySpinner } from "@/shared/components/ui/LoadingIndicator";
 
 import { type FormEvent, useState } from "react";
 import { useTranslations } from "next-intl";
@@ -80,7 +81,7 @@ export function ContactForm() {
         disabled={isSubmitting}
         type="submit"
       >
-        {isSubmitting ? t("formSending") : t("formSubmit")}
+        {isSubmitting ? <ActivitySpinner className="mr-2" /> : null}{isSubmitting ? t("formSending") : t("formSubmit")}
       </button>
     </form>
   );

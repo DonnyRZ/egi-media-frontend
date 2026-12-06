@@ -1,4 +1,5 @@
 "use client";
+import { LoadingState } from '@/features/cms/components/ui/StateViews';
 import { Icons } from "@/features/cms/components/ui/Icons";
 
 import { useEffect, useRef, useState } from "react";
@@ -98,7 +99,7 @@ export function ViralIssueDrawer({ issue: selected, open, onClose, windowHours=2
               {issue.summary}
             </p>
             {detail.isError ? <p className="text-sm text-amber-600">Detail belum tersedia. <button onClick={()=>void detail.refetch()} className="underline">Coba lagi</button></p> : null}
-            {detail.isFetching ? <p className="text-sm text-neutral-500">Memuat artikel sumber…</p> : null}
+            {detail.isFetching ? <LoadingState label="Memuat artikel sumber" compact /> : null}
             {issue.components ? <section className="text-sm">
               <h3 className="font-semibold">Alasan rekomendasi · skor {issue.score?.toFixed(1)}</h3>
               <p className="mt-1 text-xs text-neutral-500">Keluasan {(issue.components.breadth*100).toFixed(1)} · Momentum {(issue.components.momentum*100).toFixed(1)} · Kebaruan {(issue.components.freshness*100).toFixed(1)} · Bukti {issue.evidenceQuality} · Keyakinan {issue.confidence}</p>

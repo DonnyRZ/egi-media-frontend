@@ -1,5 +1,6 @@
 "use client";
 
+import { LoadingState } from "@/features/cms/components/ui/StateViews";
 import { Controller, useWatch, type Control, type FieldErrors, type UseFormSetValue } from "react-hook-form";
 
 import { ImageMetadataFields } from "@/features/cms/components/media/ImageMetadataFields";
@@ -23,6 +24,7 @@ interface ArticleSettingsSidebarProps {
   setValue: UseFormSetValue<ArticleFormValues>;
   categories: Option[];
   topics: TopicOption[];
+  topicsLoading?: boolean;
   tags: Option[];
 }
 
@@ -33,10 +35,12 @@ export function ArticleSettingsSidebar({
   setValue,
   categories,
   topics,
+  topicsLoading=false,
   tags,
 }: ArticleSettingsSidebarProps) {
   const mediaValues=useWatch({control});
   const categoryId = useWatch({ control, name: "categoryId" });
+  const selectedTopic=useWatch({control,name:"topicId"});
   const headlinePosition = useWatch({ control, name: "headlinePosition" });
   const {
     filteredTopics,
@@ -84,7 +88,7 @@ export function ArticleSettingsSidebar({
             hint={
               topicsDisabled
                 ? "Pilih media terlebih dahulu"
-                : "Topik dari media yang dipilih"
+                : "Hanya topik aktif dari media yang dipilih"
             }
           >
             <Controller
@@ -93,9 +97,9 @@ export function ArticleSettingsSidebar({
               render={({ field }) => (
                 <Select
                   id="topic"
-                  disabled={topicsDisabled}
+                  disabled={topicsDisabled||topicsLoading||filteredTopics.length===0}
                   placeholder={
-                    topicsDisabled ? "Pilih media terlebih dahulu" : "Pilih topik"
+                    topicsDisabled ? "Pilih media terlebih dahulu" : topicsLoading ? "Memuat topik" : filteredTopics.length ? "Pilih topik" : "Tidak ada topik aktif"
                   }
                   options={filteredTopics}
                   value={field.value ?? ""}
@@ -105,6 +109,7 @@ export function ArticleSettingsSidebar({
             />
           </Field>
 
+          {topicsLoading?<LoadingState label="Memuat topik aktif" compact variant="block"/>:articleId&&selectedTopic&&!filteredTopics.some(topic=>topic.value===selectedTopic)?<p className="text-xs text-neutral-500">Topik sebelumnya tidak aktif. Pilih topik aktif untuk menggantinya; data lama tetap tersimpan sampai pilihan diubah.</p>:null}
           <Field label="Tags">
             <Controller
               control={control}

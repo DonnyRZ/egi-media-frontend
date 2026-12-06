@@ -1,4 +1,5 @@
 "use client";
+import { LoadingState } from '@/features/cms/components/ui/StateViews';
 import {useEffect,useRef} from 'react';
 import {useQuery} from '@tanstack/react-query';
 import {useWatch,type Control,type UseFormSetValue} from 'react-hook-form';
@@ -20,7 +21,7 @@ export function ArticleMediaFields({control,setValue,articleId}:{control:Control
  },[media.data,placement.data,placement.isPending,articleId,categoryId,setValue]);
  if(!isElevated)return null;
  const selected=placementValue(value);const occupant=selected?media.data?.slots.find(s=>s.slot===selected.slot&&s.position===selected.position&&s.article_id!==articleId):null;
- return <Card><CardHeader title="Media asal"/><CardBody className="space-y-3"><Field label="Penempatan editorial" hint="Pilihan ini terpisah dari homepage EGI."><select disabled={!media.data||media.isFetching||placement.isLoading} className="min-h-11 w-full rounded-lg border border-neutral-300 bg-white px-3 text-sm text-ink dark:bg-neutral-900 dark:text-white" value={value||'automatic'} onChange={e=>setValue('mediaSlot',e.target.value as MediaSlotValue,{shouldDirty:true})}><option value="automatic">Otomatis — tanpa pin</option><option value="lead">Berita utama</option><option value="supporting-1">Sorotan 1</option><option value="supporting-2">Sorotan 2</option><option value="supporting-3">Sorotan 3</option></select></Field>
+ return <Card><CardHeader title="Media asal"/><CardBody className="space-y-3"><Field label="Penempatan editorial" hint="Pilihan ini terpisah dari homepage EGI."><select disabled={!media.data||media.isFetching||placement.isLoading} className="min-h-11 w-full rounded-lg border border-neutral-300 bg-white px-3 text-sm text-ink dark:bg-neutral-900 dark:text-white" value={value||'automatic'} onChange={e=>setValue('mediaSlot',e.target.value as MediaSlotValue,{shouldDirty:true})}><option value="automatic">Otomatis — tanpa pin</option><option value="lead">Berita utama</option><option value="supporting-1">Sorotan 1</option><option value="supporting-2">Sorotan 2</option><option value="supporting-3">Sorotan 3</option></select></Field>{(media.isFetching||placement.isLoading)&&<LoadingState label="Memuat penempatan media" compact variant="block"/>}
   {!categoryId?<p className="text-xs text-neutral-500">Pilih media terlebih dahulu.</p>:null}
   {occupant?<p role="status" className="rounded border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900">Saat disimpan, posisi ini menggantikan: <strong>{occupant.title}</strong>.</p>:null}
   {media.isError||placement.isError?<p role="alert" className="text-xs text-red-600">Tidak dapat memuat kurasi. <button type="button" onClick={()=>{void media.refetch();void placement.refetch();}}>Coba lagi</button></p>:null}

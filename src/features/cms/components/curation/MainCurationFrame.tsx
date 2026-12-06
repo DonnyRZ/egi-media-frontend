@@ -1,4 +1,5 @@
 "use client";
+import { LoadingState } from '@/features/cms/components/ui/StateViews';
 import { useEffect, useRef, useState } from "react";
 import { useCurationFramePreview } from "@/features/cms/hooks/useCurationFramePreview";
 import type { MainCurationModel } from "@/features/cms/hooks/useMainCuration";
@@ -37,7 +38,7 @@ export function MainCurationFrame({ model, name, readOnly }: { model: MainCurati
     <div ref={viewport} className="main-curation-viewport" aria-busy={!ready}>
       {token && <iframe key={token} ref={frame} title={`Kurasi halaman publik ${name}`} onLoad={loaded}
         src={`${url}?cms_preview=${token}&preview=1`} style={{ width: 1517, height: size.height / size.scale, transform: `scale(${size.scale})`, visibility: ready ? "visible" : "hidden" }} />}
-      {!ready && !failed && !model.preview.isError && <div className="main-curation-frame-status" role="status">Memuat halaman publik {name}…</div>}
+      {!ready && !failed && !model.preview.isError && <div className="main-curation-frame-status"><LoadingState label={`Memuat halaman publik ${name}`} variant="page" /></div>}
       {(!ready && (failed || model.preview.isError)) && <div className="main-curation-frame-status" role="alert"><p>Pratinjau belum dapat dimuat. Draf tetap ada.</p><Button onClick={() => { setFailed(false); if (model.preview.isError) { void model.preview.refetch(); return; } setReady(false); if (frame.current) frame.current.src = `${url}?cms_preview=${token}&preview=1&retry=${Date.now()}`; }}>Coba lagi</Button></div>}
     </div>
     <footer>Geser konten ke posisi yang tersedia, atau pilih posisi lalu klik “Tempatkan”. Struktur dan ukuran iklan mengikuti halaman publik.</footer>

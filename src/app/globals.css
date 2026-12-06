@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./loading-indicators.css";
 @import "./media-publication.css";
 @import "./publication-header.css";
 @import "./topic-editorial.css";

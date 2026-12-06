@@ -1,4 +1,5 @@
 "use client";
+import { LoadingState } from '@/features/cms/components/ui/StateViews';
 import { useState } from "react";
 import { useMainCuration } from "@/features/cms/hooks/useMainCuration";
 import { RouteGuard } from "@/features/cms/components/auth/RouteGuard";
@@ -25,9 +26,9 @@ function Workspace({ page, change }: { page: string; change: (page: string) => v
     </div>
     {(model.error || model.preview.isError) && <div className="main-curation-inline-error" role="alert">{model.error || model.preview.error?.message}
       {model.preview.isError && !model.conflict && <Button variant="secondary" onClick={() => void model.preview.refetch()}>Ulangi validasi pratinjau</Button>}
-      {model.conflict && <><p>Perubahan Anda tetap ada. Muat versi terbaru untuk meninjau kembali draf.</p><Button variant="secondary" disabled={model.busy} onClick={() => void model.rebase()}>Tinjau ulang draf dengan versi terbaru</Button></>}
+      {model.conflict && <><p>Perubahan Anda tetap ada. Muat versi terbaru untuk meninjau kembali draf.</p><Button variant="secondary" disabled={model.busy} loading={model.busy} onClick={() => void model.rebase()}>Tinjau ulang draf dengan versi terbaru</Button></>}
     </div>}
-    {model.query.isPending && <p role="status">Memuat susunan halaman…</p>}
+    {model.query.isPending && <LoadingState label="Memuat susunan halaman" variant="page" />}
     {model.query.isError && <div role="alert"><p>Susunan belum dapat dimuat.</p><Button onClick={() => void model.query.refetch()}>Coba lagi</Button></div>}
     {model.edit && <>{!readOnly && <div className="main-curation-positions" aria-label="Pilih posisi konten">{groups.map(group => <div key={group.key}><strong>{group.label}</strong>
       {Array.from({ length: group.count }, (_, position) => <button key={position} type="button" aria-label={`${group.label} posisi ${position + 1}`}

@@ -1,3 +1,4 @@
+import {isTopicActive} from "@/shared/utils/active-topics";
 import { useMemo } from "react";
 
 import type { Option } from "@/features/cms/components/ui/MultiSelect";
@@ -12,7 +13,7 @@ export function toCategoryOptions(items: CmsTaxonomyItem[]): Option[] {
 }
 
 export function toTopicOptions(items: CmsTaxonomyItem[]): TopicOption[] {
-  return items.map((item) => ({
+  return items.filter(isTopicActive).map((item) => ({
     value: item.id,
     label: item.name,
     categoryId: item.categoryId,

@@ -14,6 +14,7 @@ export interface TopicParentCategory {
 }
 
 export interface Topic {
+  navigationActive?: boolean;
   id: string;
   name: string;
   slug: string;

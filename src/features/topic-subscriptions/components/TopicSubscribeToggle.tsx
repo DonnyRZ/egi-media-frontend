@@ -27,7 +27,8 @@ export function TopicSubscribeToggle({
     <Button
       aria-pressed={isSubscribed}
       className="rounded-none"
-      disabled={isPending}
+      loading={isPending}
+          disabled={isPending}
       onClick={onToggle}
       type="button"
       variant={isSubscribed ? "secondary" : "primary"}

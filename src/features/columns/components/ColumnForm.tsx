@@ -269,6 +269,7 @@ export function ColumnForm({
       <div className="flex flex-wrap gap-3">
         <Button
           className="rounded-none"
+          loading={isPending}
           disabled={isPending}
           onClick={handleSubmit(saveDraft)}
           type="button"
@@ -278,6 +279,7 @@ export function ColumnForm({
         </Button>
         <Button
           className="rounded-none"
+          loading={isPending}
           disabled={isPending}
           onClick={handleSubmit(saveAndSubmit)}
           type="button"

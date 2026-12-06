@@ -1,4 +1,5 @@
 "use client";
+import { ActivitySpinner } from "@/shared/components/ui/LoadingIndicator";
 
 import { useState } from "react";
 import { useFormatter, useTranslations } from "next-intl";
@@ -45,7 +46,7 @@ export function SavedArticleCard({ article }: SavedArticleCardProps) {
           onClick={() => setConfirmOpen(true)}
           type="button"
         >
-          <BookmarkIcon className="h-4 w-4" filled />
+          {isPending ? <ActivitySpinner /> : <BookmarkIcon className="h-4 w-4" filled />}
           {isPending ? t("removing") : t("remove")}
         </button>
       </div>

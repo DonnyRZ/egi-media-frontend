@@ -1,4 +1,6 @@
 "use client";
+import {LoadingIndicator} from "@/shared/components/ui/LoadingIndicator";
+import { LoadingState } from '@/features/cms/components/ui/StateViews';
 
 import { useState } from "react";
 import Link from "next/link";
@@ -83,9 +85,7 @@ function JobRow({
       </div>
 
       {isActive ? (
-        <div className="mt-2 h-1 overflow-hidden rounded-full bg-neutral-100 dark:bg-neutral-800">
-          <div className="h-full w-2/3 animate-pulse rounded-full bg-accent/70" />
-        </div>
+        <LoadingIndicator compact label={job.jobStatus==="queued"?"Menunggu giliran terjemahan":"Menerjemahkan konten"} />
       ) : null}
 
       {job.jobStatus === "failed" ? (
@@ -196,7 +196,7 @@ export function CmsTranslationBell() {
           <ul className="max-h-80 overflow-y-auto">
             {isLoading ? (
               <li className="px-3 py-8 text-center text-sm text-neutral-400">
-                Loading…
+                <LoadingState label="Memuat proses terjemahan" compact />
               </li>
             ) : isError ? (
               <li className="px-3 py-8 text-center text-sm text-red-500">

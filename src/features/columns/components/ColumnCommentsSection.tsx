@@ -132,7 +132,8 @@ function InlineReplyForm({
         </p>
       ) : null}
       <div className="flex flex-wrap items-center gap-3">
-        <Button className="rounded-none" disabled={isPending} type="submit">
+        <Button className="rounded-none" loading={isPending}
+          disabled={isPending} type="submit">
           {isPending ? t("submitting") : t("submitReply")}
         </Button>
         <button
@@ -356,7 +357,8 @@ export function ColumnCommentsSection({
             ) : null}
             <Button
               className="rounded-none"
-              disabled={create.isPending}
+              loading={create.isPending}
+          disabled={create.isPending}
               type="submit"
             >
               {create.isPending ? t("submitting") : t("submit")}

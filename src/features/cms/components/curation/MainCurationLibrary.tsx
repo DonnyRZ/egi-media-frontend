@@ -1,4 +1,5 @@
 "use client";
+import { LoadingState } from '@/features/cms/components/ui/StateViews';
 import { Icons } from "@/features/cms/components/ui/Icons";
 import { Input } from "@/features/cms/components/ui/Input";
 import { Button } from "@/features/cms/components/ui/Button";
@@ -14,7 +15,7 @@ export function MainCurationLibrary({ model }: { model: MainCurationModel }) {
       <Input value={model.search} placeholder="Cari judul atau kata kunci…" onChange={event => model.setSearch(event.target.value)} /></label>
     {target && <p className="main-curation-destination">Tempatkan ke <strong>{CURATION_LABELS[target.group]} · {target.position + 1}</strong></p>}
     <div className="main-curation-items" aria-busy={library.isFetching}>
-      {library.isPending && <p role="status">Memuat pustaka…</p>}
+      {library.isPending && <LoadingState label="Memuat pustaka" compact />}
       {library.isError && <div role="alert"><p>Pustaka belum dapat dimuat.</p><Button variant="secondary" onClick={() => void library.refetch()}>Coba lagi</Button></div>}
       {library.data?.items.map(item => {
         const image = "featuredImage" in item ? item.featuredImage : item.thumbnailUrl;

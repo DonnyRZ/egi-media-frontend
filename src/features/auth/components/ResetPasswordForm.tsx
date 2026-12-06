@@ -117,7 +117,8 @@ export function ResetPasswordForm() {
 
         <Button
           className="w-full rounded-none"
-          disabled={isSubmitting || !token}
+          loading={isSubmitting}
+            disabled={isSubmitting || !token}
           type="submit"
         >
           {isSubmitting ? t("resetSaving") : t("resetSubmit")}

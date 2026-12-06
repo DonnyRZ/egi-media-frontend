@@ -1,3 +1,4 @@
+import { LoadingIndicator } from "@/shared/components/ui/LoadingIndicator";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -28,7 +29,7 @@ export default async function LoginPage({ params }: LoginPageProps) {
 
   return (
     <AuthShell title={t("loginHeadline")}>
-      <Suspense fallback={<p>{t("loading")}</p>}>
+      <Suspense fallback={<LoadingIndicator label={t("loading")} />}>
         <LoginForm />
       </Suspense>
     </AuthShell>

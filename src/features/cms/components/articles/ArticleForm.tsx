@@ -214,6 +214,7 @@ export function ArticleForm({
           setValue={setValue}
           categories={toCategoryOptions(categories.data ?? [])}
           topics={toTopicOptions(topics.data ?? [])}
+          topicsLoading={topics.isLoading}
           tags={toTagOptions(tags.data ?? [])}
         />
       </div>

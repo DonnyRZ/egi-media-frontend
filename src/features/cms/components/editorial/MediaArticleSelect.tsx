@@ -1,4 +1,5 @@
 "use client";
+import { LoadingState } from '@/features/cms/components/ui/StateViews';
 import {useState} from 'react';
 import {useQuery} from '@tanstack/react-query';
 import {fetchManageArticles,fetchCmsArticleById} from '../../services/cms-article.service';
@@ -12,7 +13,8 @@ export function MediaArticleSelect({label,categoryId,topicId,value,onChange,prev
  const selected=useQuery({queryKey:['cms','media-choice-selected',value],queryFn:()=>fetchCmsArticleById(value!),enabled:Boolean(value)});
  const choices=[...new Map([...(selected.data?[{id:selected.data.id,title:selected.data.title,status:selected.data.status}]:[]),...(listing.data?.items||[])].map(a=>[a.id,a])).values()];
  return <div className="space-y-2"><Field label={`Cari ${label.toLowerCase()}`}><input className={mediaInputStyle} value={search} onChange={e=>setSearch(e.target.value)} placeholder="Cari judul dalam media ini…"/></Field>
-  <Field label={label}><select className={mediaInputStyle} value={value||''} onChange={e=>onChange(e.target.value||null)}><option value="">{emptyLabel}</option>{value&&!choices.some(a=>a.id===value)?<option value={value}>{selected.isError?'Tidak dapat memuat artikel terpilih':'Memuat artikel terpilih…'}</option>:null}{choices.map(a=><option key={a.id} value={a.id}>{a.title} · {a.status}</option>)}</select></Field>
+  <Field label={label}><select className={mediaInputStyle} value={value||''} onChange={e=>onChange(e.target.value||null)}><option value="">{emptyLabel}</option>{value&&!choices.some(a=>a.id===value)?<option value={value}>{selected.isError?'Tidak dapat memuat artikel terpilih':'Artikel terpilih'}</option>:null}{choices.map(a=><option key={a.id} value={a.id}>{a.title} · {a.status}</option>)}</select></Field>
+  {(listing.isFetching||selected.isLoading)&&<LoadingState label="Memuat pilihan artikel" compact variant="block"/>}
   {previous&&previous.id!==value?<p className="rounded border border-amber-300 bg-amber-50 p-2 text-xs text-amber-900">Saat disimpan, pilihan sebelumnya diganti: <strong>{previous.title}</strong>.</p>:null}
   {listing.isError?<p role="alert" className="text-xs text-red-600">Pencarian gagal. <button type="button" onClick={()=>void listing.refetch()}>Coba lagi</button></p>:null}
  </div>;

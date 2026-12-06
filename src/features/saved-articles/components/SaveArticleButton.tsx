@@ -1,4 +1,5 @@
 "use client";
+import { ActivitySpinner } from "@/shared/components/ui/LoadingIndicator";
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
@@ -52,7 +53,7 @@ export function SaveArticleButton({ articleId, outlineIcon = false }: SaveArticl
         onClick={handleClick}
         type="button"
       >
-        <ArticleActionIcon name="bookmark" outline={outlineIcon}/>
+        {isPending ? <ActivitySpinner /> : <ArticleActionIcon name="bookmark" outline={outlineIcon}/>}
       </button>
       {error ? (
         <p className="mt-2 text-xs text-error" role="alert">

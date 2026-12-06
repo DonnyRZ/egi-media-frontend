@@ -1,4 +1,5 @@
 "use client";
+import { LoadingState } from '@/features/cms/components/ui/StateViews';
 import { Link } from "@/i18n/navigation";
 import { Card, CardBody, CardHeader } from "@/features/cms/components/ui/Card";
 import { Button } from "@/features/cms/components/ui/Button";
@@ -41,7 +42,9 @@ export function CatalogHeroPanel({ model }: CatalogPanelProps) {
           {heroChoices.find((v) => v.id === settings.data?.hero_video_id)
             ?.title || "Automatic latest horizontal video"}
         </p>
+        {settings.isLoading || videos.isLoading ? <LoadingState label="Memuat video hero" compact variant="block" /> : null}
         <Select
+          disabled={settings.isLoading || videos.isLoading}
           aria-label="Video hero"
           value={state.hero}
           onChange={(e) => state.setHero(e.target.value)}
@@ -97,7 +100,7 @@ export function CatalogResourceList({ model }: CatalogPanelProps) {
   return (
     <Card>
       <CardBody>
-        {catalog.isLoading ? <p>Loading…</p> : null}
+        {catalog.isLoading ? <LoadingState label="Memuat katalog video" /> : null}
         {catalog.isError ? (
           <ErrorState onRetry={() => void catalog.refetch()} />
         ) : null}

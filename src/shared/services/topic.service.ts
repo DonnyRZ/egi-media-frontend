@@ -13,6 +13,7 @@ import type { ContentLocale } from "@/shared/types/article.types";
 import type { TopicDetail, TopicListResult } from "@/shared/types/topic.types";
 
 interface TopicDto {
+  navigation_active?: boolean;
   id: string;
   name: string;
   slug: string;

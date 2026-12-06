@@ -1,6 +1,6 @@
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
-import { Icons } from "./Icons";
+import { ActivitySpinner } from "@/shared/components/ui/LoadingIndicator";
 import { cn } from "@/shared/lib/cn";
 
 type Variant = "primary" | "secondary" | "ghost" | "danger";
@@ -48,10 +48,11 @@ export function Button({
         SIZES[size],
         className,
       )}
+      aria-busy={loading || undefined}
       disabled={disabled || loading}
       {...props}
     >
-      {loading ? <Icons.refresh className="animate-spin" /> : null}
+      {loading ? <ActivitySpinner /> : null}
       {children}
     </button>
   );

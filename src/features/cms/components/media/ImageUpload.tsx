@@ -1,4 +1,5 @@
 "use client";
+import { ActivitySpinner, LoadingIndicator } from '@/shared/components/ui/LoadingIndicator';
 
 import { useEffect, useRef, useState } from "react";
 
@@ -92,7 +93,7 @@ export function ImageUpload({ onUploaded, onBusyChange, adPlacement, onMetadata 
       disabled={busy}
       className="flex w-full flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-neutral-300 bg-neutral-50 px-4 py-8 text-center transition-colors hover:border-accent hover:bg-accent/5 disabled:opacity-60 dark:border-neutral-700 dark:bg-neutral-900"
     >
-      <Icons.upload className="h-6 w-6 text-neutral-400" />
+      {busy ? <ActivitySpinner className="h-6 w-6 text-blue-700" /> : <Icons.upload className="h-6 w-6 text-neutral-400" />}
       <span className="text-sm font-medium text-neutral-600 dark:text-neutral-300">
         {label}
       </span>
@@ -111,10 +112,7 @@ export function ImageUpload({ onUploaded, onBusyChange, adPlacement, onMetadata 
       />
       {busy && state ? (
         <div className="space-y-2" aria-live="polite">
-          <div role="progressbar" aria-label="Image upload progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={state.progress}
-            className="h-2 overflow-hidden rounded bg-neutral-200 dark:bg-neutral-800">
-            <div className="h-full bg-accent transition-all" style={{ width: `${state.progress}%` }} />
-          </div>
+          {state.stage === "uploading" ? <div role="progressbar" aria-label="Image upload progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={state.progress} className="egi-upload-progress"><span style={{width:`${state.progress}%`}} /></div> : <LoadingIndicator layout="inline" label={label} />}
           <p className="text-xs text-neutral-500">{formatSize(state.originalBytes)} → {formatSize(state.uploadBytes)}</p>
           <button type="button" className="text-sm text-neutral-600 underline dark:text-neutral-300"
             onClick={() => controllerRef.current?.abort()}>Cancel upload</button>

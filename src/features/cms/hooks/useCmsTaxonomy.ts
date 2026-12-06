@@ -24,7 +24,8 @@ export function useCmsTopics() {
   return useQuery({
     queryKey: CMS_QUERY_KEYS.taxonomy.topics,
     queryFn: fetchCmsTopics,
-    staleTime: STALE,
+    staleTime: 0,
+    refetchOnWindowFocus: "always",
   });
 }
 

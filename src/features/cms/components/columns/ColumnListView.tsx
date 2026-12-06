@@ -77,7 +77,7 @@ export function ColumnListView() {
   }
 
   return (
-    <RouteGuard requireSuperadmin>
+    <RouteGuard>
       <PageHeader
         title="Contributor Columns"
         description="Review and moderate member-submitted opinion columns."

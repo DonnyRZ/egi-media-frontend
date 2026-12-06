@@ -29,6 +29,7 @@ import { formatAbsoluteDateTime } from "@/shared/utils/format";
 
 const ROLE_TONE: Record<string, "info" | "success" | "neutral" | "muted"> = {
   superadmin: "success",
+  editor_in_chief:"success",
   author: "info",
   member: "neutral",
   visitor: "muted",
@@ -57,7 +58,7 @@ export function AuditLogsView() {
   const logs = data?.items ?? [];
 
   return (
-    <RouteGuard requireSuperadmin>
+    <RouteGuard>
       <PageHeader
         title="Audit Log"
         description="Riwayat tindakan penting di CMS, lengkap dengan akun dan perubahannya."

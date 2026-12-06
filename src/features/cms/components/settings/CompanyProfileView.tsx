@@ -19,7 +19,7 @@ export function CompanyProfileView() {
   const [tab, setTab] = useState<CompanyProfileTab>("social");
 
   return (
-    <RouteGuard requireSuperadmin>
+    <RouteGuard>
       <PageHeader
         title="Company Profile"
         description="Manage public company details: social links and the EGI Media team roster."

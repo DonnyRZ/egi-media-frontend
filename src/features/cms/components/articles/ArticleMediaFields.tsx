@@ -10,15 +10,15 @@ import type {ArticleFormValues} from '../../schemas/cms.schemas';
 export type MediaSlotValue='automatic'|'lead'|'supporting-1'|'supporting-2'|'supporting-3';
 export function placementValue(value:MediaSlotValue|undefined){return !value||value==='automatic'?null:value==='lead'?{slot:'lead' as const,position:1}:{slot:'supporting' as const,position:Number(value.split('-')[1])};}
 export function ArticleMediaFields({control,setValue,articleId}:{control:Control<ArticleFormValues>;setValue:UseFormSetValue<ArticleFormValues>;articleId?:string}){
- const {isSuperadmin}=usePermissions();const categoryId=useWatch({control,name:'categoryId'});const value=useWatch({control,name:'mediaSlot'});const initialized=useRef('');
- const media=useQuery({queryKey:['cms','media-editor-profile',categoryId],queryFn:()=>fetchMediaProfile(categoryId!,true),enabled:isSuperadmin&&Boolean(categoryId),staleTime:Infinity,refetchOnWindowFocus:false});
- const placement=useQuery({queryKey:['cms','media-article-position',articleId],queryFn:()=>fetchArticleMediaPlacement(articleId!),enabled:isSuperadmin&&Boolean(articleId),refetchOnWindowFocus:false});
+ const {isElevated}=usePermissions();const categoryId=useWatch({control,name:'categoryId'});const value=useWatch({control,name:'mediaSlot'});const initialized=useRef('');
+ const media=useQuery({queryKey:['cms','media-editor-profile',categoryId],queryFn:()=>fetchMediaProfile(categoryId!,true),enabled:isElevated&&Boolean(categoryId),staleTime:Infinity,refetchOnWindowFocus:false});
+ const placement=useQuery({queryKey:['cms','media-article-position',articleId],queryFn:()=>fetchArticleMediaPlacement(articleId!),enabled:isElevated&&Boolean(articleId),refetchOnWindowFocus:false});
  useEffect(()=>{
   if(!media.data||articleId&&placement.isPending)return;
   const key=`${articleId||'new'}:${categoryId}`;
   if(initialized.current!==key){const old=placement.data?.placement;setValue('mediaSlot',old && old.category_id===categoryId?(old.slot==='lead'?'lead':`supporting-${old.position}` as MediaSlotValue):'automatic');setValue('mediaVersion',media.data.version);setValue('mediaCategoryId',categoryId);initialized.current=key;}
  },[media.data,placement.data,placement.isPending,articleId,categoryId,setValue]);
- if(!isSuperadmin)return null;
+ if(!isElevated)return null;
  const selected=placementValue(value);const occupant=selected?media.data?.slots.find(s=>s.slot===selected.slot&&s.position===selected.position&&s.article_id!==articleId):null;
  return <Card><CardHeader title="Media asal"/><CardBody className="space-y-3"><Field label="Penempatan editorial" hint="Pilihan ini terpisah dari homepage EGI."><select disabled={!media.data||media.isFetching||placement.isLoading} className="min-h-11 w-full rounded-lg border border-neutral-300 bg-white px-3 text-sm text-ink dark:bg-neutral-900 dark:text-white" value={value||'automatic'} onChange={e=>setValue('mediaSlot',e.target.value as MediaSlotValue,{shouldDirty:true})}><option value="automatic">Otomatis — tanpa pin</option><option value="lead">Berita utama</option><option value="supporting-1">Sorotan 1</option><option value="supporting-2">Sorotan 2</option><option value="supporting-3">Sorotan 3</option></select></Field>
   {!categoryId?<p className="text-xs text-neutral-500">Pilih media terlebih dahulu.</p>:null}

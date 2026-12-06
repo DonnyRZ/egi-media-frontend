@@ -40,7 +40,7 @@ export function ArticleListView() {
   const requestedStatus: ArticleStatus | "" = ARTICLE_STATUSES.includes(statusQuery as ArticleStatus)
     ? statusQuery as ArticleStatus : "";
   const toast = useToast();
-  const { canPublish, isSuperadmin } = usePermissions();
+  const { canPublish, isElevated } = usePermissions();
   const currentUserId = useAuthStore((state) => state.user?.id ?? null);
   const { changeStatus, remove, update } = useArticleMutations();
 
@@ -86,9 +86,9 @@ export function ArticleListView() {
   const editableIds = useMemo(
     () =>
       visible
-        .filter((a) => isSuperadmin || a.author.id === currentUserId)
+        .filter((a) => isElevated || a.author.id === currentUserId)
         .map((a) => a.id),
-    [visible, isSuperadmin, currentUserId],
+    [visible, isElevated, currentUserId],
   );
 
   const toggleAll = () =>
@@ -234,7 +234,7 @@ export function ArticleListView() {
               articles={visible}
               selectedIds={selected}
               currentUserId={currentUserId}
-              isSuperadmin={isSuperadmin}
+              isSuperadmin={isElevated}
               onToggle={toggle}
               onToggleAll={toggleAll}
               onChangeStatus={handleRowStatus}

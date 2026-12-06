@@ -13,6 +13,7 @@ const TABS: { value: ArticleStatus | ""; label: string }[] = [
   { value: "", label: "All" },
   { value: "draft", label: ARTICLE_STATUS_META.draft.label },
   { value: "review", label: ARTICLE_STATUS_META.review.label },
+  {value:"approved",label:ARTICLE_STATUS_META.approved.label},
   { value: "scheduled", label: ARTICLE_STATUS_META.scheduled.label },
   { value: "published", label: ARTICLE_STATUS_META.published.label },
   { value: "archived", label: ARTICLE_STATUS_META.archived.label },

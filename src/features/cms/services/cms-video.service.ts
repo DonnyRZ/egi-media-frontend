@@ -3,7 +3,7 @@ import { API_ENDPOINTS } from "@/shared/constants/api.constants";
 import { axiosClient } from "@/shared/lib/axios-client";
 import type { ApiSuccessResponse, PaginatedMeta } from "@/shared/types/api.types";
 
-export type CmsVideoStatus = "review" | "published";
+export type CmsVideoStatus = "draft" | "review" | "approved" | "published";
 
 export interface CmsVideoMetadata {
   format?: "horizontal" | "short";
@@ -15,6 +15,7 @@ export interface CmsVideoMetadata {
   episodeNumber?: number | null;
 }
 export interface CmsVideo extends CmsVideoMetadata {
+  editorialVersion?:number;approvedVersion?:number|null;reviewNote?:string|null;
   id: string;
   title: string;
   description: string | null;
@@ -26,6 +27,7 @@ export interface CmsVideo extends CmsVideoMetadata {
 }
 
 interface CmsVideoDto {
+  editorial_version?:number;approved_version?:number|null;review_note?:string|null;
   format?: "horizontal" | "short";
   poster_landscape?: string | null;
   poster_portrait?: string | null;
@@ -59,16 +61,19 @@ function mapVideo(dto: CmsVideoDto): CmsVideo {
     url: dto.url,
     isActive,
     authorId: dto.author_id ?? null,
-    status: dto.status === "review" || !isActive ? "review" : "published",
+    status:dto.status??(isActive?'published':'draft'),
+    editorialVersion:dto.editorial_version??1,approvedVersion:dto.approved_version??null,reviewNote:dto.review_note??null,
     createdAt: dto.created_at ?? null,
   };
 }
 
 export function getVideoStatusMeta(video: CmsVideo): {
-  tone: "info" | "success" | "muted";
+  tone: "info" | "success" | "muted" | "neutral";
   label: string;
 } {
-  if (video.status === "review") return { tone: "info", label: "In Review" };
+  if(video.status==='draft')return {tone:'neutral',label:'Draf'};
+  if(video.status==='approved')return {tone:'success',label:'Disetujui'};
+  if (video.status === "review") return { tone: "info", label: "Menunggu Persetujuan" };
   if (video.isActive) return { tone: "success", label: "Active" };
   return { tone: "muted", label: "Inactive" };
 }
@@ -126,6 +131,7 @@ export async function fetchCmsVideos(
 }
 
 export interface CmsVideoWritePayload extends CmsVideoMetadata {
+  status?:CmsVideoStatus;expectedVersion?:number;
   title: string;
   description?: string;
   url: string;
@@ -147,7 +153,7 @@ export async function createCmsVideo(
       title: payload.title,
       description: payload.description || null,
       url: payload.url,
-      is_active: payload.isActive,
+      is_active: payload.isActive,status:payload.status,expected_version:payload.expectedVersion,
     },
   );
   return mapVideo(response.data.data);
@@ -164,7 +170,7 @@ export async function updateCmsVideo(
       title: payload.title,
       description: payload.description || null,
       url: payload.url,
-      is_active: payload.isActive,
+      is_active: payload.isActive,status:payload.status,expected_version:payload.expectedVersion,
     },
   );
   return mapVideo(response.data.data);

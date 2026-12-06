@@ -19,6 +19,8 @@ interface AddAuthorModalProps {
 }
 
 const ROLE_OPTIONS = [
+  { value: "author", label: "Penulis" },
+  { value: "editor_in_chief", label: "Pemimpin Redaksi" },
   { value: "superadmin", label: "Super Admin" },
 ];
 
@@ -26,7 +28,7 @@ const EMPTY: AddAuthorValues = {
   fullName: "",
   email: "",
   password: "",
-  role: "superadmin",
+  role: "author",
 };
 
 export function AddAuthorModal({

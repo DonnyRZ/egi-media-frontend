@@ -40,7 +40,7 @@ export function SubscriptionsView() {
   const maxCount = Math.max(...items.map((item) => item.subscriberCount), 1);
 
   return (
-    <RouteGuard requireSuperadmin>
+    <RouteGuard>
       <div className={`cms-subscriptions ${selected ? "has-side-panel" : ""}`}>
         <PageHeader
           title="Pelanggan Topik"

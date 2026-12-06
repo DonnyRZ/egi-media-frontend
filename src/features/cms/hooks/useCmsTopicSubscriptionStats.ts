@@ -16,11 +16,11 @@ export function useCmsTopicSubscriptionStats() {
   });
 }
 
-export function useCmsTopicSubscribers(topicId: string | null) {
+export function useCmsTopicSubscribers(topicId: string | null, permitted = true) {
   return useQuery({
     queryKey: CMS_QUERY_KEYS.topicSubscriptions.subscribers(topicId ?? ""),
     queryFn: () => fetchTopicSubscribers(topicId!),
-    enabled: Boolean(topicId),
+    enabled: Boolean(topicId) && permitted,
     staleTime: 30_000,
   });
 }

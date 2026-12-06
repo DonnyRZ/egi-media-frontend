@@ -12,22 +12,22 @@ import { usePermissions } from "@/features/cms/hooks/usePermissions";
 import { useAuthStore } from "@/features/auth/stores/auth.store";
 
 export function useDashboardStats() {
-  const { isSuperadmin } = usePermissions();
+  const { isElevated } = usePermissions();
   const userId = useAuthStore(state => state.user?.id ?? null);
   return useQuery({
-    queryKey: [...CMS_QUERY_KEYS.dashboard.all, "stats", { scope: isSuperadmin ? "all" : userId }],
-    queryFn: () => fetchDashboardStats(isSuperadmin),
+    queryKey: [...CMS_QUERY_KEYS.dashboard.all, "stats", { scope: isElevated ? "all" : userId }],
+    queryFn: () => fetchDashboardStats(isElevated),
     enabled: Boolean(userId),
     staleTime: 30_000,
   });
 }
 
 function useRecentByStatus(status: "draft" | "published") {
-  const { isSuperadmin } = usePermissions();
+  const { isElevated } = usePermissions();
   return useQuery({
-    queryKey: [...CMS_QUERY_KEYS.dashboard.all, status, { scope: isSuperadmin ? "all" : "mine" }],
+    queryKey: [...CMS_QUERY_KEYS.dashboard.all, status, { scope: isElevated ? "all" : "mine" }],
     queryFn: () =>
-      isSuperadmin
+      isElevated
         ? fetchManageArticles({ page: 1, limit: 5, status })
         : fetchMyArticles({ page: 1, limit: 5, status }),
     staleTime: 30_000,

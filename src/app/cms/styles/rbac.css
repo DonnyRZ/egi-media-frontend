@@ -1,0 +1,16 @@
+.cms-access-denied{display:flex;align-items:center;justify-content:center;min-height:calc(100vh - 150px);padding:28px 12px}
+.cms-access-card{width:100%;max-width:940px;padding:36px 40px;background:#fff;border:1px solid #d5dfec;border-radius:12px;text-align:center;color:#17263d}
+.cms-access-illustration{display:block;width:260px;height:205px;object-fit:contain;margin:0 auto 10px}
+.cms-access-eyebrow{color:#2452b8;font-size:13px;font-weight:750;letter-spacing:.08em;margin:8px 0 12px}
+.cms-access-card h1{font-size:clamp(23px,2vw,32px);line-height:1.35;font-weight:750;margin:0;outline:none}
+.cms-access-description{font-size:16px;color:#53627a;margin:14px 0 26px}
+.cms-access-details{display:grid;gap:14px;max-width:620px;margin:0 auto 28px;padding:20px 24px;background:#f4f7fd;border:1px solid #d7e2f5;border-radius:9px;text-align:left}
+.cms-access-details>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cms-access-details dt{color:#52617a}.cms-access-details dd{margin:0;font-weight:650}.cms-access-details .cms-raster-icon{width:20px;height:20px}
+.cms-access-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}.cms-access-actions button{min-width:180px}
+.cms-access-help{color:#63718a;font-size:14px;margin:26px 0 4px}.cms-nav-link .cms-nav-lock{margin-left:auto;opacity:.7;display:flex;align-items:center}.cms-nav-lock>span{width:16px!important;height:16px!important}
+.cms-review-panel{border:1px solid #d6e1f2;border-radius:10px;background:#f5f8fe;padding:18px;margin-bottom:20px;color:#17263d}
+.cms-review-panel h2{font-size:17px;margin:0 0 8px}.cms-review-panel p{margin:6px 0 14px;color:#53627a}.cms-review-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.cms-review-panel textarea{width:100%;min-height:78px;background:#fff;color:#17263d;border:1px solid #c4d0e3;border-radius:7px;padding:10px}
+@media(max-width:640px){.cms-access-denied{padding:12px 0;min-height:0}.cms-access-card{padding:24px 18px}.cms-access-details{padding:16px}.cms-access-illustration{width:210px;height:165px}.cms-access-actions{flex-direction:column}.cms-access-details>div{align-items:flex-start}}
+
+.cms-user-name{display:flex;flex-direction:column;text-align:left;line-height:1.4}.cms-user-name small{font-size:11px;color:#53627a}

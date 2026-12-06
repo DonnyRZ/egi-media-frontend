@@ -66,7 +66,7 @@ export interface AddAuthorPayload {
   email: string;
   password: string;
   fullName: string;
-  role: "author" | "superadmin";
+  role: "author" | "editor_in_chief" | "superadmin";
 }
 
 export async function addAuthor(payload: AddAuthorPayload): Promise<void> {

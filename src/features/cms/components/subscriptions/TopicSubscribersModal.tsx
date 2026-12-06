@@ -10,6 +10,8 @@ import {
 } from "@/features/cms/components/ui/StateViews";
 import { useCmsTopicSubscribers } from "@/features/cms/hooks/useCmsTopicSubscriptionStats";
 import { formatAbsoluteDateTime } from "@/shared/utils/format";
+import { usePermissions } from "@/features/cms/hooks/usePermissions";
+import { AccessDenied } from "@/features/cms/components/auth/AccessDenied";
 
 interface TopicSubscribersModalProps {
   topicId: string | null;
@@ -22,7 +24,8 @@ export function TopicSubscribersModal({
   topicName,
   onClose,
 }: TopicSubscribersModalProps) {
-  const { data, isLoading, isError, refetch } = useCmsTopicSubscribers(topicId);
+  const { role, isSuperadmin } = usePermissions();
+  const { data, isLoading, isError, refetch } = useCmsTopicSubscribers(topicId, isSuperadmin);
   const items = data?.items ?? [];
 
   return (
@@ -36,6 +39,7 @@ export function TopicSubscribersModal({
         </Button>
       }
     >
+      {!isSuperadmin ? <AccessDenied role={role} page="Identitas pelanggan topik" required="Super Admin" /> : <>
       {isLoading ? <LoadingState /> : null}
       {isError ? <ErrorState action={<Button variant="secondary" onClick={() => void refetch()}>Coba lagi</Button>} /> : null}
       {!isLoading && !isError && items.length === 0 ? (
@@ -75,6 +79,7 @@ export function TopicSubscribersModal({
           </table>
         </div>
       ) : null}
+      </>}
     </SidePanel>
   );
 }

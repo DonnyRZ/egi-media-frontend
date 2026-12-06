@@ -117,7 +117,7 @@ export function UsersView() {
         title="Pengguna"
         description={
           canManageUsers
-            ? "Kelola akun yang dapat mengakses CMS. Akun baru memakai peran Superadmin."
+            ? "Kelola akun CMS dan tentukan perannya: Penulis, Pemimpin Redaksi, Super Admin."
             : "Tim redaksi EGI Media."
         }
         actions={

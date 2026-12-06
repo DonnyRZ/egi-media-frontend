@@ -62,6 +62,7 @@ export function VideosView() {
         payload: {
           ...values,
           isActive: canManageVideos ? values.isActive : false,
+          status:canManageVideos?(values.isActive?'published':'draft'):'draft',expectedVersion:editing?.editorialVersion,
         },
       });
       setPublishedId(result.status === "published" ? result.id : null);
@@ -70,7 +71,7 @@ export function VideosView() {
           ? "Video updated"
           : canManageVideos
             ? "Video added"
-            : "Video submitted for review",
+            : "Draf video tersimpan",
       );
       setFormOpen(false);
       setEditing(null);
@@ -215,7 +216,7 @@ export function VideosView() {
         initialFormat={format || undefined}
         open={formOpen}
         saving={save.isPending}
-        video={editing}
+        video={videos.find(video=>video.id===editing?.id)??editing}
         canActivate={canManageVideos}
         onClose={() => {
           setFormOpen(false);

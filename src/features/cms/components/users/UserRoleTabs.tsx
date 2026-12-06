@@ -5,6 +5,7 @@ import { cn } from "@/shared/lib/cn";
 export type UserRoleFilter =
   | ""
   | "superadmin"
+  | "editor_in_chief"
   | "author"
   | "member"
   | "visitor";
@@ -16,8 +17,9 @@ interface UserRoleTabsProps {
 
 const TABS: { value: UserRoleFilter; label: string }[] = [
   { value: "", label: "All" },
-  { value: "superadmin", label: "Superadmin" },
-  { value: "author", label: "Author" },
+  { value: "superadmin", label: "Super Admin" },
+  {value:"editor_in_chief",label:"Pemimpin Redaksi"},
+  { value: "author", label: "Penulis" },
   { value: "member", label: "Member" },
   { value: "visitor", label: "Visitor" },
 ];

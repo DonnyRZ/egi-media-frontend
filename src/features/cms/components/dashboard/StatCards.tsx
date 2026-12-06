@@ -22,11 +22,11 @@ const STATS: {
   { key: "activeAds", label: "Iklan aktif", icon: "media", tone: "amber" },
 ];
 export function StatCards() {
-  const { isSuperadmin } = usePermissions();
+  const { canManageAds } = usePermissions();
   const { data, isLoading, isError, refetch } = useDashboardStats();
   return (
     <div className="cms-dashboard-stats">
-      {STATS.filter(stat => stat.key !== "activeAds" || isSuperadmin).map((stat) => {
+      {STATS.filter(stat => stat.key !== "activeAds" || canManageAds).map((stat) => {
         const Icon = Icons[stat.icon];
         return (
           <Card key={stat.key} className="cms-stat-card">

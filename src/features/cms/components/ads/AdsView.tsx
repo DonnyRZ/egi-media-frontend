@@ -26,7 +26,7 @@ export function AdsView() {
     try { await update.mutateAsync({ id: editing.id, payload: values }); toast.success("Iklan berhasil diperbarui"); setEditing(null); }
     catch (error) { toast.error(error instanceof Error ? error.message : "Iklan belum dapat disimpan"); }
   }
-  return <RouteGuard requireSuperadmin><div className={editing ? "cms-advertising has-side-panel" : "cms-advertising"}>
+  return <RouteGuard><div className={editing ? "cms-advertising has-side-panel" : "cms-advertising"}>
     <PageHeader title="Iklan" description="Kelola materi dan status iklan pada posisi halaman yang tersedia." />
     <label className="mb-6 flex max-w-lg flex-col gap-2 text-sm font-semibold">Halaman iklan
       <select className="cms-field min-h-11 rounded-lg border border-neutral-300 bg-white px-3" value={pageScope} onChange={event => { setEditing(null); setPageScope(event.target.value); }}>

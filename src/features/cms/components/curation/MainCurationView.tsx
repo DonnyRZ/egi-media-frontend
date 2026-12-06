@@ -38,4 +38,4 @@ function Workspace({ page, change }: { page: string; change: (page: string) => v
     </Modal>
   </div>;
 }
-export function MainCurationView() { const [page, setPage] = useState("home"); return <RouteGuard requireSuperadmin><Workspace key={page} page={page} change={setPage} /></RouteGuard>; }
+export function MainCurationView() { const [page, setPage] = useState("home"); return <RouteGuard><Workspace key={page} page={page} change={setPage} /></RouteGuard>; }

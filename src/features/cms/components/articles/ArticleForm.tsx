@@ -6,6 +6,7 @@ import { useForm, type FieldErrors } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import { Card, CardBody } from "@/features/cms/components/ui/Card";
+import {ContentReviewPanel} from '@/features/cms/components/editorial/ContentReviewPanel';
 import { ArticleActionBar } from "@/features/cms/components/articles/ArticleActionBar";
 import { ArticleReviewDialog } from "@/features/cms/components/articles/ArticleReviewDialog";
 import { ArticleLocaleFields } from "@/features/cms/components/articles/ArticleLocaleFields";
@@ -30,10 +31,9 @@ import {
 import { usePermissions } from "@/features/cms/hooks/usePermissions";
 import { useToast } from "@/features/cms/stores/cms-toast.store";
 import { ApiError } from "@/shared/lib/errors";
-import {placementValue} from './ArticleMediaFields';
+import {buildArticlePayload} from '@/features/cms/utils/article-form-payload';
 import type {
   ArticleStatus,
-  ArticleTranslation,
   ArticleWritePayload,
 } from "@/features/cms/types/cms.types";
 
@@ -41,6 +41,7 @@ interface ArticleFormProps {
   mode: "new" | "edit";
   articleId?: string;
   status: ArticleStatus;
+  editorialVersion?:number;approvedVersion?:number|null;reviewNote?:string|null;
   defaultValues: ArticleFormValues;
 }
 
@@ -57,12 +58,12 @@ const FIELD_LABELS: Record<keyof ArticleFormValues, string> = {
 export function ArticleForm({
   mode,
   articleId,
-  status,
+  status,editorialVersion=1,approvedVersion,reviewNote,
   defaultValues,
 }: ArticleFormProps) {
   const router = useRouter();
   const toast = useToast();
-  const { canPublish } = usePermissions();
+  const {canPublish:canPublishDirect,isAuthor}=usePermissions();
   const [reviewDialog, setReviewDialog] = useState<"preview" | "publish" | null>(null);
   const { create, update, changeStatus, updatePlacements } = useArticleMutations();
   const [scheduleOpen, setScheduleOpen] = useState(false);
@@ -82,63 +83,29 @@ export function ArticleForm({
     watch,
     setError,
     setValue,
-    getValues,
-    formState: { errors, isSubmitting },
+    getValues,reset,
+    formState: { errors, isSubmitting,isDirty },
   } = useForm<ArticleFormValues>({
     resolver: zodResolver(articleFormSchema),
     defaultValues,
   });
 
+  const canPublish=canPublishDirect||(status==='approved'&&approvedVersion===editorialVersion&&!isDirty);
   const saving = isSubmitting || create.isPending || update.isPending ||
     changeStatus.isPending || updatePlacements.isPending;
   const title = watch("title");
-
-  function buildTranslations(
-    values: ArticleFormValues,
-  ): ArticleWritePayload["translations"] {
-    const translations: Partial<Record<"en" | "uz", ArticleTranslation>> = {};
-    // Only send a locale when both title and content are present (backend rule).
-    if (values.titleEn?.trim() && values.contentEn?.trim()) {
-      translations.en = {
-        title: values.titleEn.trim(),
-        summary: values.summaryEn?.trim() ?? "",
-        content: values.contentEn,
-      };
-    }
-    if (values.titleUz?.trim() && values.contentUz?.trim()) {
-      translations.uz = {
-        title: values.titleUz.trim(),
-        summary: values.summaryUz?.trim() ?? "",
-        content: values.contentUz,
-      };
-    }
-    return Object.keys(translations).length > 0 ? translations : undefined;
-  }
-
-  function buildPayload(values: ArticleFormValues): ArticleWritePayload {
-    return {
-      ...(canPublish&&values.mediaSlot!==undefined&&values.mediaCategoryId===values.categoryId?{mediaPlacement:placementValue(values.mediaSlot),mediaVersion:values.mediaVersion}:{}),
-      headlinePosition:values.placements.includes('headline')?values.headlinePosition:null,
-      title: values.title,
-      content: values.content,
-      summary: values.summary || null,
-      featuredImage: values.featuredImage || null,
-      featuredImageAlt:values.featuredImageAlt,featuredImageCaption:values.featuredImageCaption,featuredImageCredit:values.featuredImageCredit,
-      categoryId: values.categoryId || null,
-      topicId: values.topicId || null,
-      tagIds: values.tagIds,
-      placements: values.placements,
-      translations: buildTranslations(values),
-    };
-  }
 
   async function persist(
     values: ArticleFormValues,
     nextStatus?: ArticleStatus,
     publishedAt?: string,
   ): Promise<string> {
-    if(canPublish && values.categoryId && (values.mediaCategoryId!==values.categoryId || values.mediaVersion===undefined))throw new Error('Tunggu pengaturan media selesai dimuat, lalu coba simpan lagi.');
-    const payload = buildPayload(values);
+    if(canPublishDirect && values.categoryId && (values.mediaCategoryId!==values.categoryId || values.mediaVersion===undefined))throw new Error('Tunggu pengaturan media selesai dimuat, lalu coba simpan lagi.');
+    if(mode==='edit'&&isAuthor&&(nextStatus==='published'||nextStatus==='scheduled')){
+      if(isDirty||status!=='approved'||approvedVersion!==editorialVersion)throw new Error('Simpan perubahan dan ajukan persetujuan ulang sebelum menerbitkan.');
+      await changeStatus.mutateAsync({id:articleId!,status:nextStatus,publishedAt,expectedVersion:editorialVersion});return articleId!;
+    }
+    const payload={...buildArticlePayload(values,canPublishDirect),...(mode==='edit'?{expectedVersion:editorialVersion}:{})};
     let id: string;
     if (mode === "new") {
       id = await create.mutateAsync({
@@ -193,7 +160,8 @@ export function ArticleForm({
     return handleSubmit(async (values) => {
       try {
         const id = await persist(values, nextStatus, publishedAt);
-        if(canPublish && values.categoryId){const {fetchMediaProfile}=await import('@/features/media/services/media.service');await fetchMediaProfile(values.categoryId,true).then(current=>setValue('mediaVersion',current.version)).catch(()=>undefined);}
+        if(canPublishDirect && values.categoryId){const {fetchMediaProfile}=await import('@/features/media/services/media.service');await fetchMediaProfile(values.categoryId,true).then(current=>setValue('mediaVersion',current.version)).catch(()=>undefined);}
+        reset(values);
         setSaveFeedback({ tone: "success", message });
         toast.success(message);
         router.push(toList ? "/cms/articles" : `/cms/articles/${id}`);
@@ -223,10 +191,12 @@ export function ArticleForm({
       </div>
 
       <div className="space-y-6">
+        {articleId&&<ContentReviewPanel kind="article" id={articleId} status={status} version={editorialVersion} approvedVersion={approvedVersion} reviewNote={reviewNote} disabled={isDirty}/>}
         <ArticleActionBar
           mode={mode}
           status={status}
           canPublish={canPublish}
+          canArchive={canPublishDirect}
           saving={saving}
           feedback={saveFeedback}
           onSave={() => run(undefined, mode === "edit" ? "Article updated" : "Draft saved", false)}

@@ -166,7 +166,7 @@ export function ColumnEditorView({ columnId }: ColumnEditorViewProps) {
   }
 
   return (
-    <RouteGuard requireSuperadmin>
+    <RouteGuard>
       <PageHeader
         title="Review column"
         description="Read, edit, then approve or reject this submission."

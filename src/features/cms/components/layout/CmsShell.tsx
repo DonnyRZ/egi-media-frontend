@@ -1,5 +1,5 @@
 "use client";
-
+import {CmsPageGuard} from '@/features/cms/components/auth/CmsPageGuard';
 import type { ReactNode } from "react";
 
 import { RouteGuard } from "@/features/cms/components/auth/RouteGuard";
@@ -13,7 +13,7 @@ export function CmsShell({ children }: { children: ReactNode }) {
         <Sidebar />
         <div className="cms-main-column">
           <Topbar />
-          <main className="cms-main">{children}</main>
+          <main className="cms-main"><CmsPageGuard>{children}</CmsPageGuard></main>
         </div>
       </div>
     </RouteGuard>

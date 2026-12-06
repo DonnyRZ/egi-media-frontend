@@ -14,7 +14,8 @@ import type { CmsUser } from "@/features/cms/types/cms.types";
 
 const ROLE_OPTIONS = [
   { value: "superadmin", label: "Super Admin" },
-  { value: "author", label: "Author" },
+  { value: "author", label: "Penulis" },
+  {value:"editor_in_chief",label:"Pemimpin Redaksi"},
   { value: "member", label: "Member" },
   { value: "visitor", label: "Visitor" },
 ];

@@ -9,14 +9,16 @@ export const CMS_BASE_PATH = "/cms";
 export const CMS_ROLES = {
   superadmin: "superadmin",
   author: "author",
+  editor_in_chief:"editor_in_chief",
 } as const;
 
 /** Roles allowed to sign in to the Editorial CMS. */
-export const CMS_ALLOWED_ROLES: CmsRole[] = ["superadmin", "author"];
+export const CMS_ALLOWED_ROLES: CmsRole[] = ["superadmin", "editor_in_chief", "author"];
 
 export const ARTICLE_STATUSES: ArticleStatus[] = [
   "draft",
   "review",
+  "approved",
   "scheduled",
   "published",
   "archived",
@@ -50,8 +52,9 @@ export const ALLOWED_STATUS_TRANSITIONS: Record<ArticleStatus, ArticleStatus[]> 
   {
     draft: ["review", "scheduled", "published"],
     review: ["published", "draft"],
+    approved:["published","scheduled","draft","review"],
     scheduled: ["published", "draft"],
-    published: ["archived"],
+    published: ["archived","draft"],
     archived: ["draft", "published"],
   };
 
@@ -60,7 +63,8 @@ export const ARTICLE_STATUS_META: Record<
   { label: string; tone: "neutral" | "info" | "warning" | "success" | "muted" }
 > = {
   draft: { label: "Draf", tone: "neutral" },
-  review: { label: "Dalam tinjauan", tone: "info" },
+  review: { label: "Menunggu Persetujuan", tone: "info" },
+  approved:{label:"Disetujui",tone:"success"},
   scheduled: { label: "Terjadwal", tone: "warning" },
   published: { label: "Terbit", tone: "success" },
   archived: { label: "Diarsipkan", tone: "muted" },
@@ -75,7 +79,8 @@ export const STATUS_ACTION_META: Record<
   { label: string; icon: "undo" | "send" | "clock" | "check" | "archive" }
 > = {
   draft: { label: "Move to Draft", icon: "undo" },
-  review: { label: "Submit for Review", icon: "send" },
+  review: { label: "Ajukan persetujuan", icon: "send" },
+  approved:{label:"Disetujui",icon:"check"},
   scheduled: { label: "Schedule", icon: "clock" },
   published: { label: "Publish", icon: "check" },
   archived: { label: "Archive", icon: "archive" },

@@ -1,7 +1,8 @@
 "use client";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { useAuthStore } from "@/features/auth/stores/auth.store";
 
 import {
   QUERY_GC_TIME,
@@ -26,6 +27,12 @@ export function QueryProvider({ children }: QueryProviderProps) {
         },
       }),
   );
+
+  useEffect(() => useAuthStore.subscribe((current, previous) => {
+    if (current.user?.id === previous.user?.id && current.user?.role === previous.user?.role) return;
+    void queryClient.cancelQueries();
+    queryClient.clear();
+  }), [queryClient]);
 
   return (
     <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>

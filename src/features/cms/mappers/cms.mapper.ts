@@ -58,6 +58,7 @@ interface ArticleTranslationDto {
 }
 
 export interface CmsArticleDetailDto {
+  editorial_version?:number;approved_version?:number|null;approved_by?:string|null;approved_at?:string|null;review_note?:string|null;
   id: string;
   title: string;
   summary: string | null;
@@ -162,6 +163,7 @@ function mapTranslation(
 
 export function mapCmsArticleDetail(dto: CmsArticleDetailDto): CmsArticleDetail {
   return {
+    editorialVersion:dto.editorial_version??1,approvedVersion:dto.approved_version??null,approvedBy:dto.approved_by??null,approvedAt:dto.approved_at??null,reviewNote:dto.review_note??null,
     id: dto.id,
     title: dto.title,
     summary: dto.summary,

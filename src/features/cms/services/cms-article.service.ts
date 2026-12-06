@@ -99,6 +99,7 @@ export async function fetchCmsArticleById(
 
 function toArticleDto(payload: Partial<ArticleWritePayload>) {
   const dto: Record<string, unknown> = {};
+  if(payload.expectedVersion!==undefined)dto.expected_version=payload.expectedVersion;
   if(payload.mediaPlacement!==undefined){dto.media_placement=payload.mediaPlacement;dto.media_version=payload.mediaVersion;}
   if(payload.headlinePosition!==undefined)dto.headline_position=payload.headlinePosition;
   if (payload.title !== undefined) dto.title = payload.title;
@@ -146,8 +147,10 @@ export async function changeArticleStatus(
   id: string,
   status: ArticleStatus,
   publishedAt?: string | null,
+  expectedVersion?:number,
 ): Promise<void> {
   await axiosClient.patch(API_ENDPOINTS.articleStatus(id), {
+    expected_version:expectedVersion,
     status,
     published_at: publishedAt ?? undefined,
   });

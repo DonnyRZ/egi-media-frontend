@@ -10,7 +10,6 @@ import {
 } from "@/features/cms/components/videos/MediaCatalogPanels";
 export function MediaCatalogView() {
   const model = useMediaCatalog();
-  if (!model.isSuperadmin) return <p>Superadmin access required.</p>;
   const { state, actions } = model;
   return (
     <>

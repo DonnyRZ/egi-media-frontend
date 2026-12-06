@@ -65,12 +65,12 @@ export function useArticleMutations() {
     mutationFn: ({
       id,
       status,
-      publishedAt,
+      publishedAt,expectedVersion,
     }: {
       id: string;
       status: ArticleStatus;
-      publishedAt?: string | null;
-    }) => changeArticleStatus(id, status, publishedAt),
+      publishedAt?: string | null;expectedVersion?:number;
+    }) => changeArticleStatus(id, status, publishedAt,expectedVersion),
     onSuccess: invalidate,
   });
 

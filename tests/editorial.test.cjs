@@ -29,6 +29,7 @@ test('radar health renders a truthful fallback when the source omits channel des
 test('user table labels actions and prevents deleting the active account without blocking other users',()=>{
  const React=require('react'),{renderToStaticMarkup}=require('react-dom/server');
  const {UserTable}=load('src/features/cms/components/users/UserTable.tsx',{
+  '@/features/cms/constants/rbac':load('src/features/cms/constants/rbac.ts'),
   'react/jsx-runtime':require('react/jsx-runtime'),
   '@/features/cms/components/ui/Badge':{Badge:({children})=>React.createElement('span',null,children)},
   '@/features/cms/components/ui/Button':{Button:({children,size,variant,...props})=>React.createElement('button',props,children)},

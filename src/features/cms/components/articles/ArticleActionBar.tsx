@@ -12,6 +12,7 @@ interface ArticleActionBarProps {
   mode: "new" | "edit";
   status: ArticleStatus;
   canPublish: boolean;
+  canArchive: boolean;
   saving: boolean;
   feedback?: { tone: "success" | "error"; message: string } | null;
   onSave: () => void;
@@ -26,6 +27,7 @@ export function ArticleActionBar({
   mode,
   status,
   canPublish,
+  canArchive,
   saving,
   feedback,
   onSave,
@@ -75,13 +77,13 @@ export function ArticleActionBar({
 
         {!canPublish && show("review") ? (
           <Button type="button" className="w-full" variant="secondary" onClick={onSubmitReview} disabled={saving}>
-            Submit for review
+            Ajukan persetujuan
           </Button>
         ) : null}
 
-        {show("scheduled") ? (
+        {canPublish&&show("scheduled") ? (
           <Button type="button" className="w-full" variant="secondary" onClick={onSchedule} disabled={saving}>
-            Schedule
+            Jadwalkan
           </Button>
         ) : null}
 
@@ -91,7 +93,7 @@ export function ArticleActionBar({
           </Button>
         ) : null}
 
-        {show("archived") ? (
+        {canArchive&&show("archived") ? (
           <Button type="button" className="w-full" variant="ghost" onClick={onArchive} disabled={saving}>
             Archive
           </Button>

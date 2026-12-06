@@ -1,5 +1,8 @@
 "use client";
 
+import {AccessDenied} from '@/features/cms/components/auth/AccessDenied';
+import {useAuthStore} from '@/features/auth/stores/auth.store';
+import {ApiError} from '@/shared/lib/errors';
 import { PageHeader } from "@/features/cms/components/layout/PageHeader";
 import { ArticleForm } from "@/features/cms/components/articles/ArticleForm";
 import { ErrorState, LoadingState } from "@/features/cms/components/ui/StateViews";
@@ -26,10 +29,12 @@ const EMPTY_VALUES: ArticleFormValues = {
 };
 
 export function ArticleEditorView({ articleId }: { articleId?: string }) {
+  const role=useAuthStore(state=>state.user?.role);
   const isEdit = Boolean(articleId);
-  const { data, isLoading, isError } = useCmsArticle(articleId ?? null);
+  const { data, isLoading, isError,error } = useCmsArticle(articleId ?? null);
 
   if (isEdit && isLoading) return <LoadingState label="Loading article…" />;
+  if(isEdit&&error instanceof ApiError&&error.statusCode===403)return <AccessDenied role={role} page="Artikel milik pengguna lain" required="Pemimpin Redaksi atau Super Admin"/>;
   if (isEdit && (isError || !data)) {
     return <ErrorState title="Article not found" />;
   }
@@ -70,6 +75,7 @@ export function ArticleEditorView({ articleId }: { articleId?: string }) {
         mode={isEdit ? "edit" : "new"}
         articleId={articleId}
         status={data?.status ?? "draft"}
+        editorialVersion={data?.editorialVersion??1} approvedVersion={data?.approvedVersion} reviewNote={data?.reviewNote}
         defaultValues={defaultValues}
       />
     </>

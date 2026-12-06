@@ -107,13 +107,13 @@ function useCatalogActions(state: ReturnType<typeof useCatalogState>) {
   };
 }
 export function useMediaCatalog() {
-  const { isSuperadmin } = usePermissions();
+  const { isElevated } = usePermissions();
   const state = useCatalogState();
-  const queries = useCatalogQueries(state.kind, isSuperadmin);
+  const queries = useCatalogQueries(state.kind, isElevated);
   const actions = useCatalogActions(state);
   const setHero = state.setHero;
   useEffect(() => {
     setHero(queries.settings.data?.hero_video_id || "");
   }, [queries.settings.data, setHero]);
-  return { isSuperadmin, state, queries, actions };
+  return { isElevated, state, queries, actions };
 }

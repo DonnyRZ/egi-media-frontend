@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
+import {ContentReviewPanel} from '@/features/cms/components/editorial/ContentReviewPanel';
 import { VideoMetadataFields } from "@/features/cms/components/videos/VideoMetadataFields";
 import Link from "next/link";
 import { Button } from "@/features/cms/components/ui/Button";
@@ -52,7 +53,7 @@ export function VideoFormModal({
     reset,
     watch,
     setValue,
-    formState: { errors },
+    formState: { errors,isDirty },
   } = useForm<VideoFormValues>({
     resolver: zodResolver(videoFormSchema),
     defaultValues: EMPTY,
@@ -107,6 +108,7 @@ export function VideoFormModal({
             {...register("url", {onChange:(e)=>{if(!video&&String(e.target.value).includes("/shorts/"))setValue("format","short");}})}
           />
         </Field>
+        {video&&<ContentReviewPanel kind="video" id={video.id} status={video.status} version={video.editorialVersion??1} approvedVersion={video.approvedVersion} reviewNote={video.reviewNote} disabled={isDirty}/>}
         <Field label="Deskripsi" htmlFor="video-desc" error={errors.description?.message}>
           <Textarea id="video-desc" {...register("description")} />
         </Field>
@@ -116,8 +118,7 @@ export function VideoFormModal({
           <div className="flex items-center justify-between gap-3 text-sm"><span>Tampilkan di situs publik</span><Switch label="Tampilkan di situs publik" checked={isActive} disabled={saving} onCheckedChange={value => setValue("isActive",value,{shouldDirty:true})}/></div>
         ) : (
           <p className="text-sm text-neutral-500">
-            This video will be submitted for review. An editor must activate it
-            before it appears on the website.
+            Simpan draf, lalu ajukan persetujuan Pemimpin Redaksi sebelum video diterbitkan.
           </p>
         )}
       </div>

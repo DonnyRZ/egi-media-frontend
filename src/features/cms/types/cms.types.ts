@@ -1,9 +1,10 @@
-export type CmsRole = "superadmin" | "author";
+export type CmsRole = "superadmin" | "editor_in_chief" | "author";
 export type ArticleSortKey = "newest" | "oldest" | "title" | "views";
 
 export type ArticleStatus =
   | "draft"
   | "review"
+  | "approved"
   | "scheduled"
   | "published"
   | "archived";
@@ -86,6 +87,7 @@ export interface CmsArticleListResult {
 }
 
 export interface CmsArticleDetail {
+  editorialVersion?:number;approvedVersion?:number|null;approvedBy?:string|null;approvedAt?:string|null;reviewNote?:string|null;
   id: string;
   title: string;
   summary: string | null;
@@ -108,6 +110,7 @@ export interface CmsArticleDetail {
 }
 
 export interface ArticleWritePayload {
+  expectedVersion?:number;
   mediaPlacement?:{slot:'lead'|'supporting';position:number}|null;
   mediaVersion?:number;
   title: string;

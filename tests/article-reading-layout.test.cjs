@@ -3,7 +3,7 @@ const ts=require('typescript'),React=require('react'),{renderToStaticMarkup}=req
 
 function readingComponent(){
  const source=fs.readFileSync(path.join(__dirname,'../src/features/article/components/ArticleReading.tsx'),'utf8'),module={exports:{}};
- const marker=name=>()=>React.createElement('div',{'data-section':name},name);
+ const marker=name=>function SectionMarker(){return React.createElement('div',{'data-section':name},name)};
  const imports={
   'react/jsx-runtime':require('react/jsx-runtime'),
   './ArticleHeader':{ArticleHeader:marker('headline')},

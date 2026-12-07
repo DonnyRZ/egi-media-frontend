@@ -1,18 +1,18 @@
 import type { CSSProperties } from "react";
+import { getImageProps } from "next/image";
 
 import { cn } from "@/shared/lib/cn";
 import type { SharePlatform } from "@/shared/types/article.types";
-import {ArticleOutlineIcon} from './ArticleOutlineIcon';
 
 export type ArticleActionIconName = SharePlatform | "bookmark";
 
-const SPRITE_POSITION: Record<ArticleActionIconName, string> = {
-  bookmark: "0% 0%",
-  copy_link: "50% 0%",
-  whatsapp: "100% 0%",
-  facebook: "0% 100%",
-  twitter: "50% 100%",
-  telegram: "100% 100%",
+const ICON_ASSETS: Record<ArticleActionIconName, { file: string; scale: string }> = {
+  bookmark: { file: "bookmark", scale: "139%" },
+  copy_link: { file: "copy-link", scale: "133%" },
+  whatsapp: { file: "whatsapp", scale: "141%" },
+  facebook: { file: "facebook", scale: "136%" },
+  twitter: { file: "x", scale: "131%" },
+  telegram: { file: "telegram", scale: "131%" },
 };
 
 interface ArticleActionIconProps {
@@ -21,19 +21,27 @@ interface ArticleActionIconProps {
   outline?: boolean;
 }
 
-export function ArticleActionIcon({ name, className, outline = false }: ArticleActionIconProps) {
-  if (outline) return <ArticleOutlineIcon name={name} className={className}/>;
+export function ArticleActionIcon({ name, className }: ArticleActionIconProps) {
+  const asset = ICON_ASSETS[name];
+  const { props } = getImageProps({
+    src: `/images/article-actions/v2/${asset.file}.png`,
+    alt: "", width: 28, height: 28,
+  });
+  // ImageGen supplies the alpha silhouette; CSS keeps every action one ink color.
+  const maskImage = `url("${props.src}")`;
   const style: CSSProperties = {
-    backgroundImage: "url('/images/article-actions/icon-sprite.png')",
-    backgroundPosition: SPRITE_POSITION[name],
-    backgroundRepeat: "no-repeat",
-    backgroundSize: "300% 200%",
+    backgroundColor: "currentColor",
+    maskImage, WebkitMaskImage: maskImage,
+    maskSize: asset.scale, WebkitMaskSize: asset.scale,
+    maskPosition: "center", WebkitMaskPosition: "center",
+    maskRepeat: "no-repeat", WebkitMaskRepeat: "no-repeat",
   };
 
   return (
     <span
       aria-hidden="true"
-      className={cn("editorial-action-icon block h-6 w-6 shrink-0", className)}
+      data-article-action={name}
+      className={cn("editorial-action-icon block h-5 w-5 shrink-0", className)}
       style={style}
     />
   );

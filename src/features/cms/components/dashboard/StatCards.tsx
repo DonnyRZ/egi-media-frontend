@@ -26,16 +26,19 @@ export function StatCards() {
   const { data, isLoading, isError, refetch } = useDashboardStats();
   return (
     <div className="cms-dashboard-stats">
-      {STATS.filter(stat => stat.key !== "activeAds" || canManageAds).map((stat) => {
+      {STATS.map((stat) => {
         const Icon = Icons[stat.icon];
+        const scopeOnly = stat.key === "activeAds" && !canManageAds;
         return (
           <Card key={stat.key} className="cms-stat-card">
             <span className={`cms-stat-icon cms-stat-icon--${stat.tone}`}>
               <Icon className="h-7 w-7" />
             </span>
             <div>
-              <p className="cms-stat-label">{isAuthor ? (stat.key === "videos" ? "Video Anda" : `${stat.label} Anda`) : stat.label}</p>
-              {isLoading ? (
+              <p className="cms-stat-label">{scopeOnly ? "Iklan" : isAuthor ? (stat.key === "videos" ? "Video Anda" : `${stat.label} Anda`) : stat.label}</p>
+              {scopeOnly ? (
+                <p className="mt-2 max-w-44 text-xs leading-relaxed text-slate-600">Dikelola Super Admin dan Pemimpin Redaksi.</p>
+              ) : isLoading ? (
                 <div className="mt-2 h-9 w-20 animate-pulse rounded bg-slate-100" />
               ) : isError ? (
                 <button

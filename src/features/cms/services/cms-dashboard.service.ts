@@ -2,42 +2,20 @@ import { API_ENDPOINTS } from "@/shared/constants/api.constants";
 import { axiosClient } from "@/shared/lib/axios-client";
 import type { ApiSuccessResponse } from "@/shared/types/api.types";
 import type { DashboardStats } from "@/features/cms/types/cms.types";
-import { fetchCmsVideos } from "@/features/cms/services/cms-video.service";
 
-interface ArticleStatsDto {
-  total: number;
-  draft: number;
-  review: number;
-  scheduled: number;
-  published: number;
-  archived: number;
-}
+type DashboardStatsDto = Omit<DashboardStats, "activeAds"> & { activeAds?: number };
 
-/**
- * Dashboard status counts from `GET /api/v1/articles/stats`.
- * Superadmin → newsroom-wide; author → own articles only (enforced by backend).
- * Only superadmins request ad counters; author views omit that card.
- */
+/** A single, role-scoped database snapshot; writers never receive ad counts. */
 export async function fetchDashboardStats(includeAds = true): Promise<DashboardStats> {
-  const [response, videos, ads] = await Promise.all([
-    axiosClient.get<ApiSuccessResponse<ArticleStatsDto>>(API_ENDPOINTS.articlesStats),
-    includeAds
-      ? axiosClient.get<{meta?:{total:number}}>(API_ENDPOINTS.youtubeVideos,{params:{limit:1}})
-        .then(result => result.data.meta?.total ?? 0)
-      : fetchCmsVideos({page:1,limit:1}).then(result => result.total),
-    includeAds
-      ? axiosClient.get<{meta?:{total:number}}>(API_ENDPOINTS.ads,{params:{active:true,scope:"homepage",limit:1}})
-      : Promise.resolve({data:{meta:{total:0}}}),
-  ]);
+  const response = await axiosClient.get<ApiSuccessResponse<DashboardStatsDto>>(
+    API_ENDPOINTS.articlesStats,
+  );
   const data = response.data.data;
-  return {
-    videos,
-    activeAds: ads.data.meta?.total ?? 0,
-    total: data.total ?? 0,
-    draft: data.draft ?? 0,
-    review: data.review ?? 0,
-    scheduled: data.scheduled ?? 0,
-    published: data.published ?? 0,
-    archived: data.archived ?? 0,
-  };
+  const keys = ["total", "draft", "review", "scheduled", "published", "archived", "videos"] as const;
+  const counts: (number | undefined)[] = keys.map(key => data?.[key]);
+  if (includeAds) counts.push(data?.activeAds);
+  if (counts.some(count => !Number.isSafeInteger(count) || (count ?? -1) < 0)) {
+    throw new Error("Statistik dashboard belum dapat dimuat. Silakan coba lagi.");
+  }
+  return { ...data, activeAds: includeAds ? data.activeAds! : 0 };
 }

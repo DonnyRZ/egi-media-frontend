@@ -28,6 +28,7 @@ export function useAdMutations() {
   const invalidate = async () => {
     await Promise.all([
       queryClient.invalidateQueries({ queryKey: CMS_QUERY_KEYS.ads.all }),
+      queryClient.invalidateQueries({ queryKey: CMS_QUERY_KEYS.dashboard.all }),
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.ads.all }),
     ]);
   };

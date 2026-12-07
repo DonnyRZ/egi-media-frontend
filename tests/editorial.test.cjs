@@ -56,19 +56,19 @@ test('author dashboard loads permitted metrics without calling private ad admini
   '@/features/cms/services/cms-video.service':{fetchCmsVideos:async()=>({total:9})},
   '@/shared/constants/api.constants':{API_ENDPOINTS},
   '@/features/cms/mappers/cms.mapper':{mapCmsArticleListItem:value=>value},
-  '@/shared/lib/axios-client':{axiosClient:{get:async(url)=>{calls.push(url);if(url===API_ENDPOINTS.ads)throw Error('Private ad access must not be requested');return url===API_ENDPOINTS.articlesStats?{data:{data:{total:3,draft:1,published:2}}}:{data:{meta:{total:9}}};}}},
+  '@/shared/lib/axios-client':{axiosClient:{get:async(url)=>{calls.push(url);if(url===API_ENDPOINTS.ads)throw Error('Private ad access must not be requested');return url===API_ENDPOINTS.articlesStats?{data:{data:{total:3,draft:1,published:2,review:0,scheduled:0,archived:0,videos:9,activeAds:25}}}:{data:{meta:{total:9}}};}}},
  });
  const stats=await service.fetchDashboardStats(false);assert.equal(stats.draft,1);assert.equal(stats.published,2);assert.equal(stats.videos,9);assert.equal(calls.includes(API_ENDPOINTS.ads),false);
 });
-test('superadmin dashboard still requests active homepage ad metrics and propagates real metric failures',async()=>{
+test('superadmin dashboard uses the scoped aggregate and propagates real metric failures',async()=>{
  const {API_ENDPOINTS}=load('src/shared/constants/api.constants.ts'),calls=[];let failed=false;
  const service=load('src/features/cms/services/cms-dashboard.service.ts',{
   '@/features/cms/services/cms-video.service':{fetchCmsVideos:async()=>({total:9})},
   '@/shared/constants/api.constants':{API_ENDPOINTS},
   '@/features/cms/mappers/cms.mapper':{mapCmsArticleListItem:value=>value},
-  '@/shared/lib/axios-client':{axiosClient:{get:async(url,options)=>{calls.push({url,options});if(failed&&url===API_ENDPOINTS.articlesStats)throw Error('Statistics unavailable');return url===API_ENDPOINTS.articlesStats?{data:{data:{total:3,draft:1,published:2}}}:{data:{meta:{total:url===API_ENDPOINTS.ads?4:9}}};}}},
+  '@/shared/lib/axios-client':{axiosClient:{get:async(url,options)=>{calls.push({url,options});if(failed&&url===API_ENDPOINTS.articlesStats)throw Error('Statistics unavailable');return url===API_ENDPOINTS.articlesStats?{data:{data:{total:3,draft:1,published:2,review:0,scheduled:0,archived:0,videos:9,activeAds:25}}}:{data:{meta:{total:url===API_ENDPOINTS.ads?4:9}}};}}},
  });
- const stats=await service.fetchDashboardStats();assert.equal(stats.activeAds,4);const ad=calls.find(call=>call.url===API_ENDPOINTS.ads);assert.equal(ad.options.params.scope,'homepage');assert.equal(ad.options.params.active,true);failed=true;await assert.rejects(()=>service.fetchDashboardStats(false),/Statistics unavailable/);
+ const stats=await service.fetchDashboardStats();assert.equal(stats.activeAds,25);assert.equal(calls.length,1);assert.equal(calls[0].url,API_ENDPOINTS.articlesStats);failed=true;await assert.rejects(()=>service.fetchDashboardStats(false),/Statistics unavailable/);
 });
 test('audit renders legacy curation publication consistently and offers its resource filter',()=>{
  const action=load('src/features/cms/utils/audit-action.ts'),resource=load('src/features/cms/utils/audit-resource.ts');

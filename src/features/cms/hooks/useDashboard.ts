@@ -15,10 +15,11 @@ export function useDashboardStats() {
   const { isElevated } = usePermissions();
   const userId = useAuthStore(state => state.user?.id ?? null);
   return useQuery({
-    queryKey: [...CMS_QUERY_KEYS.dashboard.all, "stats", { scope: isElevated ? "all" : userId }],
+    queryKey: [...CMS_QUERY_KEYS.dashboard.all, "stats", { userId, scope: isElevated ? "all" : "mine" }],
     queryFn: () => fetchDashboardStats(isElevated),
     enabled: Boolean(userId),
     staleTime: 30_000,
+    refetchInterval: 30_000,
   });
 }
 

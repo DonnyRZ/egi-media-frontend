@@ -46,6 +46,8 @@ export async function fetchUsers(
 export interface UpdateUserPayload {
   fullName?: string;
   role?: string;
+  email?: string;
+  password?: string;
 }
 
 export async function updateUser(
@@ -55,6 +57,8 @@ export async function updateUser(
   await axiosClient.patch(API_ENDPOINTS.userById(id), {
     full_name: payload.fullName,
     role: payload.role,
+    ...(payload.email!==undefined?{email:payload.email.trim().toLowerCase()}:{}),
+    ...(payload.password?{password:payload.password}:{}),
   });
 }
 

@@ -116,6 +116,8 @@ export type AddAuthorValues = z.infer<typeof addAuthorSchema>;
 
 export const editUserSchema = z.object({
   fullName: z.string().trim().min(1, "Full name is required").max(150),
+  email: z.string().trim().email("Masukkan email yang valid."),
+  password: z.string().refine(value=>value===""||value.length>=8,"Kata sandi minimal 8 karakter."),
   role: z.enum(["superadmin", "editor_in_chief", "author", "member", "visitor"]),
 });
 

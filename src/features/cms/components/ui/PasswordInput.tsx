@@ -19,8 +19,10 @@ export const PasswordInput = forwardRef<HTMLInputElement, Props>(
         />
         <button
           type="button"
-          className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500"
+          className="absolute inset-y-0 right-1 flex w-10 items-center justify-center rounded-md text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:opacity-50"
           aria-label={`${visible ? "Sembunyikan" : "Tampilkan"} ${label.toLowerCase()}`}
+          aria-pressed={visible}
+          disabled={props.disabled}
           onClick={() => setVisible((value) => !value)}
         >
           <Icons.eye className="h-5 w-5" />

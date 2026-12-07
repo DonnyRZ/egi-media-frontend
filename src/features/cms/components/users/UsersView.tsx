@@ -29,7 +29,7 @@ import { useCmsUsers, useUserMutations } from "@/features/cms/hooks/useCmsUsers"
 import { useDebouncedValue } from "@/features/cms/hooks/useDebouncedValue";
 import { usePermissions } from "@/features/cms/hooks/usePermissions";
 import { useToast } from "@/features/cms/stores/cms-toast.store";
-import type { AddAuthorValues } from "@/features/cms/schemas/cms.schemas";
+import type { AddAuthorValues,EditUserValues } from "@/features/cms/schemas/cms.schemas";
 import type { CmsUser } from "@/features/cms/types/cms.types";
 import { useAuthStore } from "@/features/auth/stores/auth.store";
 import { UserTable } from "@/features/cms/components/users/UserTable";
@@ -85,17 +85,17 @@ export function UsersView() {
     }
   }
 
-  async function saveUser(values: { fullName: string; role: string }) {
+  async function saveUser(values: EditUserValues) {
     if (!editing) return;
     try {
       await update.mutateAsync({ id: editing.id, payload: values });
       if (currentUser && editing.id === currentUser.id) {
-        useAuthStore.getState().setUser({ ...currentUser, fullName: values.fullName });
+        useAuthStore.getState().setUser({ ...currentUser, fullName: values.fullName,email:values.email.trim().toLowerCase() });
       }
-      toast.success("User updated");
+      toast.success("Perubahan pengguna tersimpan");
       setEditing(null);
-    } catch {
-      toast.error("Could not update user");
+    } catch (error) {
+      toast.error(error instanceof Error?error.message:"Perubahan pengguna belum dapat disimpan.");
     }
   }
 

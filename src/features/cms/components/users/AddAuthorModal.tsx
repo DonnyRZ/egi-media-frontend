@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/features/cms/components/ui/Button";
 import { Field } from "@/features/cms/components/ui/Field";
 import { Input } from "@/features/cms/components/ui/Input";
+import { PasswordInput } from "@/features/cms/components/ui/PasswordInput";
 import { Modal } from "@/features/cms/components/ui/Modal";
 import { Select } from "@/features/cms/components/ui/Select";
 import { addAuthorSchema, type AddAuthorValues } from "@/features/cms/schemas/cms.schemas";
@@ -48,7 +49,7 @@ export function AddAuthorModal({
   });
 
   useEffect(() => {
-    if (open) reset(EMPTY);
+    reset(EMPTY);
   }, [open, reset]);
 
   return (
@@ -94,9 +95,12 @@ export function AddAuthorModal({
           hint="Pengguna dapat menggantinya melalui Pengaturan Akun."
           required
         >
-          <Input
+          <PasswordInput
             id="author-password"
-            type="password"
+            key={open?"create-open":"create-closed"}
+            label="Kata sandi awal"
+            autoComplete="new-password"
+            disabled={saving}
             invalid={Boolean(errors.password)}
             {...register("password")}
           />

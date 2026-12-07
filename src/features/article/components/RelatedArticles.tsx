@@ -20,7 +20,7 @@ export async function RelatedArticles({article, lang}: {article: ArticleDetail; 
     <div className="article-related-list">{related.map(item => <article key={item.id} className="article-related-story">
       <Link className="article-related-photo" href={getArticleHref(item)} aria-label={item.title}>
         <ArticleImage src={item.featuredImage} alt={item.featuredImageAlt || item.title} className="object-cover"
-          sizes="(max-width: 639px) 32vw, (max-width: 1023px) 160px, 120px"/>
+          sizes="(max-width: 767px) 30vw, (max-width: 1023px) 29vw, 304px"/>
       </Link>
       <div><h3><Link href={getArticleHref(item)}>{item.title}</Link></h3><ContentMetadata publishedAt={item.publishedAt} readingTimeMinutes={item.readingTimeMinutes} className="article-related-meta"/></div>
     </article>)}</div>

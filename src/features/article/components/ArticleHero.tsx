@@ -11,7 +11,7 @@ export function ArticleHero({ article }: ArticleHeroProps) {
       <ArticleImage
         alt={article.featuredImageAlt||article.title}
         priority
-        sizes="(max-width: 1023px) 100vw, 800px"
+        sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 64px), 960px"
         src={article.featuredImage}
       />
     </div>{article.featuredImageCaption||article.featuredImageCredit?<figcaption className="editorial-caption mt-2 text-xs leading-5 text-neutral-600">{article.featuredImageCaption}{article.featuredImageCaption && article.featuredImageCredit ? ' · ' : null}{article.featuredImageCredit?<span>{article.featuredImageCredit}</span>:null}</figcaption>:null}</figure>

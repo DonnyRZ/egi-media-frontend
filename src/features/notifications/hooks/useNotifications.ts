@@ -12,7 +12,7 @@ import { fetchNotifications } from "@/features/notifications/services/notificati
 import { filterOwnNotifications } from "@/features/notifications/utils/notification";
 import { QUERY_KEYS } from "@/shared/constants/query-keys.constants";
 
-export function useNotifications() {
+export function useNotifications(options?: {refetchInterval?: number; refetchOnWindowFocus?: boolean | "always"; background?: boolean}) {
   const userId = useAuthStore((state) => state.user?.id);
   const requestParams = { page: 1, limit: NOTIFICATION_PREVIEW_LIMIT };
 
@@ -21,8 +21,9 @@ export function useNotifications() {
     queryFn: () => fetchNotifications(requestParams),
     enabled: Boolean(userId),
     staleTime: NOTIFICATION_STALE_TIME_MS,
-    refetchInterval: NOTIFICATION_REFETCH_INTERVAL_MS,
-    refetchOnWindowFocus: true,
+    refetchInterval: options?.refetchInterval ?? NOTIFICATION_REFETCH_INTERVAL_MS,
+    refetchOnWindowFocus: options?.refetchOnWindowFocus ?? true,
+    refetchIntervalInBackground: options?.background ?? false,
     select: (result) => ({
       ...result,
       items: filterOwnNotifications(result.items, userId),

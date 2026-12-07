@@ -7,4 +7,7 @@ export const EDITORIAL_API = {
   cmsVideos: "/api/v1/cms/youtube-videos",
   cmsPrograms: "/api/v1/cms/video-programs",
   cmsCollections: "/api/v1/cms/video-collections",
+  submissions: "/api/v1/cms/submissions",
+  curationSubmit: (page: string) => `/api/v1/cms/curation/${encodeURIComponent(page)}/submit`,
+  curationSubmission: (page: string) => `/api/v1/cms/curation/${encodeURIComponent(page)}/submission`,
 };

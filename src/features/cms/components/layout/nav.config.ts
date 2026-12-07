@@ -10,6 +10,7 @@ export const NAV_SECTIONS: NavSection[] = [
     { label: "Video", href: "/cms/videos", icon: "video", permission: "always", matchPrefix: true },
     { label: "Iklan", href: "/cms/ads", icon: "media", permission: "canViewActivity", matchPrefix: true },
     { label: "Kurasi", href: "/cms/kurasi", icon: "columns", permission: "canViewActivity", matchPrefix: true },
+    { label: "Pengajuan Redaksi", href: "/cms/pengajuan", icon: "articles", permission: "canViewActivity", matchPrefix: true },
     { label: "Pengaturan Media", href: "/cms/media", icon: "settings", permission: "canViewActivity", matchPrefix: true },
     { label: "News Feed", href: "/cms/news-feed", icon: "newsFeed", permission: "always", matchPrefix: true },
     { label: "Pelanggan Topik", href: "/cms/subscriptions", icon: "topic", permission: "canViewActivity", matchPrefix: true },

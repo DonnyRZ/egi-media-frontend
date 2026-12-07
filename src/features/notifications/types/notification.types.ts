@@ -12,6 +12,7 @@ export interface Notification {
   sentAt: string | null;
   readAt: string | null;
   createdAt: string;
+  actionUrl?: string | null;
 }
 
 export interface NotificationListResult {

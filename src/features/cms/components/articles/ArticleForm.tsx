@@ -90,7 +90,7 @@ export function ArticleForm({
     defaultValues,
   });
 
-  const canPublish=canPublishDirect||(status==='approved'&&approvedVersion===editorialVersion&&!isDirty);
+  const canPublish=canPublishDirect;
   const saving = isSubmitting || create.isPending || update.isPending ||
     changeStatus.isPending || updatePlacements.isPending;
   const title = watch("title");
@@ -101,10 +101,7 @@ export function ArticleForm({
     publishedAt?: string,
   ): Promise<string> {
     if(canPublishDirect && values.categoryId && (values.mediaCategoryId!==values.categoryId || values.mediaVersion===undefined))throw new Error('Tunggu pengaturan media selesai dimuat, lalu coba simpan lagi.');
-    if(mode==='edit'&&isAuthor&&(nextStatus==='published'||nextStatus==='scheduled')){
-      if(isDirty||status!=='approved'||approvedVersion!==editorialVersion)throw new Error('Simpan perubahan dan ajukan persetujuan ulang sebelum menerbitkan.');
-      await changeStatus.mutateAsync({id:articleId!,status:nextStatus,publishedAt,expectedVersion:editorialVersion});return articleId!;
-    }
+    if(isAuthor&&(nextStatus==='published'||nextStatus==='scheduled'))throw new Error('Penerbitan dilakukan Pemimpin Redaksi dan Super Admin. Ajukan artikel untuk ditinjau.');
     const payload={...buildArticlePayload(values,canPublishDirect),...(mode==='edit'?{expectedVersion:editorialVersion}:{})};
     let id: string;
     if (mode === "new") {

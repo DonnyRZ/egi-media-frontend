@@ -4,6 +4,7 @@ export const isEditorialUser=(role:string|null|undefined)=>isEditorialLead(role)
 export type CmsPagePermission='editorial'|'lead'|'system';
 interface PageAccess{prefix:string;title:string;permission:CmsPagePermission;}
 export const CMS_PAGE_ACCESS:PageAccess[]=[
+ {prefix:'/cms/pengajuan',title:'Pengajuan Redaksi',permission:'lead'},
  {prefix:'/cms/settings/company',title:'Profil Perusahaan',permission:'system'},
  {prefix:'/cms/settings/social',title:'Pengaturan Sosial Media',permission:'system'},
  {prefix:'/cms/users',title:'Pengguna',permission:'system'},

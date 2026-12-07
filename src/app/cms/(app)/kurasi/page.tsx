@@ -1,2 +1,2 @@
 import { MainCurationView } from "@/features/cms/components/curation/MainCurationView";
-export default function Page() { return <MainCurationView />; }
+export default async function Page({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}) {const {page}=await searchParams;const initialPage=typeof page==="string"&&(page==="home"||/^[a-f0-9-]{36}$/i.test(page))?page:"home";return <MainCurationView key={initialPage} initialPage={initialPage} />;}

@@ -1,6 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { useAuthStore } from "@/features/auth/stores/auth.store";
 import { useMediaDirectory } from "@/features/media/hooks/useMedia";
 import { loadCurationWorkspace } from "@/features/cms/services/cms-curation.service";
 import { fetchArticles } from "@/shared/services/article.service";
@@ -13,7 +14,8 @@ interface LibraryResult { items: (Article | YoutubeVideo)[]; totalPages: number;
 const unique = <T extends { id: string }>(items: T[]) => [...new Map(items.map(item => [item.id, item])).values()];
 export function useCurationSources(page: string) {
   const directory = useMediaDirectory();
-  const query = useQuery({ queryKey: ["cms", "main-curation", page], queryFn: () => loadCurationWorkspace(page), refetchOnWindowFocus: false, refetchOnReconnect: false });
+  const userId=useAuthStore(state=>state.user?.id),role=useAuthStore(state=>state.user?.role);
+  const query = useQuery({ queryKey: ["cms", "main-curation", page,{userId,role}], queryFn: () => loadCurationWorkspace(page),enabled:Boolean(userId), refetchOnWindowFocus: false, refetchOnReconnect: false });
   const [search, setSearch] = useState(""), [listPage, setListPage] = useState(1), [tab, setTab] = useState<"article" | "video">("article");
   const delayedSearch = useDebouncedValue(search);
   const [selectedArticles, setSelectedArticles] = useState<Article[]>([]), [selectedVideos, setSelectedVideos] = useState<YoutubeVideo[]>([]);

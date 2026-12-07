@@ -11,7 +11,7 @@ import { useCurationSnapshot } from "./useCurationSnapshot";
 export type { CurationItem, CurationTarget } from "@/features/cms/types/curation.types";
 export function useMainCuration(page: string) {
   const toast = useToast(), source = useCurationSources(page), state = useCurationState(source.query.data);
-  const payload = useMemo<CurationWrite | null>(() => state.edit ? { slots: state.edit.slots, revision: state.edit.revision, media_version: state.edit.mediaVersion } : null, [state.edit]);
+  const payload = useMemo<CurationWrite | null>(() => state.edit ? { slots: state.edit.slots, revision: state.edit.revision,base_revision:state.edit.baseRevision, media_version: state.edit.mediaVersion } : null, [state.edit]);
   const snapshot = useCurationSnapshot(page, payload);
   const context = { page, state, source, notify: toast.success };
   return { page, ...source, ...state, ...snapshot, payload,

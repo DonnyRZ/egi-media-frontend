@@ -1,7 +1,7 @@
 "use client";
 
 import { UserMenu } from "@/features/cms/components/layout/UserMenu";
-import { CmsTranslationBell } from "@/features/cms/components/translation-jobs/CmsTranslationBell";
+import { CmsNotificationBell } from "@/features/cms/components/layout/CmsNotificationBell";
 import { Icons } from "@/features/cms/components/ui/Icons";
 import { useCmsLayoutStore } from "@/features/cms/stores/cms-layout.store";
 
@@ -21,7 +21,7 @@ export function Topbar() {
         <span className="text-xl font-bold tracking-tight">EGI Media</span>
       </div>
       <div className="cms-topbar-actions">
-        <CmsTranslationBell />
+        <CmsNotificationBell />
         <UserMenu />
       </div>
     </header>

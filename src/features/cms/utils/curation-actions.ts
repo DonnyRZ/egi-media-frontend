@@ -21,7 +21,7 @@ export async function saveCuration({ page, state, source, notify }: Context, pub
   if (!edit || busy) return;
   setBusy(true); setError("");
   try {
-    const result = await writeCuration(page, { slots: edit.slots, revision: edit.revision, media_version: edit.mediaVersion }, publish);
+    const result = await writeCuration(page, { slots: edit.slots, revision: edit.revision,base_revision:edit.baseRevision, media_version: edit.mediaVersion }, publish);
     setEdit(current => current && ({ ...current, revision: result.revision, saved: JSON.stringify(current.slots), history: [], hasDraft: !publish }));
     notify(publish ? "Susunan berhasil diterbitkan" : "Draf susunan tersimpan");
     if (publish) await source.query.refetch();
@@ -35,7 +35,7 @@ export async function rebaseCuration({ page, state, notify }: Context) {
   setBusy(true);
   try {
     const [document, profile] = await Promise.all([fetchCurationDocument(page), page === "home" ? null : fetchMediaProfile(page, true)]);
-    setEdit(current => current && ({ ...current, revision: document.revision, mediaVersion: profile?.version ?? null, saved: "" }));
+    setEdit(current => current && ({ ...current, revision: document.revision,baseSlots:document.published??current.baseSlots,baseRevision:document.actual_published_revision??document.published_revision??0, mediaVersion: profile?.version ?? null, saved: "" }));
     setError(""); setConflict(false); notify("Versi terbaru dimuat. Tinjau pratinjau draf sebelum menerbitkan.");
   } catch (e) { setError(e instanceof Error ? e.message : "Versi terbaru belum dapat dimuat."); }
   finally { setBusy(false); }

@@ -8,10 +8,10 @@ export function useCurationState(data: Workspace | undefined) {
   const [busy, setBusy] = useState(false), [conflict, setConflict] = useState(false), [target, setTarget] = useState<CurationTarget | null>(null);
   useEffect(() => {
     if (!data) return;
-    setEdit({ slots: data.slots, revision: data.document.revision,
+    setEdit({ slots: data.slots,baseSlots:data.publishedSlots, revision: data.document.revision,baseRevision:data.document.published_revision??0,
       mediaVersion: data.document.draft ? data.document.base_media_version : data.profile?.version ?? null,
       saved: JSON.stringify(data.slots), history: [], hasDraft: Boolean(data.document.draft) });
-    setError(""); setTarget(null); setConflict(false);
+    setError(data.document.needs_rebase ? "Susunan situs sudah berubah. Tinjau versi terbaru sebelum menyimpan atau mengajukan." : ""); setTarget(null); setConflict(Boolean(data.document.needs_rebase));
   }, [data]);
   return { edit, setEdit, error, setError, busy, setBusy, conflict, setConflict, target, setTarget,
     dirty: Boolean(edit && JSON.stringify(edit.slots) !== edit.saved),

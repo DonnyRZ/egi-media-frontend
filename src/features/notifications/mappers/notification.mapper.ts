@@ -16,6 +16,7 @@ export interface NotificationDto {
   sent_at?: string | null;
   read_at?: string | null;
   created_at: string;
+  action_url?: string | null;
 }
 
 export interface NotificationListDto {
@@ -35,6 +36,7 @@ export function mapNotification(dto: NotificationDto): Notification {
     sentAt: dto.sent_at ?? null,
     readAt: dto.read_at ?? null,
     createdAt: dto.created_at,
+    ...(typeof dto.action_url === "string" ? {actionUrl:dto.action_url} : {}),
   };
 }
 

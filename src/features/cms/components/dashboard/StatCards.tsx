@@ -22,7 +22,7 @@ const STATS: {
   { key: "activeAds", label: "Iklan aktif", icon: "media", tone: "amber" },
 ];
 export function StatCards() {
-  const { canManageAds } = usePermissions();
+  const { canManageAds, isAuthor } = usePermissions();
   const { data, isLoading, isError, refetch } = useDashboardStats();
   return (
     <div className="cms-dashboard-stats">
@@ -34,7 +34,7 @@ export function StatCards() {
               <Icon className="h-7 w-7" />
             </span>
             <div>
-              <p className="cms-stat-label">{stat.label}</p>
+              <p className="cms-stat-label">{isAuthor ? (stat.key === "videos" ? "Video Anda" : `${stat.label} Anda`) : stat.label}</p>
               {isLoading ? (
                 <div className="mt-2 h-9 w-20 animate-pulse rounded bg-slate-100" />
               ) : isError ? (

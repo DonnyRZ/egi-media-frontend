@@ -6,6 +6,7 @@ import { StatusBadge } from "@/features/cms/components/ui/Badge";
 import { Icons } from "@/features/cms/components/ui/Icons";
 import {
   EmptyState,
+  ErrorState,
   LoadingState,
 } from "@/features/cms/components/ui/StateViews";
 import type { CmsArticleListItem } from "@/features/cms/types/cms.types";
@@ -14,6 +15,8 @@ interface Props {
   items: CmsArticleListItem[] | undefined;
   isLoading: boolean;
   emptyLabel: string;
+  emptyDescription?: string;
+  isError?: boolean;
   compact?: boolean;
 }
 export function RecentArticles({
@@ -21,6 +24,8 @@ export function RecentArticles({
   items,
   isLoading,
   emptyLabel,
+  emptyDescription,
+  isError = false,
   compact = false,
 }: Props) {
   return (
@@ -39,8 +44,10 @@ export function RecentArticles({
       />
       {isLoading ? (
         <LoadingState />
+      ) : isError ? (
+        <ErrorState title="Data belum dapat dimuat" description="Coba muat ulang halaman untuk melihat artikel." />
       ) : !items?.length ? (
-        <EmptyState title={emptyLabel} />
+        <EmptyState title={emptyLabel} description={emptyDescription} />
       ) : (
         <ul
           className={

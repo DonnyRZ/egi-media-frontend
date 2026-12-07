@@ -12,10 +12,10 @@ import { Icons } from "@/features/cms/components/ui/Icons";
 import { Input } from "@/features/cms/components/ui/Input";
 import { Pagination } from "@/features/cms/components/ui/Pagination";
 import {
-  EmptyState,
   ErrorState,
   LoadingState,
 } from "@/features/cms/components/ui/StateViews";
+import { ContentListEmptyState } from "@/features/cms/components/ui/ContentListEmptyState";
 import { VideoFormModal } from "@/features/cms/components/videos/VideoFormModal";
 import { VideoThumbnail } from "@/features/videos/components/VideoThumbnail";
 import { CMS_DEFAULT_PAGE_SIZE } from "@/features/cms/constants/cms.constants";
@@ -36,7 +36,7 @@ import {
 
 export function VideosView() {
   const toast = useToast();
-  const { canManageVideos, isElevated } = usePermissions();
+  const { canManageVideos, isElevated, isAuthor } = usePermissions();
   const currentUserId = useAuthStore((state) => state.user?.id ?? null);
   const [publishedId, setPublishedId] = useState<string | null>(null);
   const [search, setSearch] = useState("");
@@ -96,7 +96,7 @@ export function VideosView() {
     <>
       <PageHeader
         title="Video"
-        description="Kelola video horizontal dan vertikal, beserta program dan status publikasinya."
+        description={isAuthor ? "Kelola video Anda dan ajukan untuk persetujuan Pemimpin Redaksi." : "Kelola video horizontal dan vertikal, beserta program dan status publikasinya."}
         actions={
           <Button
             onClick={() => {
@@ -132,7 +132,10 @@ export function VideosView() {
         ) : isError ? (
           <ErrorState />
         ) : videos.length === 0 ? (
-          <EmptyState title="No videos yet" />
+          <ContentListEmptyState kind="video" isAuthor={isAuthor}
+            filtered={Boolean(search.trim() || format || page > 1)}
+            onReset={() => { setSearch(""); setFormat(""); setPage(1); }}
+            onCreate={() => { setEditing(null); setFormOpen(true); }} />
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">

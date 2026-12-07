@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 
 import { Card } from "@/features/cms/components/ui/Card";
-import { EmptyState, ErrorState, LoadingState } from "@/features/cms/components/ui/StateViews";
+import { ErrorState, LoadingState } from "@/features/cms/components/ui/StateViews";
+import { ContentListEmptyState } from "@/features/cms/components/ui/ContentListEmptyState";
 import { Pagination } from "@/features/cms/components/ui/Pagination";
 import { PageHeader } from "@/features/cms/components/layout/PageHeader";
 import { ArticleFilters, type ArticleSortKey } from "@/features/cms/components/articles/ArticleFilters";
@@ -40,7 +41,7 @@ export function ArticleListView() {
   const requestedStatus: ArticleStatus | "" = ARTICLE_STATUSES.includes(statusQuery as ArticleStatus)
     ? statusQuery as ArticleStatus : "";
   const toast = useToast();
-  const { canPublish, isElevated } = usePermissions();
+  const { canPublish, isElevated, isAuthor } = usePermissions();
   const currentUserId = useAuthStore((state) => state.user?.id ?? null);
   const { changeStatus, remove, update } = useArticleMutations();
 
@@ -182,7 +183,7 @@ export function ArticleListView() {
     <>
       <PageHeader
         title="Artikel"
-        description="Tulis, simpan draf, pratinjau, dan terbitkan artikel redaksi."
+        description={isAuthor ? "Kelola artikel Anda dari draf hingga pengajuan ke Pemimpin Redaksi." : "Tulis, simpan draf, pratinjau, dan terbitkan artikel redaksi."}
         actions={
           <Link
             href="/cms/articles/new"
@@ -224,10 +225,9 @@ export function ArticleListView() {
         ) : isError ? (
           <ErrorState />
         ) : visible.length === 0 ? (
-          <EmptyState
-            title="Artikel tidak ditemukan"
-            description="Try adjusting filters, or create your first article."
-          />
+          <ContentListEmptyState kind="article" isAuthor={isAuthor}
+            filtered={Boolean(searchInput.trim() || status || page > 1)}
+            onReset={() => { setSearchInput(""); setStatus(""); setPage(1); setSelected(new Set()); }} />
         ) : (
           <>
             <ArticleTable

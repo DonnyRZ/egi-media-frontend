@@ -38,12 +38,12 @@ export function ColumnAuthor({ author, showBio = false }: ColumnAuthorProps) {
     <div className="column-author mt-4 flex items-start gap-3">
       {author.avatarUrl ? <AuthorAvatar url={author.avatarUrl} /> : null}
       <div>
-        <Link
+        {author.id?<Link
           className="text-sm font-semibold text-primary-700 hover:underline"
           href={`${base}?author_id=${author.id}`}
         >
           {author.fullName}
-        </Link>
+        </Link>:<span className="text-sm font-semibold">{author.fullName}</span>}
         {showBio && author.bio ? (
           <p className="editorial-summary mt-1 max-w-xl text-sm leading-6 text-neutral-600">
             {author.bio}

@@ -13,7 +13,7 @@ import { DEFAULT_ARTICLE_PLACEMENTS } from "@/features/cms/constants/cms.constan
 import { resolveResourceTypeLabel } from "@/features/cms/utils/audit-resource";
 
 interface AuthorDto {
-  id: string;
+  id: string | null;
   full_name: string;
 }
 

@@ -12,7 +12,7 @@ export function RelatedColumns({
   categoryId,
 }: {
   id: string;
-  authorId: string;
+  authorId: string | null;
   categoryId?: string | null;
 }) {
   const lang = useLocale() as ContentLocale;
@@ -21,7 +21,7 @@ export function RelatedColumns({
   const category=categoryId||media?.id;
   const query = useQuery({
     queryKey: ["related-columns", authorId, category, lang],
-    queryFn: () => fetchColumns({ author_id: authorId, category_id:category, lang, limit: 5 }),
+    queryFn: () => fetchColumns({ author_id: authorId??undefined, category_id:category, lang, limit: 5 }),
     enabled:Boolean(category),
   });
   const items = query.data?.items.filter((c) => c.id !== id).slice(0, 4) || [];

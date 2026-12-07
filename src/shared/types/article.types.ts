@@ -1,5 +1,5 @@
 export interface ArticleAuthor {
-  id: string;
+  id: string | null;
   /** Public article byline; account profile names are mapped separately in CMS. */
   fullName: string;
 }

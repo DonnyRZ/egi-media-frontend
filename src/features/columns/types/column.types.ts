@@ -15,7 +15,7 @@ export type ColumnTranslationStatus =
 export interface ColumnAuthor {
   avatarUrl?: string | null;
   bio?: string | null;
-  id: string;
+  id: string | null;
   fullName: string;
   email?: string | null;
   role: string | null;

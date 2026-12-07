@@ -1,5 +1,5 @@
 export interface ColumnCommentUser {
-  id: string;
+  id: string | null;
   fullName: string;
   role: string | null;
 }

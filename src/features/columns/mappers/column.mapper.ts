@@ -12,7 +12,7 @@ import { resolveImageUrl } from "@/shared/utils/image";
 interface ColumnAuthorDto {
   avatar_url?: string | null;
   bio?: string | null;
-  id: string;
+  id: string | null;
   full_name: string;
   role?: string | null;
   email?: string | null;

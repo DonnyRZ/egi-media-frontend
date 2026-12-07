@@ -27,7 +27,7 @@ import { cn } from "@/shared/lib/cn";
 
 interface ColumnCommentsSectionProps {
   columnId: string;
-  columnAuthorId: string;
+  columnAuthorId: string | null;
 }
 
 interface CommentFormValues {

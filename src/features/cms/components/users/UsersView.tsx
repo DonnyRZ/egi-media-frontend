@@ -103,9 +103,9 @@ export function UsersView() {
     if (!pendingDelete) return;
     try {
       await remove.mutateAsync(pendingDelete.id);
-      toast.success("User deleted");
-    } catch {
-      toast.error("Could not delete user");
+      toast.success("Pengguna dihapus permanen. Email dapat digunakan lagi.");
+    } catch (error) {
+      toast.error(error instanceof Error?error.message:"Pengguna belum dapat dihapus.");
     } finally {
       setPendingDelete(null);
     }
@@ -184,9 +184,9 @@ export function UsersView() {
       />
       <ConfirmDialog
         open={Boolean(pendingDelete)}
-        title="Delete user"
-        message={`Delete "${pendingDelete?.fullName}"? This cannot be undone.`}
-        confirmLabel="Delete"
+        title="Hapus pengguna secara permanen?"
+        message={`Akun "${pendingDelete?.fullName}" akan dihapus permanen. Email dapat digunakan lagi. Artikel, video, dan riwayat audit tetap tersimpan.`}
+        confirmLabel="Hapus permanen"
         danger
         loading={remove.isPending}
         onConfirm={confirmDelete}

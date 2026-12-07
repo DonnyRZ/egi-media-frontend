@@ -5,7 +5,7 @@ import type {
 } from "@/features/columns/types/column-comment.types";
 
 interface ColumnCommentUserDto {
-  id: string;
+  id: string | null;
   full_name: string;
   role?: string | null;
 }

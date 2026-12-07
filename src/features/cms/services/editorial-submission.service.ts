@@ -6,7 +6,7 @@ import type { CurationSubmission, CurationSubmissionReceipt, OwnCurationSubmissi
 
 interface ItemDto {
   id: string; kind: SubmissionKind; title: string; state: SubmissionState; version: number;
-  requester_id: string; requester_name: string; submitted_at: string; page_key: string | null;
+  requester_id: string | null; requester_name: string; submitted_at: string; page_key: string | null;
   note: string; review_note: string | null;
 }
 interface PageDto { items: ItemDto[]; total: number; global_total: number; counts: SubmissionPage["counts"]; page: number; total_pages: number; }

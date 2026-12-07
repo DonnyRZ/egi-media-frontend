@@ -89,7 +89,7 @@ export function EditUserModal({
         <Field label="Email" htmlFor="user-email" error={errors.email?.message} required>
           <Input id="user-email" type="email" autoComplete="off" disabled={saving} invalid={Boolean(errors.email)} {...register("email")} />
         </Field>
-        <Field label="Kata sandi baru" htmlFor="user-password" error={errors.password?.message} hint="Kosongkan untuk mempertahankan kata sandi saat ini.">
+        <Field label="Kata sandi baru" htmlFor="user-password" error={errors.password?.message} hint="Kata sandi tersimpan sebagai hash satu arah dan tidak dapat ditampilkan kembali. Isi untuk menggantinya; kosongkan agar tetap.">
           <PasswordInput id="user-password" key={open?user?.id:"edit-closed"} label="Kata sandi baru" autoComplete="new-password" disabled={saving} invalid={Boolean(errors.password)} {...register("password")} />
         </Field>
       </div>

@@ -46,7 +46,7 @@ export interface CmsArticleListItem {
   createdAt: string;
   updatedAt: string | null;
   viewCount: number;
-  author: { id: string; fullName: string };
+  author: { id: string | null; fullName: string };
   category: { id: string; name: string } | null;
 }
 

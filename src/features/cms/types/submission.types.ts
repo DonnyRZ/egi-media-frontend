@@ -11,7 +11,7 @@ export interface SubmissionFilters {
 }
 export interface SubmissionItem {
   id: string; kind: SubmissionKind; title: string; state: SubmissionState; version: number;
-  requesterId: string; requesterName: string; submittedAt: string;
+  requesterId: string | null; requesterName: string; submittedAt: string;
   note: string; reviewNote: string | null; pageKey: string | null;
 }
 export interface SubmissionPage {

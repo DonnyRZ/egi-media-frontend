@@ -24,7 +24,7 @@ export function HorizontalColumnCard({ column, className }: { column: ColumnList
       kicker={t("kicker")}
       title={<h3 className="media-row-heading"><Link className="headline-link" href={href}>{column.title}</Link></h3>}
       description={column.summary}
-      metadata={<ContentMetadata author={column.author.fullName} authorHref={`/kolom?author_id=${column.author.id}`}
+      metadata={<ContentMetadata author={column.author.fullName} authorHref={column.author.id?`/kolom?author_id=${column.author.id}`:undefined}
         publishedAt={column.publishedAt ?? column.createdAt} readingTimeMinutes={column.readingTimeMinutes} compact />}
     />
   </article>;

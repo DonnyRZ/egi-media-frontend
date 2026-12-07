@@ -10,7 +10,7 @@ import { resolveImageUrl } from "@/shared/utils/image";
 import { PUBLIC_ARTICLE_AUTHOR_NAME } from "@/shared/constants/article.constants";
 
 interface ArticleAuthorDto {
-  id: string;
+  id: string | null;
   full_name: string;
 }
 

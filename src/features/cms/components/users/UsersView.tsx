@@ -187,6 +187,7 @@ export function UsersView() {
         title="Hapus pengguna secara permanen?"
         message={`Akun "${pendingDelete?.fullName}" akan dihapus permanen. Email dapat digunakan lagi. Artikel, video, dan riwayat audit tetap tersimpan.`}
         confirmLabel="Hapus permanen"
+        cancelLabel="Batal"
         danger
         loading={remove.isPending}
         onConfirm={confirmDelete}

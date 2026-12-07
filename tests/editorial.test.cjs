@@ -53,6 +53,7 @@ test('translation retry follows the current entity state rather than a historica
 test('author dashboard loads permitted metrics without calling private ad administration',async()=>{
  const {API_ENDPOINTS}=load('src/shared/constants/api.constants.ts'),calls=[];
  const service=load('src/features/cms/services/cms-dashboard.service.ts',{
+  '@/features/cms/services/cms-video.service':{fetchCmsVideos:async()=>({total:9})},
   '@/shared/constants/api.constants':{API_ENDPOINTS},
   '@/features/cms/mappers/cms.mapper':{mapCmsArticleListItem:value=>value},
   '@/shared/lib/axios-client':{axiosClient:{get:async(url)=>{calls.push(url);if(url===API_ENDPOINTS.ads)throw Error('Private ad access must not be requested');return url===API_ENDPOINTS.articlesStats?{data:{data:{total:3,draft:1,published:2}}}:{data:{meta:{total:9}}};}}},
@@ -62,6 +63,7 @@ test('author dashboard loads permitted metrics without calling private ad admini
 test('superadmin dashboard still requests active homepage ad metrics and propagates real metric failures',async()=>{
  const {API_ENDPOINTS}=load('src/shared/constants/api.constants.ts'),calls=[];let failed=false;
  const service=load('src/features/cms/services/cms-dashboard.service.ts',{
+  '@/features/cms/services/cms-video.service':{fetchCmsVideos:async()=>({total:9})},
   '@/shared/constants/api.constants':{API_ENDPOINTS},
   '@/features/cms/mappers/cms.mapper':{mapCmsArticleListItem:value=>value},
   '@/shared/lib/axios-client':{axiosClient:{get:async(url,options)=>{calls.push({url,options});if(failed&&url===API_ENDPOINTS.articlesStats)throw Error('Statistics unavailable');return url===API_ENDPOINTS.articlesStats?{data:{data:{total:3,draft:1,published:2}}}:{data:{meta:{total:url===API_ENDPOINTS.ads?4:9}}};}}},

@@ -1,5 +1,5 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),fsp=require('node:fs/promises'),path=require('node:path'),os=require('node:os'),vm=require('node:vm'),ts=require('typescript');
-function load(file,imports){const module={exports:{}},source=ts.transpileModule(fs.readFileSync(path.join(__dirname,'../',file),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText;vm.runInNewContext(source,{module,exports:module.exports,URL,Response,Uint8Array,process,require:name=>{if(!(name in imports))throw Error(name);return imports[name]}});return module.exports}
+function load(file,imports){const module={exports:{}},source=ts.transpileModule(fs.readFileSync(path.join(__dirname,'../',file),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText;vm.runInNewContext(source,{module,exports:module.exports,URL,Response,Uint8Array,TextEncoder,process,require:name=>{if(!(name in imports))throw Error(name);return imports[name]}});return module.exports}
 const hash='a'.repeat(64),uuid='00000000-0000-4000-8000-000000000031';
 test('every page kind and language emits localized metadata with a real screenshot and distinct canonical URL',async()=>{
  const calls=[],metadata=load('src/features/share-preview/server/metadata.ts',{
@@ -58,4 +58,34 @@ test('unchanged captures are not retried and persistent failures stop after two 
  const {captureWithRetry}=require('../scripts/share-previews/retry.cjs');let attempts=0;
  assert.equal(await captureWithRetry({},'',{},null,async()=>{attempts++;return null}),null);assert.equal(attempts,1);attempts=0;
  await assert.rejects(captureWithRetry({},'',{},null,async()=>{attempts++;throw Error('Unavailable')},async()=>{}),/Unavailable/);assert.equal(attempts,2);
+});
+
+test('social crawler rewriting covers all locales and landing kinds without rewriting articles, CMS or browsers',()=>{
+ const {socialPreviewPath}=load('src/shared/utils/social-preview.ts',{});
+ for(const locale of ['id','en','uz'])for(const ua of ['WhatsApp/2.23.20.0','WhatsApp/2.24.7.81 A','facebookexternalhit/1.1','Facebot','meta-externalagent/1.1']){
+  assert.equal(socialPreviewPath('/'+locale,ua),'/share-pages/'+locale+'/home/index');
+  assert.equal(socialPreviewPath('/'+locale+'/categories/business',ua),'/share-pages/'+locale+'/category/business');
+  assert.equal(socialPreviewPath('/'+locale+'/topics/business-economy',ua),'/share-pages/'+locale+'/topic/business-economy');
+ }
+ for(const route of ['/cms','/api/v1/users','/en/articles/'+uuid,'/share-pages/en/home/index','/fr','/en/topics/%2Fcms','/en/topics/%ZZ'])assert.equal(socialPreviewPath(route,'WhatsApp/2.23.20.0'),null);
+ for(const ua of ['Mozilla/5.0','Googlebot',''])assert.equal(socialPreviewPath('/en',ua),null);
+});
+
+test('crawler HTML places complete escaped metadata first and contains no React, scripts or hydration payload',()=>{
+ const {renderPageShareHtml}=load('src/features/share-preview/server/html.ts',{'@/shared/constants/site.constants':{SITE_NAME:'EGI Media'}});
+ const title='Bisnis "baru" <script>alert(1)</script>',url='https://egi-media.com/en/topics/business-economy',image={url:'https://egi-media.com/share-previews/en/home/index/'+hash+'.jpg',width:1200,height:700,alt:title};
+ const html=renderPageShareHtml({locale:'en',graphLocale:'en_US',title,description:'Markets & companies',url,image});
+ assert.ok(Buffer.byteLength(html)<4096);assert.ok(html.indexOf('property="og:image"')<1500);assert.ok(html.indexOf('property="og:image"')<html.indexOf('</head>'));
+ assert.ok(html.includes('og:image:secure_url'));assert.ok(html.includes('image/jpeg'));assert.ok(html.includes('&lt;script&gt;'));assert.ok(!html.includes('<script'));assert.ok(!html.includes('__next'));
+});
+
+test('crawler route sends buffered UTF-8 HTML, isolates caches, and rejects invalid or unready previews',async()=>{
+ const targetUtils=load('src/shared/utils/social-preview.ts',{}),html=load('src/features/share-preview/server/html.ts',{'@/shared/constants/site.constants':{SITE_NAME:'EGI Media'}});
+ let ready=true,exists=true,calls=0;const input={locale:'uz',kind:'home',key:'index',title:'EGI Media',description:'Aniqlik — yangiliklar'};
+ const data={...input,url:'https://egi-media.com/uz',graphLocale:'uz_UZ',image:{url:'https://egi-media.com/share-previews/uz/home/index/'+hash+'.jpg',width:1200,height:700}};
+ const route=load('src/app/share-pages/[locale]/[kind]/[slug]/route.ts',{'@/features/share-preview/server/html':html,'@/shared/utils/social-preview':targetUtils,'@/features/share-preview/server/resolve':{resolvePageShareInput:async()=>{calls++;return exists?input:null}},'@/features/share-preview/server/metadata':{getPageShareData:async()=>({...data,image:ready?data.image:null})}});
+ const request=new Request('https://egi-media.com/uz'),context={params:Promise.resolve({locale:'uz',kind:'home',slug:'index'})};
+ const response=await route.GET(request,context),text=await response.text();assert.equal(response.status,200);assert.equal(Number(response.headers.get('content-length')),Buffer.byteLength(text));assert.match(response.headers.get('cache-control'),/no-store/);assert.match(response.headers.get('vary'),/User-Agent/);
+ ready=false;const retry=await route.GET(request,context);assert.equal(retry.status,503);assert.equal(retry.headers.get('retry-after'),'30');exists=false;assert.equal((await route.GET(request,context)).status,404);
+ const before=calls;assert.equal((await route.GET(request,{params:Promise.resolve({locale:'fr',kind:'home',slug:'index'})})).status,404);assert.equal(calls,before);
 });

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { resolvePageShareInput } from "@/features/share-preview/server/resolve";
 import { pageShareMetadata } from "@/features/share-preview/server/metadata";
 import { Suspense } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -7,7 +8,6 @@ import { TopicDetailView } from "@/features/topics/components/TopicDetailView";
 import { FrameModule } from "@/shared/components/layout/FrameModule";
 import { PageFrame } from "@/shared/components/layout/PageFrame";
 import { Skeleton } from "@/shared/components/ui/Skeleton";
-import { getTopicBySlug } from "@/shared/repositories/topic.repository";
 import { toContentLocale } from "@/shared/utils/locale";
 
 interface TopicDetailPageProps {
@@ -16,11 +16,9 @@ interface TopicDetailPageProps {
 
 export async function generateMetadata({ params }: TopicDetailPageProps): Promise<Metadata> {
   const { locale, slug } = await params;
-  const lang = toContentLocale(locale);
-  const topic = await getTopicBySlug(slug, lang);
+  const input = await resolvePageShareInput({ locale: toContentLocale(locale), kind: "topic", slug });
+  if (input) return pageShareMetadata(input);
   const t = await getTranslations({ locale, namespace: "metadata" });
-  if (topic) return pageShareMetadata({ locale: lang, kind: "topic", key: topic.id, slug: topic.slug,
-    title: topic.name, description: topic.description?.trim() || t("topicsDescription") });
   return { title: t("topicsTitle"), description: t("topicsDescription") };
 }
 

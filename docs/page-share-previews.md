@@ -55,3 +55,9 @@ Facebook crawler user agents: localized title/description, correct canonical,
 image in the response head, publicly accessible JPEG, expected dimensions and
 conditional caching. Inspect representative actual screenshot files for every
 language and page kind. After deployment repeat against the public origin.
+
+## WhatsApp crawler delivery
+
+WhatsApp, facebookexternalhit, Facebot and meta-externalagent requests for the three landing page kinds are rewritten internally to a small buffered HTML response. It reuses the same localized metadata resolver and screenshot cache as the normal page. Open Graph tags come first, followed by plain title/description/canonical content; there is no React hydration payload or client-side dependency. Article routes, CMS routes and ordinary browser rendering retain their normal handlers. Responses vary by user agent and are not stored by intermediary caches. A missing screenshot returns a retryable503 instead of a misleading image-free success.
+
+Install crawler-nginx.conf inside the canonical HTTPS server and validate nginx before reloading. It disables gzip for only the supported preview agents. The response also uses no-transform and an explicit UTF-8 Content-Length. Verify with Accept-Encoding:gzip,deflate,br, the actual observed WhatsApp/2.23.20.0 agent, new query URLs, and the ordinary browser agent. HTTP checks remain distinct from an actual unsent WhatsApp composer preview. Old sent message cards are not rewritten by deploying new site metadata.

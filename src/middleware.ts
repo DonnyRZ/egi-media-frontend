@@ -2,15 +2,14 @@ import createMiddleware from "next-intl/middleware";
 import { NextResponse, type NextRequest } from "next/server";
 
 import { routing } from "@/i18n/routing";
-import { socialPreviewPath } from "@/shared/utils/social-preview";
+import { socialPreviewDestination, socialPreviewPath } from "@/shared/utils/social-preview";
 
 const localeMiddleware = createMiddleware(routing);
 
 export default function middleware(request: NextRequest) {
   const previewPath = socialPreviewPath(request.nextUrl.pathname, request.headers.get("user-agent") || "");
   if (previewPath) {
-    const url = request.nextUrl.clone();
-    url.pathname = previewPath;
+    const url = socialPreviewDestination(request.nextUrl.href, previewPath);
     const response = NextResponse.rewrite(url);
     response.headers.set("Vary", "User-Agent, Accept-Language");
     return response;

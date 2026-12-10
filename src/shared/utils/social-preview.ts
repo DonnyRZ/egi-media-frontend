@@ -20,3 +20,11 @@ export function socialPreviewPath(pathname: string, userAgent: string): string |
     return null;
   }
 }
+
+export function socialPreviewDestination(requestUrl: string, pathname: string): URL {
+  const destination = new URL(requestUrl);
+  destination.pathname = pathname;
+  // TLS terminates at the public reverse proxy; the Next loopback listener is HTTP.
+  if (["localhost", "127.0.0.1", "[::1]"].includes(destination.hostname)) destination.protocol = "http:";
+  return destination;
+}

@@ -71,6 +71,12 @@ test('social crawler rewriting covers all locales and landing kinds without rewr
  for(const ua of ['Mozilla/5.0','Googlebot',''])assert.equal(socialPreviewPath('/en',ua),null);
 });
 
+test('HTTPS forwarded by the public proxy retains HTTP for the actual loopback listener',()=>{
+ const {socialPreviewDestination}=load('src/shared/utils/social-preview.ts',{});
+ for(const host of ['localhost','127.0.0.1','[::1]'])assert.equal(socialPreviewDestination('https://'+host+':3012/en?preview=fresh','/share-pages/en/home/index').href,'http://'+host+':3012/share-pages/en/home/index?preview=fresh');
+ assert.equal(socialPreviewDestination('https://egi-media.com/en','/share-pages/en/home/index').href,'https://egi-media.com/share-pages/en/home/index');
+});
+
 test('crawler HTML places complete escaped metadata first and contains no React, scripts or hydration payload',()=>{
  const {renderPageShareHtml}=load('src/features/share-preview/server/html.ts',{'@/shared/constants/site.constants':{SITE_NAME:'EGI Media'}});
  const title='Bisnis "baru" <script>alert(1)</script>',url='https://egi-media.com/en/topics/business-economy',image={url:'https://egi-media.com/share-previews/en/home/index/'+hash+'.jpg',width:1200,height:700,alt:title};

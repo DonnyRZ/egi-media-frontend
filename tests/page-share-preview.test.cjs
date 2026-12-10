@@ -46,3 +46,16 @@ test('catalogue targets use only public fixed route kinds and encoded slugs',()=
  const {entityTarget}=require('../scripts/share-previews/catalog.cjs');const result=entityTarget({id:uuid,slug:'finance & banking',name:'Finance'},'en','topic');
  assert.equal(result.path,'/en/topics/finance%20%26%20banking');assert.throws(()=>entityTarget({id:'../cms',slug:'users'},'en','topic'),/Invalid/);
 });
+
+test('a transient capture failure is retried once with the same target and previous image',async()=>{
+ const {captureWithRetry}=require('../scripts/share-previews/retry.cjs');let attempts=0,pauses=0;
+ const target={locale:'uz',kind:'topic',key:uuid},previous={hash},context={},result={entry:{hash:'b'.repeat(64)}};
+ const attempt=async(...args)=>{assert.deepEqual(args,[context,'https://egi-media.com',target,previous]);if(++attempts===1)throw Error('Navigation timeout');return result};
+ assert.equal(await captureWithRetry(context,'https://egi-media.com',target,previous,attempt,async()=>{pauses++}),result);assert.equal(attempts,2);assert.equal(pauses,1);
+});
+
+test('unchanged captures are not retried and persistent failures stop after two attempts',async()=>{
+ const {captureWithRetry}=require('../scripts/share-previews/retry.cjs');let attempts=0;
+ assert.equal(await captureWithRetry({},'',{},null,async()=>{attempts++;return null}),null);assert.equal(attempts,1);attempts=0;
+ await assert.rejects(captureWithRetry({},'',{},null,async()=>{attempts++;throw Error('Unavailable')},async()=>{}),/Unavailable/);assert.equal(attempts,2);
+});

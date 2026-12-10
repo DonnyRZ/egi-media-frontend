@@ -1,6 +1,6 @@
 // Privileged scheduling is external; HTTP image requests never launch a browser.
 const fs=require('node:fs/promises'),path=require('node:path');
-const {targets}=require('./share-previews/catalog.cjs'),{capture,WIDTH}=require('./share-previews/capture.cjs'),{readManifest,publish,namespace}=require('./share-previews/cache.cjs');
+const {targets}=require('./share-previews/catalog.cjs'),{WIDTH}=require('./share-previews/capture.cjs'),{captureWithRetry}=require('./share-previews/retry.cjs'),{readManifest,publish,namespace}=require('./share-previews/cache.cjs');
 function settings(){
  const origin=new URL(process.env.SHARE_PREVIEW_ORIGIN||process.env.NEXT_PUBLIC_SITE_URL);
  if(origin.username||origin.password||!['https:','http:'].includes(origin.protocol))throw new Error('Invalid preview origin');
@@ -19,7 +19,7 @@ async function run(config){
  }catch(error){if(!closing)throw error}});
  const errors=[];let changed=0,consecutive=0;
  try{for(const target of catalog){
-  try{const result=await capture(context,config.origin,target,manifest.entries[namespace(target)]);if(result){await publish(config.directory,manifest,target,result);changed++}consecutive=0;}
+  try{const result=await captureWithRetry(context,config.origin,target,manifest.entries[namespace(target)]);if(result){await publish(config.directory,manifest,target,result);changed++}consecutive=0;}
   catch(error){errors.push({path:target.path,message:error.message});if(++consecutive>=5)break;}
  }}finally{closing=true;await context.close();await browser.close()}
  const result={checkedAt:new Date().toISOString(),targets:catalog.length,changed,ready:Object.keys(manifest.entries).length,errors};

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageShareMetadata } from "@/features/share-preview/server/metadata";
 import { Suspense } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
@@ -13,25 +14,14 @@ interface TopicDetailPageProps {
   params: Promise<{ locale: string; slug: string }>;
 }
 
-export async function generateMetadata({
-  params,
-}: TopicDetailPageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: TopicDetailPageProps): Promise<Metadata> {
   const { locale, slug } = await params;
   const lang = toContentLocale(locale);
   const topic = await getTopicBySlug(slug, lang);
   const t = await getTranslations({ locale, namespace: "metadata" });
-
-  if (topic) {
-    return {
-      title: topic.name,
-      description: topic.description ?? t("topicsDescription"),
-    };
-  }
-
-  return {
-    title: t("topicsTitle"),
-    description: t("topicsDescription"),
-  };
+  if (topic) return pageShareMetadata({ locale: lang, kind: "topic", key: topic.id, slug: topic.slug,
+    title: topic.name, description: topic.description?.trim() || t("topicsDescription") });
+  return { title: t("topicsTitle"), description: t("topicsDescription") };
 }
 
 function DetailFallback() {

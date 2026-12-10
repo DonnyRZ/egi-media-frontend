@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageShareMetadata } from "@/features/share-preview/server/metadata";
 import { Suspense } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
@@ -14,35 +15,17 @@ interface CategoryDetailPageProps {
   params: Promise<{ locale: string; slug: string }>;
 }
 
-export async function generateMetadata({
-  params,
-}: CategoryDetailPageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: CategoryDetailPageProps): Promise<Metadata> {
   const { locale, slug } = await params;
   const lang = toContentLocale(locale);
-  const hubKey = HEADER_CATEGORY_I18N_KEYS[slug];
-
-  if (hubKey) {
-    const tHubs = await getTranslations({ locale, namespace: "categoryHubs" });
-    return {
-      title: tHubs(`${hubKey}.metaTitle`),
-      description: tHubs(`${hubKey}.metaDescription`),
-    };
-  }
-
   const category = await getCategoryBySlug(slug, lang);
   const t = await getTranslations({ locale, namespace: "metadata" });
-
-  if (category) {
-    return {
-      title: category.name,
-      description: category.description ?? t("categoriesDescription"),
-    };
-  }
-
-  return {
-    title: t("categoriesTitle"),
-    description: t("categoriesDescription"),
-  };
+  if (!category) return { title: t("categoriesTitle"), description: t("categoriesDescription") };
+  const hubKey = HEADER_CATEGORY_I18N_KEYS[slug];
+  const tHubs = await getTranslations({ locale, namespace: "categoryHubs" });
+  return pageShareMetadata({ locale: lang, kind: "category", key: category.id, slug: category.slug,
+    title: hubKey ? tHubs(`${hubKey}.metaTitle`) : category.name,
+    description: hubKey ? tHubs(`${hubKey}.metaDescription`) : category.description?.trim() || t("categoriesDescription") });
 }
 
 function DetailFallback() {
